@@ -63,3 +63,14 @@
     if (!phone.matches && isOpen()) close({ focusBurger: false });
   });
 })();
+
+// Підказки клавіш на Mac — ⌘ замість Ctrl (рішення PM 2026-12-04): «Ctrl+K» → «⌘K», «Ctrl+V» → «⌘V».
+// Лише в рамці .device; тексти — microcopy.md, `common.kbd.mac`.
+(() => {
+  const ua = navigator.userAgentData;
+  const isMac = ua && ua.platform ? /mac/i.test(ua.platform) : /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  if (!isMac) return;
+  document.querySelectorAll('.device kbd').forEach((k) => {
+    k.textContent = k.textContent.replace(/^Ctrl\+/, '⌘');
+  });
+})();

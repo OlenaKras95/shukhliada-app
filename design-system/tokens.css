@@ -1,0 +1,247 @@
+/*
+ * Токени Шухляди — напрям «Закладки» з мозаїкою на зрізі, паперові прапорці (рішення PM 2026-12-03).
+ * Реєстр ролей кольору (бриф §12): екрани беруть значення лише звідси, власних кольорів, шрифтів і розмірів не вводять.
+ * Звідки кожне значення — DESIGN.md, «Напрями і вибір». Контраст — node design-system/contrast.mjs.
+ * Статус ніколи не позначаємо лише кольором: поруч завжди текст або іконка (DESIGN.md, «Іконки»).
+ */
+:root {
+  /* ---------- Кольори: основний, акцентний, нейтральні ---------- */
+  --color-primary: #23211D;            /* чорнило: текст, межі полів, фокус, активний фільтр */
+  --color-on-primary: #FFFFFF;
+  --color-accent: #23211D;             /* тепле чорнило: головна дія, фокус (рішення PM 2026-12-04: коньяк «не пасує»; активний стан тримається на білій плашці й вазі шрифту, колір — лише за категоріями) */
+  --color-on-accent: #FFFFFF;
+  --color-accent-soft: #ECE5D3;        /* блідий тон паперу: маркер «щойно», виділення тексту — без окремого кольору */
+
+  --color-bg: #F4F4F1;                 /* стіл: тло екрана */
+  /* Зерно паперу на столі (рішення PM 2026-12-03, як на craft.do). Лише на --color-bg, картки лишаються гладкими:
+     background: var(--color-bg) var(--texture-desk) 0 0 / var(--texture-desk-size) repeat;
+     Шум — теплий темний #241F1A з прозорістю 0–11,5 %; найтемніша точка — у contrast.mjs. */
+  --texture-desk: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .14 0 0 0 0 .12 0 0 0 0 .10 .18 0 0 0 -.065'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E");
+  --texture-desk-size: 220px 220px;
+  --color-surface: #FFFFFF;            /* папір: картки, поля, підтвердження */
+  --color-surface-muted: #F4F4F1;      /* іконка сайту, клавіша, неактивна пігулка */
+  --color-text: #23211D;
+  --color-text-muted: #5E5B55;         /* сайт, дата, підказки, нотатка */
+  --color-tag-bg: #E2DFD7;             /* пігулка тегу — однакова на білій картці й на столі (рішення PM 2026-12-04) */
+  --color-border: #DAD8D2;             /* тонка межа клавіші, іконки сайту, бейджа — не для тексту */
+  --color-border-strong: #23211D;      /* межа поля вставки й пошуку */
+  --color-focus: var(--color-accent);   /* рамка фокусу — акцентом */
+
+  /* ---------- Категорії: приглушений тон, розведений за світлістю L* 35–58, щоб кольори не зливалися (рішення PM 2026-12-04); кожен ≥ 3:1 на білому й на столі ---------- */
+  --color-cat-films: #8E2F5B;     /* Фільми й серіали — малиновий, L* 35 */
+  --color-cat-places: #6E8F3E;    /* Місця — трав'яний, L* 55 */
+  --color-cat-articles: #2F5F9E;  /* Статті й ресурси — синій, L* 40 */
+  --color-cat-docs: #8F7BD0;      /* Документи — лаванда, L* 57 */
+  --color-cat-events: #D2622F;    /* Події — помаранчево-цегляний, L* 55 */
+  --color-cat-courses: #B58414;   /* Курси — гірчиця, L* 58 (запропоноване #D6A21F дає 2,3:1 — затемнено до 3:1) */
+  --color-cat-shop: #1F8A87;      /* Покупки — бірюзовий, L* 52 */
+  --color-cat-other: #8A857C;     /* Інше — теплий сірий, L* 56 */
+
+  /* ---------- Тони станів: текст і тло ---------- */
+  --tone-progress-fg: #4A4740;         /* триває: годинник + «…» */
+  --tone-progress-bg: #F4F4F1;
+  --tone-success-fg: #1F6A3A;          /* вдалося: галочка */
+  --tone-success-bg: #E8F3EC;
+  --tone-error-fg: #B42318;            /* не вдалося: знак оклику в колі */
+  --tone-error-bg: #FDECEA;
+  --tone-error-border: #B42318;
+  --tone-neutral-fg: #5E5B55;          /* спокійний стан, нічого не відбувається */
+  --tone-neutral-bg: #F4F4F1;
+  --tone-marker-fg: #5E5B55;           /* позначка людини: «Вже переглянуто», змінено людиною — тихий тон паперу з іконкою, без жовтого (рішення PM 2026-12-04: колір лише за категоріями) */
+  --tone-marker-bg: #ECE5D3;
+
+  /* ---------- Статуси сутностей (sitemap.md, «Сутності»): колір + іконка чи текст ---------- */
+  /* Посилання · Збереження */
+  --status-link-saving-fg: var(--tone-progress-fg);          /* вкладається — «Зберігаємо…» */
+  --status-link-saving-bg: var(--tone-progress-bg);
+  --status-link-saved-fg: var(--tone-success-fg);            /* збережено — «Збережено в Шухляді» */
+  --status-link-saved-bg: var(--tone-success-bg);
+  --status-link-save-failed-fg: var(--tone-error-fg);        /* не вдалося зберегти */
+  --status-link-save-failed-bg: var(--tone-error-bg);
+  /* Посилання · Дані сторінки */
+  --status-link-fetching-fg: var(--tone-progress-fg);        /* підтягується — «Беремо назву й опис зі сторінки…» */
+  --status-link-fetching-bg: var(--tone-progress-bg);
+  --status-link-full-fg: var(--color-text);                  /* повні — звичайна картка */
+  --status-link-full-bg: var(--color-surface);
+  --status-link-domain-only-fg: var(--tone-neutral-fg);      /* лише домен */
+  --status-link-domain-only-bg: var(--tone-neutral-bg);
+  /* Посилання · Категорія */
+  --status-link-category-guessed-fg: var(--tone-neutral-fg); /* вгадана */
+  --status-link-category-guessed-bg: var(--tone-neutral-bg);
+  --status-link-category-changed-fg: var(--color-text);      /* змінена людиною — «Змінено щойно, було «Інше»» */
+  --status-link-category-changed-bg: var(--tone-marker-bg);
+  /* Посилання · Перегляд */
+  --status-link-unseen-fg: var(--tone-neutral-fg);           /* не переглянуто — без позначки на картці */
+  --status-link-unseen-bg: var(--tone-neutral-bg);
+  --status-link-seen-fg: var(--tone-marker-fg);              /* вже переглянуто — око + «Вже переглянуто» */
+  --status-link-seen-bg: var(--tone-marker-bg);
+  /* Посилання · Кінець */
+  --status-link-cancelled-fg: var(--tone-neutral-fg);        /* скасовано */
+  --status-link-cancelled-bg: var(--tone-neutral-bg);
+  --status-link-deleted-fg: var(--tone-neutral-fg);          /* видалено */
+  --status-link-deleted-bg: var(--tone-neutral-bg);
+  /* Тег */
+  --status-tag-active-fg: var(--color-text);                 /* є — «#карпати» */
+  --status-tag-active-bg: var(--color-surface);
+  --status-tag-deleted-fg: var(--tone-neutral-fg);           /* видалено */
+  --status-tag-deleted-bg: var(--tone-neutral-bg);
+  /* Акаунт */
+  --status-account-signed-out-fg: var(--tone-neutral-fg);    /* не ввійшли */
+  --status-account-signed-out-bg: var(--tone-neutral-bg);
+  --status-account-signed-in-fg: var(--tone-success-fg);     /* ввійшли — «Ти в Шухляді» */
+  --status-account-signed-in-bg: var(--tone-success-bg);
+  --status-account-deleted-fg: var(--tone-neutral-fg);       /* видалено */
+  --status-account-deleted-bg: var(--tone-neutral-bg);
+  /* Шухляда */
+  --status-drawer-empty-fg: var(--tone-neutral-fg);          /* порожня — ілюстрація й одна дія */
+  --status-drawer-empty-bg: var(--color-surface);
+  --status-drawer-filled-fg: var(--color-text);              /* з посиланнями — базовий вигляд */
+  --status-drawer-filled-bg: var(--color-bg);
+  /* Експорт */
+  --status-export-preparing-fg: var(--tone-progress-fg);     /* готується */
+  --status-export-preparing-bg: var(--tone-progress-bg);
+  --status-export-done-fg: var(--tone-success-fg);           /* готово — «Архів завантажено» */
+  --status-export-done-bg: var(--tone-success-bg);
+  --status-export-failed-fg: var(--tone-error-fg);           /* не вдалося */
+  --status-export-failed-bg: var(--tone-error-bg);
+  /* Пошук · Запит */
+  --status-search-query-empty-fg: var(--color-text-muted);   /* порожній — підказка в полі */
+  --status-search-query-filled-fg: var(--color-text);        /* введено */
+  /* Пошук · Результат */
+  --status-search-exact-fg: var(--color-text);               /* точні збіги */
+  --status-search-exact-bg: var(--color-surface);
+  --status-search-similar-fg: var(--tone-neutral-fg);        /* лише схожі — з підписом, що саме схоже */
+  --status-search-similar-bg: var(--tone-neutral-bg);
+  --status-search-nothing-fg: var(--tone-neutral-fg);        /* нічого не знайшлося */
+  --status-search-nothing-bg: var(--color-surface);
+  /* Пошук · Фільтр */
+  --status-search-filter-off-fg: var(--color-text);          /* без фільтра — світла пігулка */
+  --status-search-filter-off-bg: var(--color-surface-muted);
+  --status-search-filter-on-fg: var(--color-text);      /* з фільтром — біла плашка, напівжирний текст (активний стан без кольору, рішення PM 2026-12-04) */
+  --status-search-filter-on-bg: var(--color-surface);
+
+  /* Стан помилки екрана чи дії */
+  --color-error: #B42318;
+  --color-error-bg: #FDECEA;
+  --color-error-border: #B42318;
+
+  /* ---------- Шрифти ---------- */
+  --font-display: "Literata", Georgia, serif;                 /* назви посилань, заголовки екранів і зон */
+  --font-ui: "Golos Text", system-ui, sans-serif;             /* інтерфейс: кнопки, поля, метадані, статуси */
+  --font-numbers: "Golos Text", system-ui, sans-serif;        /* ключові числа й цифри в списках */
+  --font-numbers-variant: tabular-nums lining-nums;           /* font-variant-numeric для всіх чисел */
+
+  --text-xs: 12px;        /* місяці під зрізом, клавіша */
+  --text-sm: 13px;        /* сайт, дата, теги, підказки, нотатка */
+  --text-base: 15px;      /* текст інтерфейсу, підпис поля */
+  --text-title: 16px;     /* назва посилання на картці (Literata) */
+  --text-lg: 18px;        /* заголовок зони: «Нещодавно додане» (Literata) */
+  --text-xl: 26px;        /* заголовок екрана: «Моя Шухляда» (Literata) */
+
+  --number-key-size: 18px;      /* ключове число «48» у «48 посилань»: розміру заголовка зони, не заголовка екрана (рішення PM 2026-12-04: 26 px «перетягує увагу») */
+  --number-key-weight: 600;
+  --number-table-size: 13px;    /* цифри в списках і на зрізі: кількість біля категорії, дата */
+  --number-table-weight: 500;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-body: 1.5;
+
+  /* ---------- Форма ---------- */
+  /* Три радіуси на весь продукт (рішення PM 2026-12-04: «єдині токени» — було по 6 px, але без шкали) */
+  --radius-sm: 8px;                     /* дрібне: поле, кнопка, бейдж, іконка сайту */
+  --radius-md: 12px;                    /* середнє: картка-аркуш, повідомлення, підтвердження */
+  --radius-lg: 16px;                    /* велике: рамка екрана, рамка ілюстрації */
+  --radius-paper: var(--radius-md);     /* картка-аркуш */
+  --radius-control: var(--radius-sm);   /* поле, кнопка, пошук */
+  --radius-badge: var(--radius-sm);     /* бейдж статусу */
+  --radius-icon: var(--radius-sm);      /* іконка сайту */
+  --radius-flag: 0 6px 6px 0;           /* прапорець на краю картки: прямий біля картки, округлий назовні */
+  --radius-flag-edge: 3px 3px 0 0;      /* прапорець на зрізі */
+  --radius-flag-mark: 0 3px 3px 0;      /* маленький прапорець категорії в сайдбарі, 10×14 px: з 6 px він ставав «D» (рішення PM 2026-12-03) */
+  --radius-pill: 999px;                 /* пігулка фільтра в «Пошуку» */
+
+  /* Три рівні глибини (рішення PM 2026-12-04). Тінь — теплого коричневого відтінку: сіра холодить.
+     1 плоский — папір на столі, без тіні: пошук, сайдбар, теги, бейджі.
+     2 піднятий — аркуш з м'якою тінню: картки, поле вставки, повідомлення.
+     3 натискний — кнопка-стос з кромкою: --shadow-button-*. */
+  --shadow-warm: 84, 52, 24;                            /* RGB теплої тіні — для rgba() нижче */
+  --elevation-flat: none;
+  --elevation-raised: 0 1px 2px rgba(var(--shadow-warm), 0.10), 0 4px 12px rgba(var(--shadow-warm), 0.08);
+  --elevation-raised-hover: 0 2px 4px rgba(var(--shadow-warm), 0.12), 0 10px 24px rgba(var(--shadow-warm), 0.12);
+  --shadow-paper: var(--elevation-raised);              /* аркуш лежить на столі */
+  --shadow-lift: var(--elevation-raised-hover);         /* аркуш під курсором піднімається */
+  --shadow-float: var(--elevation-raised-hover);        /* підтвердження над списком */
+  --glow-lamp: radial-gradient(ellipse 50% 60% at 50% 55%, rgba(255, 214, 150, 0.12), rgba(255, 214, 150, 0) 70%); /* «коло світла від лампи» під полем вставки — ледь помітне */
+  --flag-lift: -5px;                                    /* прапорець на зрізі під курсором */
+
+  /* Об'ємні кнопки (рішення PM 2026-12-04: «занадто плоско… не вистачає лампового вайбу»; референси — DESIGN.md, «Форма»).
+     Обидві — стос аркушів однієї геометрії: звичайна — з паперу, головна — з чорнила (рішення PM 2026-12-04: «аналогічно до білої»). */
+  --button-height: 40px;                                /* висота будь-якої кнопки — і <button>, і посилання у вигляді кнопки */
+  --color-accent-sheet: #4A4740;                        /* нижні аркуші під головною кнопкою: світліше чорнило */
+  --color-accent-edge: #8A867E;                         /* край нижніх аркушів — ще світліший, щоб стос читався на столі */
+  --shadow-button-primary: 0 3px 0 -1px var(--color-accent-sheet), 0 3px 0 0 var(--color-accent-edge), 0 6px 0 -2px var(--color-accent-sheet), 0 6px 0 -1px var(--color-accent-edge), 0 8px 12px rgba(var(--shadow-warm), 0.18);
+  --shadow-button-primary-pressed: 0 1px 0 -1px var(--color-accent-sheet), 0 1px 0 0 var(--color-accent-edge), 0 2px 4px rgba(var(--shadow-warm), 0.14);
+  --shadow-button-sheets: 0 3px 0 -1px var(--color-surface), 0 3px 0 0 var(--chart-grid), 0 6px 0 -2px var(--color-surface), 0 6px 0 -1px var(--chart-grid), 0 8px 12px rgba(var(--shadow-warm), 0.14);
+  --shadow-button-sheets-pressed: 0 1px 0 -1px var(--color-surface), 0 1px 0 0 var(--chart-grid), 0 2px 4px rgba(var(--shadow-warm), 0.10);
+
+  --border-width-field: 1.5px;
+  --border-width-hairline: 1px;
+
+  /* Відступи — крок 4 px (рішення PM 2026-12-04: «крок відступів»; було 4·6·8·10·12·16…) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --space-10: 64px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);   /* «вкладання»: прапорець сідає на місце */
+  --duration-tuck: 700ms;
+  --duration-hover: 200ms;
+
+  /* ---------- Знак ---------- */
+  --logo-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='9.5' y='2.5' width='3.5' height='11' rx='1' fill='%238E2F5B'/%3E%3Crect x='14.25' y='4' width='3.5' height='9.5' rx='1' fill='%232F5F9E'/%3E%3Crect x='19' y='3' width='3.5' height='10.5' rx='1' fill='%236E8F3E'/%3E%3Crect x='5' y='9' width='22' height='20' rx='3' fill='%2323211D'/%3E%3Crect x='7.5' y='24' width='17' height='2' rx='1' fill='%23F4F4F1'/%3E%3C/svg%3E"); /* робочий знак: книжка чорнилом і три закладки кольорів категорій (рішення PM 2026-12-04; стрічки віялом спробували й повернули книжку). Справжній логотип PM обмірковує окремо */
+  --logo-size: 40px;
+
+  /* ---------- Іконки: Solar, стиль linear (DESIGN.md, «Іконки») ----------
+     Обведення — #5E5B55 (= --color-text-muted): так іконку можна ставити тлом поля.
+     Як маску (mask-image) — колір бере від background-color, тобто від тексту поруч. */
+  --icon-magnifier: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%235E5B55' stroke-linecap='round' stroke-width='1.5'%3E%3Ccircle cx='11.5' cy='11.5' r='9.5'/%3E%3Cpath d='M18.2168 18.2178L21.9994 22.0004'/%3E%3C/g%3E%3C/svg%3E"); /* пошук */
+  --icon-clipboard-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%235E5B55' stroke-linecap='round' stroke-width='1.5'%3E%3Cpath d='M16 4C18.175 4.01211 19.3529 4.10856 20.1213 4.87694C21 5.75562 21 7.16983 21 9.99826V15.9983C21 18.8267 21 20.2409 20.1213 21.1196C19.2426 21.9983 17.8284 21.9983 15 21.9983H9C6.17157 21.9983 4.75736 21.9983 3.87868 21.1196C3 20.2409 3 18.8267 3 15.9983V9.99826C3 7.16983 3 5.75562 3.87868 4.87694C4.64706 4.10856 5.82497 4.01211 8 4'/%3E%3Cpath d='M9.5 6H14.5C15.3284 6 16 5.32843 16 4.5V3.5C16 2.67157 15.3284 2 14.5 2H9.5C8.67157 2 8 2.67157 8 3.5V4.5C8 5.32843 8.67157 6 9.5 6Z'/%3E%3Cpath d='M15 13L12 13M12 13L9 13M12 13L12 10M12 13L12 16'/%3E%3C/g%3E%3C/svg%3E"); /* вставити */
+  --icon-menu-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%235E5B55' d='M7 12C7 13.1046 6.10457 14 5 14C3.89543 14 3 13.1046 3 12C3 10.8954 3.89543 10 5 10C6.10457 10 7 10.8954 7 12Z'/%3E%3Cpath fill='%235E5B55' d='M14 12C14 13.1046 13.1046 14 12 14C10.8954 14 10 13.1046 10 12C10 10.8954 10.8954 10 12 10C13.1046 10 14 10.8954 14 12Z'/%3E%3Cpath fill='%235E5B55' d='M21 12C21 13.1046 20.1046 14 19 14C17.8954 14 17 13.1046 17 12C17 10.8954 17.8954 10 19 10C20.1046 10 21 10.8954 21 12Z'/%3E%3C/svg%3E"); /* ще дії «⋯» — Solar bold: заповнені крапки (виняток зі стилю linear, рішення PM 2026-12-04) */
+  --icon-user-circle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%235E5B55' stroke-linecap='round' stroke-width='1.5'%3E%3Ccircle cx='12' cy='9' r='3'/%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M17.9696 20C17.8105 17.1085 16.9252 15 12.0004 15C7.0757 15 6.1904 17.1085 6.03125 20'/%3E%3C/g%3E%3C/svg%3E"); /* акаунт */
+  --icon-tag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%235E5B55' stroke-linecap='round' stroke-width='1.5'%3E%3Cpath d='M2.85574 7.39057L2.57231 8.61875C2.08083 10.7485 1.83509 11.8134 2.12264 12.816C2.41018 13.8186 3.18295 14.5914 4.72848 16.1369L6.55812 17.9665C9.24711 20.6555 10.5916 22 12.2623 22C13.933 22 15.2775 20.6555 17.9665 17.9665C20.6555 15.2775 22 13.933 22 12.2623C22 10.5916 20.6555 9.24711 17.9665 6.55812L16.1369 4.72848C14.5914 3.18295 13.8186 2.41018 12.816 2.12264C11.8134 1.83509 10.7485 2.08083 8.61875 2.57231L7.39057 2.85574C5.59881 3.26922 4.70292 3.47597 4.08944 4.08944C3.47597 4.70292 3.26922 5.59881 2.85574 7.39057Z'/%3E%3Ccircle cx='8.607' cy='8.879' r='2'/%3E%3Cpath d='M11.5413 18.4998L18.5203 11.5205'/%3E%3C/g%3E%3C/svg%3E"); /* тег */
+  --icon-trash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%235E5B55' stroke-linecap='round' stroke-width='1.5'%3E%3Cpath d='M20.5 6h-17m15.333 2.5l-.46 6.9c-.177 2.654-.265 3.981-1.13 4.79s-2.196.81-4.856.81h-.774c-2.66 0-3.991 0-4.856-.81c-.865-.809-.954-2.136-1.13-4.79l-.46-6.9M9.5 11l.5 5m4.5-5l-.5 5'/%3E%3Cpath d='M6.5 6h.11a2 2 0 0 0 1.83-1.32l.034-.103l.097-.291c.083-.249.125-.373.18-.479a1.5 1.5 0 0 1 1.094-.788C9.962 3 10.093 3 10.355 3h3.29c.262 0 .393 0 .51.019a1.5 1.5 0 0 1 1.094.788c.055.106.097.23.18.479l.097.291A2 2 0 0 0 17.5 6'/%3E%3C/g%3E%3C/svg%3E"); /* Solar trash-bin-minimalistic, linear: «Видалити тег» (рішення PM 2026-12-04: щоб дія видалення відрізнялась від «Скинути фільтр») */
+  --icon-check-circle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%235E5B55' stroke-linecap='round' stroke-width='1.5'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath stroke-linejoin='round' d='M8.5 12.5L10.5 14.5L15.5 9.5'/%3E%3C/g%3E%3C/svg%3E"); /* вдалося */
+  --icon-danger-circle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%235E5B55' stroke-linecap='round' stroke-width='1.5'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 7V13'/%3E%3Cpath stroke-linejoin='round' d='M12 16H12.0001'/%3E%3C/g%3E%3C/svg%3E"); /* не вдалося */
+  --icon-clock-circle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%235E5B55' stroke-linecap='round' stroke-width='1.5'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath stroke-linejoin='round' d='M12 8V12L14.5 14.5'/%3E%3C/g%3E%3C/svg%3E"); /* триває */
+  --icon-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%235E5B55' stroke-linecap='round' stroke-width='1.5'%3E%3Cpath d='M10.0464 14C8.54044 12.4882 8.67609 9.90087 10.3494 8.22108L15.197 3.35462C16.8703 1.67483 19.4476 1.53865 20.9536 3.05046C22.4596 4.56228 22.3239 7.14956 20.6506 8.82935L18.2268 11.2626'/%3E%3Cpath d='M13.9536 10C15.4596 11.5118 15.3239 14.0991 13.6506 15.7789L11.2268 18.2121L8.80299 20.6454C7.12969 22.3252 4.55237 22.4613 3.0464 20.9495C1.54043 19.4377 1.67609 16.8504 3.34939 15.1706L5.77323 12.7373'/%3E%3C/g%3E%3C/svg%3E"); /* посилання, «Вже в Шухляді» */
+  --icon-eye: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%235E5B55' stroke-linecap='round' stroke-width='1.5'%3E%3Cpath d='M12 4C7.81811 4 4.97196 6.49956 3.27489 8.70433C2.42496 9.80853 2 10.3606 2 12C2 13.6394 2.42496 14.1915 3.27489 15.2957C4.97196 17.5004 7.81811 20 12 20C16.1819 20 19.028 17.5004 20.7251 15.2957C21.575 14.1915 22 13.6394 22 12C22 10.3606 21.575 9.80853 20.7251 8.70433C19.028 6.49956 16.1819 4 12 4Z'/%3E%3Cpath d='M15 12C15 13.6569 13.6569 15 12 15C10.3431 15 9 13.6569 9 12C9 10.3431 10.3431 9 12 9C13.6569 9 15 10.3431 15 12Z'/%3E%3C/g%3E%3C/svg%3E"); /* вже переглянуто */
+
+  /* ---------- Графік: зріз книжки ---------- */
+  /* Серії — категорії; той самий порядок і кольори, що й прапорці */
+  --chart-series-1: var(--color-cat-films);
+  --chart-series-2: var(--color-cat-places);
+  --chart-series-3: var(--color-cat-articles);
+  --chart-series-4: var(--color-cat-docs);
+  --chart-series-5: var(--color-cat-events);
+  --chart-series-6: var(--color-cat-courses);
+  --chart-series-7: var(--color-cat-shop);
+  --chart-series-8: var(--color-cat-other);
+  --chart-series-dimmed-opacity: 0.22;          /* «Пошук»: незнайдені прапорці тьмяніють, знайдені — повним кольором */
+  --chart-label: var(--color-text-muted);       /* місяці й кількості під зрізом */
+  --chart-label-size: var(--text-xs);
+  --chart-grid: #C9C6BF;                        /* поділки місяців під зрізом */
+  --chart-spine: var(--color-primary);          /* корінець: лінія, від якої ростуть прапорці */
+  --chart-paper: var(--color-surface);          /* смужка сторінок під прапорцями */
+  --chart-flag-gap: 2px;
+  --chart-flag-height: 20px; /* компактний зріз (рішення PM 2026-12-04): уся смужка з підписами — близько 40 px */
+}

@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap"); /* шрифти напряму «Закладки» */
 /*
  * Розкладка екрана «Моя Шухляда» — спільна для базової сторінки й сторінок станів
  * (drawer.html, drawer-empty/-loading/-error/-success.html). «⋯» на картці — посилання .wf-btn
@@ -42,3 +43,449 @@
 /* Порожня Шухляда: ілюстрація і пояснення в зоні «Нещодавно додане» */
 .empty-note { margin: 10px 0 0; }
 .empty-note + .empty-note { margin-top: 2px; color: var(--wf-text-2); font-size: 14px; }
+
+/* ==================== Напрям «Закладки» (DESIGN.md, «Напрями і вибір») ====================
+   Лише під [data-direction="zakladky"] — він стоїть на body п'яти сторінок «Моєї Шухляди»;
+   копія екрана під шарами в search*.html і link*.html лишається сірою. Значення — тільки з design-system/tokens.css.
+   Іконки Solar linear ще не підключено — наступний крок. */
+[data-direction="zakladky"] .device {
+  --wf-surface: var(--color-surface);
+  --wf-fill: var(--color-surface-muted);
+  --wf-line: var(--color-border);
+  --wf-line-soft: var(--color-border);
+  --wf-text: var(--color-text);
+  --wf-text-2: var(--color-text-muted);
+  background: var(--color-bg) var(--texture-desk) 0 0 / var(--texture-desk-size) repeat;
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  border-radius: var(--radius-lg);
+  caret-color: var(--color-text);
+}
+[data-direction="zakladky"] .device ::selection { background: var(--color-accent-soft); color: var(--color-text); }
+[data-direction="zakladky"] .device :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+[data-direction="zakladky"] .wf-brand { font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--weight-semibold); }
+
+/* поля: пошук — тонка межа чорнилом, вставка — товща; тло — папір */
+[data-direction="zakladky"] .device input[type="text"],
+[data-direction="zakladky"] .device input[type="search"] {
+  background: var(--color-surface);
+  border: var(--border-width-hairline) solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+}
+[data-direction="zakladky"] .device main input[type="text"] { border: var(--border-width-hairline) solid var(--color-border); box-shadow: var(--elevation-raised); padding: var(--space-3) var(--space-4); } /* рівень 2 — піднятий аркуш, як картки: без рамки чорнилом (рішення PM 2026-12-04) */ /* рішення PM 2026-12-04: замість рамки 2 px — тепле чорнило й м'яка тінь */
+[data-direction="zakladky"] .device main input[type="text"]:focus { border-color: var(--color-text-muted); box-shadow: var(--elevation-raised-hover); }
+[data-direction="zakladky"] .device kbd { border-radius: var(--radius-control); font-size: var(--text-xs); padding: 1px var(--space-2); }
+
+/* сайдбар: поточний пункт — аркуш; категорії — прапорець свого кольору; теги — «#»; кількості — табличні цифри */
+[data-direction="zakladky"] .device > nav a { border-radius: var(--radius-control); }
+[data-direction="zakladky"] .device > nav a[aria-current="page"] { background: var(--color-surface); border-color: transparent; box-shadow: var(--shadow-paper); font-weight: var(--weight-semibold); } /* поточний розділ — біла плашка й вага шрифту, без кольору (рішення PM 2026-12-04) */
+[data-direction="zakladky"] .device > nav .wf-group a span:last-child { font-family: var(--font-numbers); font-variant-numeric: var(--font-numbers-variant); font-size: var(--number-table-size); font-weight: var(--number-table-weight); color: var(--color-text-muted); }
+[data-direction="zakladky"] .device > nav details:first-of-type li a { position: relative; }
+[data-direction="zakladky"] .device > nav details:first-of-type li a::before {
+  content: ""; position: absolute; left: 6px; top: 50%; width: 10px; height: 14px; transform: translateY(-50%);
+  background: var(--cat); border-radius: var(--radius-flag-mark);
+}
+[data-direction="zakladky"] .device > nav details:first-of-type li:nth-child(1) { --cat: var(--color-cat-films); }
+[data-direction="zakladky"] .device > nav details:first-of-type li:nth-child(2) { --cat: var(--color-cat-places); }
+[data-direction="zakladky"] .device > nav details:first-of-type li:nth-child(3) { --cat: var(--color-cat-articles); }
+[data-direction="zakladky"] .device > nav details:first-of-type li:nth-child(4) { --cat: var(--color-cat-docs); }
+[data-direction="zakladky"] .device > nav details:first-of-type li:nth-child(5) { --cat: var(--color-cat-events); }
+[data-direction="zakladky"] .device > nav details:first-of-type li:nth-child(6) { --cat: var(--color-cat-courses); }
+[data-direction="zakladky"] .device > nav details:first-of-type li:nth-child(7) { --cat: var(--color-cat-shop); }
+[data-direction="zakladky"] .device > nav details:first-of-type li:nth-child(8) { --cat: var(--color-cat-other); }
+[data-direction="zakladky"] .device > nav details + details li a span:first-child:not(.wf-skel)::before { content: "#"; color: inherit; opacity: .6; } /* колір — від тексту тегу: у заглушці завантаження текст прозорий, і «#» теж */
+[data-direction="zakladky"] .device > nav { --wf-fill: var(--color-border); } /* заглушки кількостей і тегів у сайдбарі (вбудований стиль drawer-loading.html) — видно на столі */
+
+/* заголовки й ключове число */
+[data-direction="zakladky"] main h1 { font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--weight-semibold); line-height: var(--leading-tight); }
+[data-direction="zakladky"] main h2 { font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--weight-semibold); }
+[data-direction="zakladky"] .drawer-head p { font-family: var(--font-numbers); font-variant-numeric: var(--font-numbers-variant); font-weight: var(--weight-medium); }
+
+/* зони — без пунктирних меж: аркуші лежать на столі, розділяє повітря */
+[data-direction="zakladky"] .wf-zone { border: 0; padding: 0; margin-top: var(--space-8); }
+
+/* картка посилання — аркуш з прапорцем категорії на краю */
+[data-direction="zakladky"] .cards { display: grid; gap: var(--space-4); padding-right: var(--space-5); }
+[data-direction="zakladky"] .cards li + li { border-top: 0; }
+[data-direction="zakladky"] .cards article {
+  position: relative; padding: var(--space-5);
+  background: var(--color-surface); border-radius: var(--radius-paper); box-shadow: var(--shadow-paper);
+  transition: box-shadow var(--duration-hover) var(--ease-out), transform var(--duration-hover) var(--ease-out);
+}
+[data-direction="zakladky"] .cards article:hover { box-shadow: var(--shadow-lift); }
+@media (prefers-reduced-motion: no-preference) { [data-direction="zakladky"] .cards article:hover { transform: translateY(-1px); } }
+[data-direction="zakladky"] .cards article:has(.cat)::after {
+  content: ""; position: absolute; right: -9px; top: var(--space-5); width: 20px; height: 28px;
+  background: var(--cat); border-radius: var(--radius-flag);
+}
+[data-direction="zakladky"] article:has([data-cat="films"]) { --cat: var(--color-cat-films); }
+[data-direction="zakladky"] article:has([data-cat="places"]) { --cat: var(--color-cat-places); }
+[data-direction="zakladky"] article:has([data-cat="articles"]) { --cat: var(--color-cat-articles); }
+[data-direction="zakladky"] article:has([data-cat="docs"]) { --cat: var(--color-cat-docs); }
+[data-direction="zakladky"] article:has([data-cat="events"]) { --cat: var(--color-cat-events); }
+[data-direction="zakladky"] article:has([data-cat="courses"]) { --cat: var(--color-cat-courses); }
+[data-direction="zakladky"] article:has([data-cat="shop"]) { --cat: var(--color-cat-shop); }
+[data-direction="zakladky"] article:has([data-cat="other"]) { --cat: var(--color-cat-other); }
+[data-direction="zakladky"] .cards :is(h3, h4) { font-family: var(--font-display); font-size: var(--text-title); font-weight: var(--weight-medium); line-height: var(--leading-snug); } /* середня вага: жирна антиква в кожному рядку втомлює (рішення PM 2026-12-04) */
+[data-direction="zakladky"] .cards :is(h3, h4) a { text-decoration: none; }
+[data-direction="zakladky"] .cards :is(h3, h4) a:hover { text-decoration: underline; text-underline-offset: 3px; }
+[data-direction="zakladky"] .meta { font-size: var(--text-sm); }
+[data-direction="zakladky"] .meta .cat { font-weight: var(--weight-medium); }
+[data-direction="zakladky"] .note { font-family: var(--font-display); font-style: italic; color: var(--color-text-muted); }
+[data-direction="zakladky"] .wf-icon { border-radius: var(--radius-icon); }
+[data-direction="zakladky"] .wf-chip { border: 0; background: transparent; padding: 0; font-size: var(--text-sm); }
+[data-direction="zakladky"] .wf-chip::before { content: "#"; color: var(--color-text-muted); }
+/* Дата події — плитка календаря в кольорі «Подій»: смуга зверху, дата антиквою, день тижня тихо (рішення PM 2026-12-04: «сіре і невиразне»; слово «Подія» прибрано — категорію вже видно в метарядку) */
+[data-direction="zakladky"] .event-date {
+  border: var(--border-width-hairline) solid var(--color-border); border-top: var(--space-1) solid var(--cat, var(--color-cat-events));
+  border-radius: var(--radius-sm); background: var(--color-surface); padding: var(--space-2) var(--space-3);
+  align-items: center; text-align: center; min-width: 76px; font-variant-numeric: var(--font-numbers-variant);
+}
+[data-direction="zakladky"] .event-date b { font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--weight-semibold); color: var(--color-text); line-height: var(--leading-tight); }
+[data-direction="zakladky"] .event-date span { font-size: var(--text-sm); color: var(--color-text-muted); }
+
+/* кнопки: звичайна — аркуш з межею чорнилом; головна — жовтий маркер; однаково всюди */
+[data-direction="zakladky"] .device button,
+[data-direction="zakladky"] .device .wf-btn {
+  background: var(--color-surface); color: var(--color-text);
+  border: var(--border-width-field) solid var(--color-border-strong);
+  border-radius: var(--radius-control); font-weight: var(--weight-semibold); font-size: var(--text-sm);
+  padding: var(--space-2) var(--space-5);
+}
+[data-direction="zakladky"] .device :is(a, button).wf-primary { background: var(--color-accent); color: var(--color-on-accent); border-color: var(--color-accent); }
+[data-direction="zakladky"] .cards :is(a, button)[aria-label^="Змінити посилання"] { border-color: transparent; background: transparent; }
+[data-direction="zakladky"] .device button:disabled { color: var(--color-text-muted); border-color: var(--color-border); }
+
+/* повідомлення: аркуш; помилка — межею й кольором тону помилки; статус картки — тон «триває» */
+[data-direction="zakladky"] .wf-status { background: var(--color-surface); border: 0; border-radius: var(--radius-md); box-shadow: var(--shadow-float); padding: var(--space-5) var(--space-6); }
+[data-direction="zakladky"] .wf-status[aria-label="Збережено в Шухляді"] > p:first-child b { color: var(--tone-success-fg); }
+/* Помилка — тепла картка-аркуш, а не червона рамка (рішення PM 2026-12-04): заголовок і знак лишаються кольором помилки,
+   праворуч — рамка ілюстрації з підписом сюжету; сама ілюстрація — урок 7. Без шухляди — «Не хочу» в DESIGN.md */
+[data-direction="zakladky"] .wf-status--error {
+  border: 0; box-shadow: var(--elevation-raised);
+  display: grid; grid-template-columns: minmax(0, 1fr) 176px; column-gap: var(--space-5); align-items: start;
+}
+[data-direction="zakladky"] .wf-status--error > * { grid-column: 1; }
+[data-direction="zakladky"] .wf-status--error::after {
+  content: "Ілюстрація · сюжет: один аркуш вислизнув зі стосу й лежить поруч, стос цілий. Тонка лінія, без облич, шухляд, дерева, папок." / "";
+  grid-column: 2; grid-row: 1 / span 4; align-self: stretch; min-height: 104px;
+  display: flex; align-items: flex-end; padding: var(--space-3);
+  border: var(--border-width-field) dashed var(--color-border); border-radius: var(--radius-md);
+  font-size: var(--text-xs); line-height: var(--leading-snug); color: var(--color-text-muted);
+}
+/* Помилка всередині картки посилання — частина цієї картки, а не картка в картці (хук impeccable: nested-cards): без власної тіні й тла, відділена тонкою лінією */
+[data-direction="zakladky"] .cards .wf-status--error { box-shadow: var(--elevation-flat); background: transparent; border-radius: 0; padding: var(--space-3) 0 0; margin-top: var(--space-3); border-top: var(--border-width-hairline) solid var(--color-border); grid-template-columns: minmax(0, 1fr) 140px; }
+[data-direction="zakladky"] .cards .wf-status--error::after { min-height: 88px; }
+
+@media (max-width: 720px) {
+  [data-direction="zakladky"] .wf-status--error { grid-template-columns: minmax(0, 1fr); }
+  [data-direction="zakladky"] .wf-status--error::after { grid-column: 1; grid-row: auto; min-height: 72px; margin-top: var(--space-3); }
+}
+[data-direction="zakladky"] .wf-status--error > p:first-child b { color: var(--tone-error-fg); }
+[data-direction="zakladky"] .card-state { display: inline-block; padding: var(--space-1) var(--space-3); border-radius: var(--radius-badge); background: var(--tone-progress-bg); color: var(--tone-progress-fg); font-weight: var(--weight-medium); }
+[data-direction="zakladky"] .cat-pick [aria-current] { background: var(--color-surface); color: var(--color-text); border: var(--border-width-field) solid var(--color-border-strong); font-weight: var(--weight-semibold); } /* активний стан — біла плашка, межа чорнилом і вага шрифту (рішення PM 2026-12-04) */
+[data-direction="zakladky"] .wf-skel { border-radius: var(--radius-badge); }
+[data-direction="zakladky"] .wf-illustration { background: var(--color-surface); border-radius: var(--radius-paper); }
+
+/* ---------- Іконки: Solar linear (DESIGN.md, «Іконки») ----------
+   Поля — іконка тлом ліворуч; решта — маскою, колір від тексту поруч. Текст і розмітка не змінюються. */
+[data-direction="zakladky"] .device input[type="search"],
+[data-direction="zakladky"] .device main input[type="text"] {
+  background-repeat: no-repeat; background-size: 20px 20px; background-position: var(--space-5) 50%;
+  padding-left: calc(var(--space-5) + 20px + var(--space-3));
+}
+[data-direction="zakladky"] .device input[type="search"] { background-image: var(--icon-magnifier); }
+[data-direction="zakladky"] .device main input[type="text"] { background-image: var(--icon-link); } /* посилання, а не буфер: так ясніше, що сюди вставляти (рішення PM 2026-12-04) */
+
+[data-direction="zakladky"] .device :is(.wf-status, .card-state, .wf-group-empty) > :first-child::before,
+[data-direction="zakladky"] .card-state::before,
+[data-direction="zakladky"] .device > nav footer a::before,
+[data-direction="zakladky"] .cards :is(a, button)[aria-label^="Змінити посилання"]::before {
+  content: ""; display: inline-block; width: 18px; height: 18px; flex: none; vertical-align: -4px; margin-right: var(--space-3);
+  background-color: currentColor;
+  -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat;
+}
+/* статуси: іконка + текст, ніколи не лише колір */
+[data-direction="zakladky"] .wf-status > :first-child::before { --ico: var(--icon-link); }                       /* «Вже в Шухляді» */
+[data-direction="zakladky"] .wf-status[aria-label="Збережено в Шухляді"] > :first-child::before { --ico: var(--icon-check-circle); color: var(--tone-success-fg); }
+[data-direction="zakladky"] .wf-status--error > :first-child::before { --ico: var(--icon-danger-circle); color: var(--tone-error-fg); }
+[data-direction="zakladky"] .card-state::before { --ico: var(--icon-clock-circle); margin-right: var(--space-2); }
+[data-direction="zakladky"] .card-state > :first-child::before { content: none; }
+/* «Акаунт» у сайдбарі */
+[data-direction="zakladky"] .device > nav footer a { justify-content: flex-start; align-items: center; }
+[data-direction="zakladky"] .device > nav footer a::before { --ico: var(--icon-user-circle); margin-right: 0; }
+/* «⋯» на картці: знак лишається в розмітці для екранного читача — назву дає aria-label, видно іконку */
+[data-direction="zakladky"] .cards :is(a, button)[aria-label^="Змінити посилання"] {
+  display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0; font-size: 0; color: var(--color-text-muted);
+}
+[data-direction="zakladky"] .cards :is(a, button)[aria-label^="Змінити посилання"]::before { --ico: var(--icon-menu-dots); width: 20px; height: 20px; margin: 0; }
+[data-direction="zakladky"] .cards :is(a, button)[aria-label^="Змінити посилання"]:hover { color: var(--color-text); }
+
+@media (max-width: 720px) {
+  [data-direction="zakladky"] .cards :is(a, button)[aria-label^="Змінити посилання"],
+  [data-direction="zakladky"] .cards a[aria-label^="Закрити картку"] { width: 44px; height: 44px; } /* ціль для пальця (рішення PM 2026-12-04) */
+}
+
+/* ---------- Порожні стани ---------- */
+/* «Тегів ще немає» в сайдбарі — іконка тегу з набору */
+[data-direction="zakladky"] .wf-group-empty { display: flex; gap: var(--space-3); align-items: flex-start; }
+[data-direction="zakladky"] .wf-group-empty::before {
+  content: ""; width: 16px; height: 16px; flex: none; margin-top: 2px; background-color: currentColor;
+  -webkit-mask: var(--icon-tag) center / contain no-repeat; mask: var(--icon-tag) center / contain no-repeat;
+}
+/* Шухляда порожня: рамка з підписом сюжету ілюстрації. Сама ілюстрація — урок 7.
+   Підпис — для перегляду вайрфрейму, не текст продукту: у microcopy.md його немає, рамка aria-hidden */
+[data-direction="zakladky"] .wf-illustration {
+  min-height: 200px; border-radius: var(--radius-lg); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: var(--space-6);
+  border: var(--border-width-field) dashed var(--color-border); font-size: var(--text-sm); text-align: left;
+}
+/* ---------- Після /impeccable critique (2026-12-04): лише стилі, текст і структура ті самі ---------- */
+/* колір категорії — на будь-якому елементі з data-cat (картка бере його через :has вище) */
+[data-direction="zakladky"] [data-cat="films"] { --cat: var(--color-cat-films); }
+[data-direction="zakladky"] [data-cat="places"] { --cat: var(--color-cat-places); }
+[data-direction="zakladky"] [data-cat="articles"] { --cat: var(--color-cat-articles); }
+[data-direction="zakladky"] [data-cat="docs"] { --cat: var(--color-cat-docs); }
+[data-direction="zakladky"] [data-cat="events"] { --cat: var(--color-cat-events); }
+[data-direction="zakladky"] [data-cat="courses"] { --cat: var(--color-cat-courses); }
+[data-direction="zakladky"] [data-cat="shop"] { --cat: var(--color-cat-shop); }
+[data-direction="zakladky"] [data-cat="other"] { --cat: var(--color-cat-other); }
+
+/* F7: у підтвердженні — прапорець категорії, того самого кольору, що на щойно збереженій картці */
+[data-direction="zakladky"] .wf-status b[data-cat]::before,
+[data-direction="zakladky"] .cat-pick button::before {
+  content: ""; display: inline-block; width: 10px; height: 14px; margin-right: var(--space-2); vertical-align: -2px;
+  background: var(--cat); border-radius: var(--radius-flag-mark);
+}
+/* Прапорець — впритул до назви: у кнопці відступ дає gap кнопки, у підтвердженні — малий крок (рішення PM 2026-12-04: «завелика відстань») */
+[data-direction="zakladky"] .cat-pick button::before { margin-right: 0; }
+[data-direction="zakladky"] .wf-status b[data-cat]::before { margin-right: var(--space-1); }
+
+/* Іконка сайту — справжній фавікон (бриф §3.1; рішення PM 2026-12-04); «лише домен» — іконка посилання */
+[data-direction="zakladky"] img.wf-icon { border: 0; background: transparent; object-fit: contain; border-radius: var(--radius-icon); }
+/* F3: іконка сайту — м'яка плашка без рамки, а не «порожній чекбокс»; «лише домен» — іконка посилання */
+[data-direction="zakladky"] .wf-icon { border: 0; background: var(--color-surface-muted); }
+[data-direction="zakladky"] .wf-icon--none { background: transparent; }
+[data-direction="zakladky"] .wf-icon--none::before {
+  content: ""; display: block; width: 100%; height: 100%; background-color: var(--color-text-muted);
+  -webkit-mask: var(--icon-link) center / 18px no-repeat; mask: var(--icon-link) center / 18px no-repeat;
+}
+
+/* F4: аркуш піднімається під курсором — тож відкривається кліком по всьому аркушу; теги й «⋯» лишаються окремими */
+[data-direction="zakladky"] .cards :is(h3, h4) a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-paper); }
+[data-direction="zakladky"] .cards :is(.tags a, .wf-btn, button) { position: relative; z-index: 1; }
+[data-direction="zakladky"] .cards article:hover :is(h3, h4) a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* F9: × на картці — той самий тихий значок, що й «⋯», без рамки */
+[data-direction="zakladky"] .cards a[aria-label^="Закрити картку"] {
+  display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0;
+  border-color: transparent; background: transparent; color: var(--color-text-muted); font-size: var(--text-lg); font-weight: var(--weight-regular);
+}
+[data-direction="zakladky"] .cards a[aria-label^="Закрити картку"]:hover { color: var(--color-text); }
+
+/* F10: вибір категорії — легші межі, прапорець у кожному варіанті; «Закрити» — тихе посилання */
+[data-direction="zakladky"] .cat-pick button { border-color: var(--color-border); font-weight: var(--weight-medium); }
+[data-direction="zakladky"] .cat-pick button[value="Фільми й серіали"] { --cat: var(--color-cat-films); }
+[data-direction="zakladky"] .cat-pick button[value="Місця"] { --cat: var(--color-cat-places); }
+[data-direction="zakladky"] .cat-pick button[value="Статті й ресурси"] { --cat: var(--color-cat-articles); }
+[data-direction="zakladky"] .cat-pick button[value="Документи"] { --cat: var(--color-cat-docs); }
+[data-direction="zakladky"] .cat-pick button[value="Події"] { --cat: var(--color-cat-events); }
+[data-direction="zakladky"] .cat-pick button[value="Курси"] { --cat: var(--color-cat-courses); }
+[data-direction="zakladky"] .cat-pick button[value="Покупки"] { --cat: var(--color-cat-shop); }
+[data-direction="zakladky"] .cat-pick button[value="Інше"] { --cat: var(--color-cat-other); }
+[data-direction="zakladky"] .cat-pick .wf-actions .wf-btn { border-color: transparent; background: transparent; text-decoration: underline; text-underline-offset: 3px; padding-inline: 0; }
+/* «Скасувати» в підтвердженні — тихе посилання, як «Закрити»: поруч з «Змінити» не дві однакові кнопки, а дія й відступ (рішення PM 2026-12-04) */
+[data-direction="zakladky"] .wf-status .wf-actions .wf-btn:not(.wf-primary)[href*="#skasovuiemo"] { border-color: transparent; background: transparent; text-decoration: underline; text-underline-offset: 3px; padding-inline: var(--space-2); font-weight: var(--weight-medium); }
+
+
+/* F11: поле з помилкою видно й без тексту — межа кольором помилки */
+[data-direction="zakladky"] .device input[aria-invalid="true"] { border-color: var(--tone-error-border); }
+
+/* F2 (частково): пошук тихіший за поле вставки — тло столу, біле лише у фокусі. Акцент поля вставки — після рішення про колір акценту */
+/* Пошук — білий аркуш з тонкою сірою межею: живий, але тихіший за поле вставки з межею чорнилом (рішення PM 2026-12-04: сіре тло виглядало як вимкнене) */
+[data-direction="zakladky"] .device input[type="search"] { background-color: var(--color-surface); border-color: var(--color-text-muted); box-shadow: var(--elevation-flat); } /* рівень 1 — плоский */
+[data-direction="zakladky"] .device input[type="search"]:focus { border-color: var(--color-border-strong); }
+
+/* F18: поточний пункт сайдбара — без тіні, щоб не був найгучнішим у сайдбарі */
+[data-direction="zakladky"] .device > nav a[aria-current="page"] { box-shadow: none; }
+
+/* F21: тег — ціль для пальця щонайменше 24 px, вигляд той самий */
+/* Тег — світла пігулка з «#»: інша форма, ніж категорія й дата (рішення PM 2026-12-04: «рядки опису зливаються»); висота ~24 px — ціль для пальця */
+[data-direction="zakladky"] .wf-chip { display: inline-block; padding: 2px var(--space-3); border-radius: var(--radius-pill); background: var(--color-tag-bg); color: var(--color-text); line-height: var(--leading-body); }
+[data-direction="zakladky"] .wf-chip:hover { background: var(--color-border); }
+/* Теги в сайдбарі — ті самі пігулки, що на картках */
+[data-direction="zakladky"] .device > nav details + details li a { align-items: center; }
+[data-direction="zakladky"] .device > nav details + details li a span:first-child { padding: 2px var(--space-3); border-radius: var(--radius-pill); background: var(--color-tag-bg); }
+[data-direction="zakladky"] .device > nav details + details li a:hover span:first-child { background: var(--color-border); }
+[data-direction="zakladky"] .device > nav details + details li a:hover { background: transparent; }
+
+/* F22: метарядок «категорія · сайт · дата», як у Raindrop (С2): категорія першою, крапки між частинами */
+[data-direction="zakladky"] .cards .meta { gap: var(--space-1) var(--space-2); }
+[data-direction="zakladky"] .cards .meta .cat { order: -1; }
+/* Роздільник — після частини, а не перед нею: при перенесенні крапка лишається в кінці рядка, а не починає новий */
+[data-direction="zakladky"] .cards .meta > span:not(:last-of-type):not([data-status])::after { content: "·"; margin-left: var(--space-2); color: var(--color-text-muted); }
+[data-direction="zakladky"] .cards .meta .tags { margin-left: var(--space-3); }
+
+/* Категорія в метарядку — кольорова крапка й назва чорнилом; сайт і дата — тихий сірий */
+/* Крапку біля категорії прибрано (рішення PM 2026-12-04): категорію несуть назва й прапорець на краю картки */
+[data-direction="zakladky"] .cards .meta .cat::before { content: none; }
+[data-direction="zakladky"] .cards .meta .cat { color: var(--color-text); font-weight: var(--weight-semibold); }
+[data-direction="zakladky"] .cards .meta > span:not(.cat):not([data-status]):not([data-when]) { color: var(--color-text-muted); }
+[data-direction="zakladky"] .cards .meta .tags { gap: var(--space-2); }
+
+/* F23: розкривні групи сайдбара — власна стрілка замість трикутника браузера */
+[data-direction="zakladky"] .wf-group summary { list-style: none; }
+[data-direction="zakladky"] .wf-group summary::-webkit-details-marker { display: none; }
+[data-direction="zakladky"] .wf-group summary::after {
+  content: ""; display: inline-block; width: 7px; height: 7px; margin-left: var(--space-3); vertical-align: 3px;
+  border-right: var(--border-width-field) solid currentColor; border-bottom: var(--border-width-field) solid currentColor;
+  transform: rotate(45deg);
+}
+[data-direction="zakladky"] .wf-group:not([open]) summary::after { transform: rotate(-45deg); }
+
+/* F24: заглушки завантаження видно на білому й на столі; у картки-заглушки — сірий прапорець, щоб край не стрибав */
+[data-direction="zakladky"] .wf-skel { background: var(--color-border); border-color: transparent; }
+[data-direction="zakladky"] .cards .card-skel::after {
+  content: ""; position: absolute; right: -9px; top: var(--space-5); width: 20px; height: 28px;
+  background: var(--color-border); border-radius: var(--radius-flag);
+}
+
+/* ---------- Об'ємні кнопки (рішення PM 2026-12-04) ----------
+   Обидві — стос аркушів однієї геометрії: звичайна з паперу, головна з чорнила. Під натисканням стос сідає. Значкові «⋯», × і тихі посилання — пласкі. */
+[data-direction="zakladky"] .device :is(button, .wf-btn):where(:not(.wf-burger, .wf-menu-close)) {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--button-height); padding-block: 0; line-height: var(--leading-snug); vertical-align: middle; font-family: var(--font-ui);
+  border: var(--border-width-hairline) solid var(--color-border-strong);
+  box-shadow: var(--shadow-button-sheets);
+  transition: transform var(--duration-hover) var(--ease-out), box-shadow var(--duration-hover) var(--ease-out);
+  margin-bottom: 6px; /* місце під стосом аркушів, щоб він не налазив на сусідів */
+}
+[data-direction="zakladky"] .device :is(button, .wf-btn):where(:not(.wf-burger, .wf-menu-close)):active { box-shadow: var(--shadow-button-sheets-pressed); }
+[data-direction="zakladky"] .device :is(a, button).wf-primary {
+  background: var(--color-accent);
+  color: var(--color-on-accent); border-color: var(--color-accent);
+  box-shadow: var(--shadow-button-primary);
+}
+[data-direction="zakladky"] .device :is(a, button).wf-primary:active { box-shadow: var(--shadow-button-primary-pressed); }
+@media (prefers-reduced-motion: no-preference) {
+  [data-direction="zakladky"] .device :is(button, .wf-btn):where(:not(.wf-burger, .wf-menu-close)):not(:disabled):hover { transform: translateY(-1px); }
+  [data-direction="zakladky"] .device :is(button, .wf-btn):where(:not(.wf-burger, .wf-menu-close)):not(:disabled):active { transform: translateY(2px); }
+}
+/* пласкі: значки на картці, «Закрити» у виборі категорії, вимкнені, меню на телефоні */
+[data-direction="zakladky"] .cards :is(a, button)[aria-label^="Змінити посилання"],
+[data-direction="zakladky"] .cards a[aria-label^="Закрити картку"],
+[data-direction="zakladky"] .cat-pick .wf-actions .wf-btn,
+[data-direction="zakladky"] .wf-status .wf-actions .wf-btn:not(.wf-primary)[href*="#skasovuiemo"],
+[data-direction="zakladky"] .device :is(.wf-burger, .wf-menu-close),
+[data-direction="zakladky"] .device button:disabled { box-shadow: none; border-color: transparent; margin-bottom: 0; transform: none; }
+[data-direction="zakladky"] .cards :is(a, button)[aria-label^="Змінити посилання"],
+[data-direction="zakladky"] .cards a[aria-label^="Закрити картку"] { min-height: 0; } /* значки — свій розмір 36 px */
+[data-direction="zakladky"] .device button:disabled { border-color: var(--color-border); }
+[data-direction="zakladky"] .device .cat-pick button:not([aria-current]) { border-color: var(--color-border); }
+[data-direction="zakladky"] .cards button[aria-label^="Змінити посилання"]:disabled { border-color: transparent; background: transparent; opacity: .45; } /* вимкнене «⋯» — той самий плаский значок, лише блідий */ /* варіанти категорії — легші, ніж дії (critique F10) */
+
+/* Текстові посилання (у повідомленнях, поруч із кнопками) реагують на курсор: лінія товщає й темнішає */
+[data-direction="zakladky"] .device :is(.wf-actions, .wf-status, main p) > a:not(.wf-btn) {
+  text-decoration-color: var(--color-text-muted); text-decoration-thickness: 1px; text-underline-offset: 3px;
+  transition: text-decoration-color var(--duration-hover) var(--ease-out);
+}
+[data-direction="zakladky"] .device :is(.wf-actions, .wf-status, main p) > a:not(.wf-btn):hover {
+  text-decoration-color: var(--color-text); text-decoration-thickness: 2px;
+}
+/* Пункти сайдбара під курсором — аркуш проступає */
+[data-direction="zakladky"] .device > nav a:not([aria-current]):hover { background: var(--color-surface); }
+
+[data-direction="zakladky"] .device > nav a { padding-inline: var(--space-4); }
+[data-direction="zakladky"] .wf-brand { padding-left: var(--space-4); }
+/* Сайдбар — одна ліва лінія (рішення PM 2026-12-04): назва продукту, «Моя Шухляда», заголовки груп, прапорці категорій, пігулки тегів і «Акаунт» починаються з того самого відступу --space-4 */
+[data-direction="zakladky"] .device > nav .wf-group a { padding-left: var(--space-4); justify-content: flex-start; align-items: center; }
+[data-direction="zakladky"] .device > nav .wf-group a span:last-child { margin-left: auto; }
+[data-direction="zakladky"] .device > nav details:first-of-type li a::before { position: static; transform: none; flex: none; margin-right: 0; } /* відступ до назви — gap посилання */
+[data-direction="zakladky"] .device > nav .wf-group summary { padding-left: var(--space-4); }
+[data-direction="zakladky"] .wf-group-empty { margin-left: var(--space-4); }
+
+/* Знак замість слова «Шухляда» в шапці: слово лишається в розмітці для екранного читача, видно знак */
+[data-direction="zakladky"] .device > header { column-gap: var(--space-8); } /* поле пошуку починається там, де колонка контенту */
+[data-direction="zakladky"] .wf-brand { display: flex; align-items: center; font-size: 0; line-height: 0; }
+[data-direction="zakladky"] .wf-brand::before { content: ""; width: var(--logo-size); height: var(--logo-size); background: var(--logo-mark) center / contain no-repeat; }
+
+/* «(48 посилань)» — тихий лічильник біля заголовка: у дужках, число й слово одного розміру, сірі, звичайної ваги (рішення PM 2026-12-04). Дужки — стилем, текст у розмітці той самий */
+[data-direction="zakladky"] .drawer-head p { color: var(--color-text-muted); font-weight: var(--weight-regular); font-size: var(--text-base); }
+[data-direction="zakladky"] .drawer-head p:has(data)::before { content: "("; }
+[data-direction="zakladky"] .drawer-head p:has(data)::after { content: ")"; }
+[data-direction="zakladky"] .drawer-head p data { font-size: inherit; font-weight: inherit; color: inherit; }
+
+/* «Коло світла від лампи» під полем вставки (рішення PM 2026-12-04): тепла пляма за полем, текст поверх неї — той самий контраст */
+[data-direction="zakladky"] .wf-zone[aria-labelledby^="save-title"] { position: relative; isolation: isolate; }
+[data-direction="zakladky"] .wf-zone[aria-labelledby^="save-title"]::before {
+  content: ""; position: absolute; inset: calc(-1 * var(--space-7)) calc(-1 * var(--space-8)); z-index: -1; pointer-events: none;
+  background: var(--glow-lamp);
+}
+
+/* ---------- Позначки даних (_conventions.md, розділ 10) ---------- */
+/* F19: ключове число — розмір і вага ключових чисел, «посилань» лишається звичайним */
+[data-direction="zakladky"] .drawer-head data {
+  font-family: var(--font-numbers); font-variant-numeric: var(--font-numbers-variant);
+  font-size: var(--number-key-size); font-weight: var(--weight-semibold); color: var(--color-text); line-height: var(--leading-tight);
+}
+/* F5: «щойно» — блідий маркер під словами */
+[data-direction="zakladky"] .meta [data-when="now"] { background: linear-gradient(transparent 55%, var(--color-accent-soft) 55%) right / calc(100% - 1em) 100% no-repeat; color: var(--color-text); } /* маркер — під словами, не під крапкою-роздільником */
+/* F20: «Вже переглянуто» — тон позначки людини й іконка ока, не лише текст */
+[data-direction="zakladky"] .meta [data-status="seen"] {
+  display: inline-flex; align-items: center; gap: var(--space-1); padding: 0 var(--space-2); border-radius: var(--radius-badge);
+  background: var(--status-link-seen-bg); color: var(--status-link-seen-fg);
+}
+[data-direction="zakladky"] .meta [data-status="seen"]::after {
+  content: ""; order: -1; width: 14px; height: 14px; background-color: currentColor;
+  -webkit-mask: var(--icon-eye) center / contain no-repeat; mask: var(--icon-eye) center / contain no-repeat;
+}
+[data-direction="zakladky"] .cards .meta > [data-status="seen"]::before { content: none; }
+/* F6: картка, яку знайшла перевірка «Вже в Шухляді» — обведена чорнилом */
+[data-direction="zakladky"] .cards article[data-duplicate] { outline: var(--border-width-field) solid var(--color-primary); outline-offset: 2px; }
+/* F17: порядок списку — тихим рядком під заголовком */
+[data-direction="zakladky"] .recent-order { margin: calc(-1 * var(--space-2)) 0 var(--space-4); }
+
+/* ---------- F1: зріз книжки — головний прийом напряму (DESIGN.md, «Вибір») ---------- */
+[data-direction="zakladky"] .edge { margin: var(--space-6) 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-5); row-gap: var(--space-1); align-items: end; }
+[data-direction="zakladky"] .edge-title { grid-column: 1; grid-row: 1; margin: 0; align-self: center; font-size: var(--text-sm); color: var(--color-text-muted); white-space: nowrap; }
+[data-direction="zakladky"] .edge-flags, [data-direction="zakladky"] .edge-months { grid-column: 2; }
+[data-direction="zakladky"] .edge--loading { grid-template-columns: minmax(0, 1fr); }
+[data-direction="zakladky"] .edge--loading .edge-flags { grid-column: 1; }
+[data-direction="zakladky"] .edge-flags li { cursor: default; }
+[data-direction="zakladky"] .edge-flags {
+  list-style: none; margin: 0; padding: 0 0 0 var(--space-1);
+  display: flex; align-items: flex-end; gap: var(--chart-flag-gap); height: calc(var(--chart-flag-height) + var(--space-2));
+  border-left: var(--border-width-field) solid var(--chart-spine);
+  background: linear-gradient(var(--chart-paper), var(--chart-paper)) left bottom / 100% calc(var(--chart-flag-height) * 0.8) no-repeat;
+}
+[data-direction="zakladky"] .edge-flags li {
+  flex: 1; height: var(--chart-flag-height); background: var(--cat, var(--color-border)); border-radius: var(--radius-flag-edge);
+  transition: transform var(--duration-hover) var(--ease-out);
+}
+[data-direction="zakladky"] .edge-flags li:hover { transform: translateY(var(--flag-lift)); }
+[data-direction="zakladky"] .edge-months { display: flex; gap: var(--chart-flag-gap); margin: 0; padding-left: var(--space-2); font-size: var(--chart-label-size); color: var(--chart-label); }
+[data-direction="zakladky"] .edge-months span { min-width: 0; white-space: nowrap; overflow: hidden; padding-top: var(--space-1); border-top: var(--border-width-hairline) solid var(--chart-grid); }
+/* нове посилання «вкладається» прапорцем у зріз — і нічого не рухається, якщо людина просить менше руху */
+@media (prefers-reduced-motion: no-preference) {
+  [data-direction="zakladky"] .edge-flags li[data-when="now"] { animation: edge-tuck var(--duration-tuck) var(--ease-out) .3s both; }
+  @keyframes edge-tuck { from { transform: translateY(-14px); } to { transform: none; } }
+}
+[data-direction="zakladky"] .edge--loading .edge-flags li { opacity: .6; }
+
+[data-direction="zakladky"] .wf-illustration::after {
+  content: "Сюжет: розгорнута книжка з чистими сторінками; з верхнього краю визирає один паперовий прапорець, ще без підпису, — перша закладка чекає. Лише папір і прапорець: без облич, шухляд, дерева, папок і картотек.";
+  display: block; margin-top: var(--space-3); max-width: 60ch; color: var(--color-text-muted);
+}
+
+/* Кнопки, що стали посиланнями («Скасувати» в підтвердженні, «Закрити» у виборі категорії), поводяться як текстові посилання:
+   тонка сіра лінія → під курсором товща й чорнильна; не підстрибують і не сідають, як кнопки-стоси (рішення PM 2026-12-04) */
+[data-direction="zakladky"] .device .wf-status .wf-actions .wf-btn:not(.wf-primary)[href*="#skasovuiemo"],
+[data-direction="zakladky"] .device .cat-pick .wf-actions .wf-btn {
+  text-decoration-color: var(--color-text-muted); text-decoration-thickness: 1px; text-underline-offset: 3px;
+  transition: text-decoration-color var(--duration-hover) var(--ease-out);
+}
+[data-direction="zakladky"] .device .wf-status .wf-actions .wf-btn:not(.wf-primary)[href*="#skasovuiemo"]:is(:hover, :active),
+[data-direction="zakladky"] .device .cat-pick .wf-actions .wf-btn:is(:hover, :active) {
+  text-decoration-color: var(--color-text); text-decoration-thickness: 2px; transform: none; box-shadow: none;
+}
