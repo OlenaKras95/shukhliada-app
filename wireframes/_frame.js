@@ -74,3 +74,12 @@
     k.textContent = k.textContent.replace(/^Ctrl\+/, '⌘');
   });
 })();
+
+
+/* Зріз: ширина підпису місяця — за кількістю посилань у ньому (data-count, _conventions.md §10).
+   Кількість — дані, тож у розмітці лише число, а ширину рахує скрипт (рішення PM 2026-12-04) */
+(function () {
+  document.querySelectorAll('.edge-months [data-count]').forEach(function (el) {
+    el.style.flexGrow = el.getAttribute('data-count');
+  });
+})();

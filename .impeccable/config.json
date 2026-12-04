@@ -1,0 +1,18 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "em-dash-overuse",
+        "value": "*",
+        "files": [
+          "wireframes/drawer*.html",
+          "wireframes/search*.html"
+        ],
+        "createdAt": "2026-12-04T15:21:49.747Z",
+        "reason": "Рішення PM 2026-12-04: тире — частина голосу (voice.md, «Що вирішено після звірки»)"
+      }
+    ]
+  }
+}

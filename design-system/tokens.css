@@ -185,6 +185,13 @@
   --color-accent-edge: #8A867E;                         /* край нижніх аркушів — ще світліший, щоб стос читався на столі */
   --shadow-button-primary: 0 3px 0 -1px var(--color-accent-sheet), 0 3px 0 0 var(--color-accent-edge), 0 6px 0 -2px var(--color-accent-sheet), 0 6px 0 -1px var(--color-accent-edge), 0 8px 12px rgba(var(--shadow-warm), 0.18);
   --shadow-button-primary-pressed: 0 1px 0 -1px var(--color-accent-sheet), 0 1px 0 0 var(--color-accent-edge), 0 2px 4px rgba(var(--shadow-warm), 0.14);
+  /* Небезпечна дія — «Видалити назавжди» в попередженні (рішення PM 2026-12-04): той самий стос, колір помилки */
+  --color-danger: var(--color-error);                   /* #B42318 */
+  --color-on-danger: #FFFFFF;
+  --color-danger-sheet: #C9473C;                        /* нижні аркуші — світліший червоний */
+  --color-danger-edge: #C0675E;                         /* край аркушів — видно на столі (3,57:1) */
+  --shadow-button-danger: 0 3px 0 -1px var(--color-danger-sheet), 0 3px 0 0 var(--color-danger-edge), 0 6px 0 -2px var(--color-danger-sheet), 0 6px 0 -1px var(--color-danger-edge), 0 8px 12px rgba(var(--shadow-warm), 0.18);
+  --shadow-button-danger-pressed: 0 1px 0 -1px var(--color-danger-sheet), 0 1px 0 0 var(--color-danger-edge), 0 2px 4px rgba(var(--shadow-warm), 0.14);
   --shadow-button-sheets: 0 3px 0 -1px var(--color-surface), 0 3px 0 0 var(--chart-grid), 0 6px 0 -2px var(--color-surface), 0 6px 0 -1px var(--chart-grid), 0 8px 12px rgba(var(--shadow-warm), 0.14);
   --shadow-button-sheets-pressed: 0 1px 0 -1px var(--color-surface), 0 1px 0 0 var(--chart-grid), 0 2px 4px rgba(var(--shadow-warm), 0.10);
 
@@ -215,11 +222,12 @@
      Обведення — #5E5B55 (= --color-text-muted): так іконку можна ставити тлом поля.
      Як маску (mask-image) — колір бере від background-color, тобто від тексту поруч. */
   --icon-magnifier: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%235E5B55' stroke-linecap='round' stroke-width='1.5'%3E%3Ccircle cx='11.5' cy='11.5' r='9.5'/%3E%3Cpath d='M18.2168 18.2178L21.9994 22.0004'/%3E%3C/g%3E%3C/svg%3E"); /* пошук */
-  --icon-clipboard-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%235E5B55' stroke-linecap='round' stroke-width='1.5'%3E%3Cpath d='M16 4C18.175 4.01211 19.3529 4.10856 20.1213 4.87694C21 5.75562 21 7.16983 21 9.99826V15.9983C21 18.8267 21 20.2409 20.1213 21.1196C19.2426 21.9983 17.8284 21.9983 15 21.9983H9C6.17157 21.9983 4.75736 21.9983 3.87868 21.1196C3 20.2409 3 18.8267 3 15.9983V9.99826C3 7.16983 3 5.75562 3.87868 4.87694C4.64706 4.10856 5.82497 4.01211 8 4'/%3E%3Cpath d='M9.5 6H14.5C15.3284 6 16 5.32843 16 4.5V3.5C16 2.67157 15.3284 2 14.5 2H9.5C8.67157 2 8 2.67157 8 3.5V4.5C8 5.32843 8.67157 6 9.5 6Z'/%3E%3Cpath d='M15 13L12 13M12 13L9 13M12 13L12 10M12 13L12 16'/%3E%3C/g%3E%3C/svg%3E"); /* вставити */
   --icon-menu-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%235E5B55' d='M7 12C7 13.1046 6.10457 14 5 14C3.89543 14 3 13.1046 3 12C3 10.8954 3.89543 10 5 10C6.10457 10 7 10.8954 7 12Z'/%3E%3Cpath fill='%235E5B55' d='M14 12C14 13.1046 13.1046 14 12 14C10.8954 14 10 13.1046 10 12C10 10.8954 10.8954 10 12 10C13.1046 10 14 10.8954 14 12Z'/%3E%3Cpath fill='%235E5B55' d='M21 12C21 13.1046 20.1046 14 19 14C17.8954 14 17 13.1046 17 12C17 10.8954 17.8954 10 19 10C20.1046 10 21 10.8954 21 12Z'/%3E%3C/svg%3E"); /* ще дії «⋯» — Solar bold: заповнені крапки (виняток зі стилю linear, рішення PM 2026-12-04) */
   --icon-user-circle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%235E5B55' stroke-linecap='round' stroke-width='1.5'%3E%3Ccircle cx='12' cy='9' r='3'/%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M17.9696 20C17.8105 17.1085 16.9252 15 12.0004 15C7.0757 15 6.1904 17.1085 6.03125 20'/%3E%3C/g%3E%3C/svg%3E"); /* акаунт */
   --icon-tag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%235E5B55' stroke-linecap='round' stroke-width='1.5'%3E%3Cpath d='M2.85574 7.39057L2.57231 8.61875C2.08083 10.7485 1.83509 11.8134 2.12264 12.816C2.41018 13.8186 3.18295 14.5914 4.72848 16.1369L6.55812 17.9665C9.24711 20.6555 10.5916 22 12.2623 22C13.933 22 15.2775 20.6555 17.9665 17.9665C20.6555 15.2775 22 13.933 22 12.2623C22 10.5916 20.6555 9.24711 17.9665 6.55812L16.1369 4.72848C14.5914 3.18295 13.8186 2.41018 12.816 2.12264C11.8134 1.83509 10.7485 2.08083 8.61875 2.57231L7.39057 2.85574C5.59881 3.26922 4.70292 3.47597 4.08944 4.08944C3.47597 4.70292 3.26922 5.59881 2.85574 7.39057Z'/%3E%3Ccircle cx='8.607' cy='8.879' r='2'/%3E%3Cpath d='M11.5413 18.4998L18.5203 11.5205'/%3E%3C/g%3E%3C/svg%3E"); /* тег */
   --icon-trash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%235E5B55' stroke-linecap='round' stroke-width='1.5'%3E%3Cpath d='M20.5 6h-17m15.333 2.5l-.46 6.9c-.177 2.654-.265 3.981-1.13 4.79s-2.196.81-4.856.81h-.774c-2.66 0-3.991 0-4.856-.81c-.865-.809-.954-2.136-1.13-4.79l-.46-6.9M9.5 11l.5 5m4.5-5l-.5 5'/%3E%3Cpath d='M6.5 6h.11a2 2 0 0 0 1.83-1.32l.034-.103l.097-.291c.083-.249.125-.373.18-.479a1.5 1.5 0 0 1 1.094-.788C9.962 3 10.093 3 10.355 3h3.29c.262 0 .393 0 .51.019a1.5 1.5 0 0 1 1.094.788c.055.106.097.23.18.479l.097.291A2 2 0 0 0 17.5 6'/%3E%3C/g%3E%3C/svg%3E"); /* Solar trash-bin-minimalistic, linear: «Видалити тег» (рішення PM 2026-12-04: щоб дія видалення відрізнялась від «Скинути фільтр») */
+  --icon-chevron-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%235E5B55' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m19 9l-7 6l-7-6'/%3E%3C/svg%3E"); /* Solar alt-arrow-down, linear: «Категорії ⌄», «Теги ⌄», стрілка фільтра в «Пошуку» */
+  --icon-close-circle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%235E5B55' stroke-width='1.5'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath stroke-linecap='round' d='m14.5 9.5l-5 5m0-5l5 5'/%3E%3C/g%3E%3C/svg%3E"); /* Solar close-circle, linear: «×» на картці «не вдалося» */
   --icon-check-circle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%235E5B55' stroke-linecap='round' stroke-width='1.5'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath stroke-linejoin='round' d='M8.5 12.5L10.5 14.5L15.5 9.5'/%3E%3C/g%3E%3C/svg%3E"); /* вдалося */
   --icon-danger-circle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%235E5B55' stroke-linecap='round' stroke-width='1.5'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 7V13'/%3E%3Cpath stroke-linejoin='round' d='M12 16H12.0001'/%3E%3C/g%3E%3C/svg%3E"); /* не вдалося */
   --icon-clock-circle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%235E5B55' stroke-linecap='round' stroke-width='1.5'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath stroke-linejoin='round' d='M12 8V12L14.5 14.5'/%3E%3C/g%3E%3C/svg%3E"); /* триває */
@@ -244,4 +252,32 @@
   --chart-paper: var(--color-surface);          /* смужка сторінок під прапорцями */
   --chart-flag-gap: 2px;
   --chart-flag-height: 20px; /* компактний зріз (рішення PM 2026-12-04): уся смужка з підписами — близько 40 px */
+
+  /* ---------- Розміри деталей (аудит 2026-12-04: жодних чисел у сторінках і CSS екранів) ---------- */
+  --icon-size-xs: 14px;                    /* око в «Вже переглянуто» */
+  --icon-size-sm: 16px;                    /* кошик, тег у порожньому сайдбарі, стрілка розділу */
+  --icon-size-md: 18px;                    /* значки статусів, посилання замість фавікона */
+  --icon-size-lg: 20px;                    /* «⋯», «×», лупа й посилання в полях */
+  --icon-size-xl: 32px;                    /* значок порожнього стану в «Пошуку» */
+  --icon-button-size: 36px;                /* «⋯» і «×» на картці */
+  --touch-target: 44px;                    /* ціль для пальця на телефоні (рішення PM 2026-12-04) */
+  --flag-mark-width: 10px;                 /* малий прапорець: сайдбар, підтвердження, вибір категорії, чипи — один розмір */
+  --flag-mark-height: 14px;
+  --flag-card-width: 20px;                 /* прапорець, що стирчить з краю картки */
+  --flag-card-height: 28px;
+  --button-stack-depth: 6px;               /* глибина стосу під кнопкою = нижній аркуш у --shadow-button-sheets; місце під ним, а не крок відступів */
+  --link-underline-offset: 3px;            /* підкреслення посилань: відступ від тексту */
+  --link-underline-rest: 1px;              /* тонка сіра лінія в спокої */
+  --link-underline-hover: 2px;             /* під курсором — товща й чорнильна */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;                /* і для рамки «Вже в Шухляді» */
+  --opacity-skeleton: 0.6;                 /* сірі прапорці зрізу під час завантаження */
+  --opacity-disabled: 0.45;                /* вимкнене «⋯» */
+  --opacity-inert: 0.45;                   /* решта шару, поки людина відповідає на попередження */
+  --illustration-min-height: 200px;        /* рамка ілюстрації порожнього стану — однакова на всіх екранах */
+  --illustration-frame-width: 176px;       /* рамка ілюстрації в повідомленні «не вдалося» */
+  --illustration-frame-min-height: 104px;
+  --illustration-frame-width-compact: 140px;      /* та сама рамка всередині картки: картка вужча за повідомлення */
+  --illustration-frame-min-height-compact: 88px;
+  --illustration-frame-min-height-phone: 72px;    /* на телефоні рамка йде під текстом */
 }
