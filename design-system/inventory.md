@@ -16,7 +16,7 @@
 | Рамка екрана | `.device` | — лише прототип | усі | Стіл з зерном паперу, у якому лежить екран | `--color-bg`, `--texture-desk`, `--radius-lg` |
 | Знак у шапці | `.wf-brand` | `LogoMark` | усі | Темна шухляда з закладкою (малюнок PM, `design-system/logo.svg`) замість слова «Шухляда»; слово — для екранного читача | `--logo-mark`, `--logo-size`, `--logo-width` |
 | Поле пошуку | `.wf-search` | `SearchField` | усі | Пошук з будь-якого місця, `Ctrl+K` | `--icon-magnifier`, `--elevation-flat`, `--icon-size-lg` |
-| Меню на телефоні | `.wf-burger`, `.wf-menu-close`, `.wf-scrim` | `MobileNav` | усі | Відкрити й закрити сайдбар на телефоні | `--touch-target` |
+| Меню на телефоні | `.wf-burger`, `.wf-menu-close`, `.wf-scrim` | `MobileNav` | усі | Відкрити й закрити сайдбар на телефоні; під меню — тепле затемнення | `--touch-target`, `--color-scrim` |
 | Група сайдбара | `.wf-group`, `.wf-group-empty` | `SidebarGroup` | усі | «Категорії» і «Теги», що розгортаються; порожня група — іконка й підказка | `--icon-chevron-down`, `--icon-tag`, `--flag-mark-*` |
 | Сайдбар | `.device > nav` | `Sidebar` | «Моя Шухляда», категорії, теги, акаунт | `--space-*` |
 | Зона екрана | `.wf-zone` | — лише прототип (у коді — звичайні `section`) | усі | Смислова частина екрана: поле вставки, «Нещодавно додане» | `--space-*` |
@@ -30,7 +30,7 @@
 
 | Компонент | Клас | Ім'я в коді (етап 3) | Де | Що робить | Токени |
 |---|---|---|---|---|---|
-| Поле вставки | `.wf-zone[aria-labelledby^="save-title"] input` | `PasteField` | «Моя Шухляда» | Встав посилання — і воно вже в Шухляді; під полем — світло лампи | `--icon-link`, `--elevation-raised`, `--glow-lamp` |
+| Поле вставки | `.wf-zone[aria-labelledby^="save-title"] input` | `PasteField` | «Моя Шухляда» | Встав посилання — і воно вже в Шухляді; під полем — світло лампи | `--icon-link`, `--color-border-field`, `--elevation-raised`, `--glow-lamp` |
 | Підтвердження й повідомлення | `.wf-status` | `Notice` (тони `success`, `info`) | «Моя Шухляда», «Пошук» | «Збережено в Шухляді», «Вже в Шухляді», «Тег видалено» | `--status-link-saved-fg`, `--icon-check-circle`, `--radius-md` |
 | Повідомлення «не вдалося» | `.wf-status--error` | `Notice` з тоном `error` | `drawer-error`, `search-error` | Тепла картка з рамкою майбутньої ілюстрації | `--tone-error-fg`, `--icon-danger-circle`, `--illustration-frame-*` |
 | Попередження небезпечної дії | `.tag-warn` (`role="alertdialog"`) | `ConfirmDialog` | «Пошук» | «Видалити тег назавжди?»; кнопка підтвердження — колір помилки | `--icon-trash`, `--color-danger`, `--shadow-button-danger` |

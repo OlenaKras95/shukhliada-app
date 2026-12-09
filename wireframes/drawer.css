@@ -74,7 +74,7 @@
   border: var(--border-width-hairline) solid var(--color-border-strong);
   border-radius: var(--radius-control);
 }
-[data-direction="zakladky"] .device main input[type="text"] { border: var(--border-width-hairline) solid var(--color-border); box-shadow: var(--elevation-raised); padding: var(--space-3) var(--space-4); } /* рівень 2 — піднятий аркуш, як картки: без рамки чорнилом (рішення PM 2026-12-04) */ /* рішення PM 2026-12-04: замість рамки 2 px — тепле чорнило й м'яка тінь */
+[data-direction="zakladky"] .device main input[type="text"] { border: var(--border-width-hairline) solid var(--color-border-field); box-shadow: var(--elevation-raised); padding: var(--space-3) var(--space-4); } /* рівень 2 — піднятий аркуш, як картки: без рамки чорнилом (рішення PM 2026-12-04) */ /* рішення PM 2026-12-04: замість рамки 2 px — тепле чорнило й м'яка тінь */
 [data-direction="zakladky"] .device main input[type="text"]:focus { border-color: var(--color-text-muted); box-shadow: var(--elevation-raised-hover); }
 [data-direction="zakladky"] .device kbd { border-radius: var(--radius-control); font-size: var(--text-xs); padding: 1px var(--space-2); }
 
@@ -146,7 +146,7 @@
 [data-direction="zakladky"] .event-date b { font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--weight-semibold); color: var(--color-text); line-height: var(--leading-tight); }
 [data-direction="zakladky"] .event-date span { font-size: var(--text-sm); color: var(--color-text-muted); }
 
-/* кнопки: звичайна — аркуш з межею чорнилом; головна — жовтий маркер; однаково всюди */
+/* кнопки: звичайна — аркуш з межею чорнилом; головна — чорнило; однаково всюди */
 [data-direction="zakladky"] .device button,
 [data-direction="zakladky"] .device .wf-btn {
   background: var(--color-surface); color: var(--color-text);
@@ -407,6 +407,9 @@
 [data-direction="zakladky"] .device > nav details:first-of-type li a::before { position: static; transform: none; flex: none; margin-right: 0; } /* відступ до назви — gap посилання */
 [data-direction="zakladky"] .device > nav .wf-group summary { padding-left: var(--space-4); }
 [data-direction="zakladky"] .wf-group-empty { margin-left: var(--space-4); }
+
+/* Затемнення під меню на телефоні — тепле, як тіні, а не чорне з каркаса (рішення PM 2026-12-10) */
+[data-direction="zakladky"] .device.wf-menu-open > .wf-scrim { background: var(--color-scrim); }
 
 /* Знак замість слова «Шухляда» в шапці: слово лишається в розмітці для екранного читача, видно знак */
 [data-direction="zakladky"] .device > header { column-gap: var(--space-8); } /* поле пошуку починається там, де колонка контенту */
