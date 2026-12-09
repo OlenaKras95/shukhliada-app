@@ -18,13 +18,15 @@
 ## Настрій
 М'який, теплий, людяний: затишний особистий простір, а не робочий інструмент.
 
+Візуальний напрям — **«Закладки»**: Шухляда як книжка, з якої визирають закладки. Білі аркуші й тепле чорнило на столі з зерном паперу; колір мають лише прапорці 8 категорій. Чому так і звідки кожне значення — [DESIGN.md](./DESIGN.md).
+
 ## Стек
 Next.js · Tailwind CSS · Supabase · Vercel
 
 ## Етапи
 0. Дослідження — завершено
-1. Клікабельний прототип з тестовими даними (зараз)
-2. Бенчмарк і візуальний напрям
+1. Клікабельний прототип з тестовими даними — вайрфрейми всіх екранів і станів готові
+2. Бенчмарк і візуальний напрям (зараз): обрано «Закладки»; «Моя Шухляда» і «Пошук» уже в ньому
 3. Робочий застосунок
 
 Повний бриф лежить у [CLAUDE.md](./CLAUDE.md).
@@ -50,9 +52,20 @@ Next.js · Tailwind CSS · Supabase · Vercel
 | Голос продукту: принципи, словник, заборонене, правила мікрокопі | [voice.md](./voice.md) |
 | Тексти інтерфейсу: ключі, «було» і «стало» — джерело правди тексту | [microcopy.md](./microcopy.md) |
 | Мова конкурентів (розділ ресерчу) | [research/research.md, «Мова конкурентів»](./research/research.md#мова-конкурентів) |
-| Правила вайрфреймів: рамка, стани, вкладки, підписи зон | [wireframes/_conventions.md](./wireframes/_conventions.md) |
-| Вайрфрейм «Моя Шухляда» (головний) і стани | [drawer.html](./wireframes/drawer.html) · [на сайті](https://olenakras95.github.io/shukhliada-app/wireframes/drawer.html) |
-| Вайрфрейм «Пошук» і стани; попередження для тегу без посилань | [search.html](./wireframes/search.html) · [search-empty.html#vydalyty-teh](./wireframes/search-empty.html#vydalyty-teh) · [на сайті](https://olenakras95.github.io/shukhliada-app/wireframes/search.html) |
+| Правила вайрфреймів: рамка, стани, вкладки, підписи зон, сірі екрани й екрани в кольорі, позначки `data-*` | [wireframes/_conventions.md](./wireframes/_conventions.md) |
+| Візуальний напрям: смак, атрибути, вибір «Закладок», звідки кожне значення, іконки, контраст, рішення після аудиту | [DESIGN.md](./DESIGN.md) |
+| Продукт коротко для дизайн-скілу impeccable: користувачі, бренд, стек | [PRODUCT.md](./PRODUCT.md) |
+| Токени: кольори, шрифти, радіуси, тіні, відступи, графік, іконки, розміри — усі значення напряму | [design-system/tokens.css](./design-system/tokens.css) |
+| Перевірка контрасту всіх пар кольорів: `node design-system/contrast.mjs` | [design-system/contrast.mjs](./design-system/contrast.mjs) |
+| Реєстр компонентів: клас у вайрфреймі й ім'я в коді етапу 3 | [design-system/inventory.md](./design-system/inventory.md) |
+| Референси й прийоми, на які спирається напрям (Bear, Craft, Headspace, Kinopio…) | [concept/references.md](./concept/references.md) |
+| Три візуальні напрями для вибору | [concept/directions.html](./concept/directions.html) · [на сайті](https://olenakras95.github.io/shukhliada-app/concept/directions.html) |
+| Обраний напрям «Закладки» з мозаїкою — варіанти | [concept/zakladky.html](./concept/zakladky.html) · [на сайті](https://olenakras95.github.io/shukhliada-app/concept/zakladky.html) |
+| Знак Шухляди: обрана охра й жовта версія, у розмірах і в шапці | [concept/logo.html](./concept/logo.html) · [на сайті](https://olenakras95.github.io/shukhliada-app/concept/logo.html) |
+| Знак (SVG для сайту, PNG для іконки телефона, квадратний для вкладки браузера) | [design-system/logo.svg](./design-system/logo.svg) · [logo.png](./design-system/logo.png) · [logo-square.png](./design-system/logo-square.png) |
+| Іконки сайтів для тестових карток | [wireframes/favicons/](./wireframes/favicons/) |
+| Вайрфрейм «Моя Шухляда» (головний) і стани — у напрямі «Закладки» | [drawer.html](./wireframes/drawer.html) · [на сайті](https://olenakras95.github.io/shukhliada-app/wireframes/drawer.html) |
+| Вайрфрейм «Пошук» (контрастний) і стани — у напрямі «Закладки»; попередження для тегу без посилань | [search.html](./wireframes/search.html) · [search-empty.html#vydalyty-teh](./wireframes/search-empty.html#vydalyty-teh) · [на сайті](https://olenakras95.github.io/shukhliada-app/wireframes/search.html) |
 | Вайрфрейм «Посилання» і стани; дані сторінки підтягуються | [link.html](./wireframes/link.html) · [link-loading.html#pidtiahuietsia](./wireframes/link-loading.html#pidtiahuietsia) · [на сайті](https://olenakras95.github.io/shukhliada-app/wireframes/link.html) |
 | Вайрфрейм «Акаунт» і стани; «назавжди» для порожньої Шухляди | [account.html](./wireframes/account.html) · [account-empty.html#nazavzhdy](./wireframes/account-empty.html#nazavzhdy) · [на сайті](https://olenakras95.github.io/shukhliada-app/wireframes/account.html) |
 | Вайрфрейм «Вхід» і стани | [login.html](./wireframes/login.html) · [на сайті](https://olenakras95.github.io/shukhliada-app/wireframes/login.html) |

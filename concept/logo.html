@@ -1,0 +1,183 @@
+<!doctype html>
+<!--
+  Знак Шухляди — варіанти (етап 2, напрям «Закладки», DESIGN.md).
+  Раунди 1–2 (2026-12-07, 12-09): мої варіанти — PM: «не зрозуміло, що намальовано», «занадто прості».
+  Раунд 3 (2026-12-09): перемальовка референсів PM у SVG. Раунд 4 (2026-12-10): PM — «просто взяти мої варіанти»: ../design-system/logo.svg і logo-yellow.svg як є.
+  Обрано охру (2026-12-10): design-system/logo.svg, токен --logo-mark.
+-->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шухляда · знак, варіанти</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap">
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="../wireframes/_frame.css">
+<link rel="stylesheet" href="../wireframes/drawer.css">
+<style>
+.v-ochre { --logo-mark: url("../design-system/logo.svg"); } /* шлях від drawer.css, де змінну вжито */
+.v-yellow { --logo-mark: url("../concept/logo-yellow.svg"); } /* шлях від drawer.css, де змінну вжито */
+body { background: var(--color-bg) var(--texture-desk) 0 0 / var(--texture-desk-size) repeat; color: var(--color-text); font-family: var(--font-ui); font-size: var(--text-base); line-height: var(--leading-body); }
+.page { max-width: 1280px; margin: 0 auto; padding: var(--space-8) var(--space-6) var(--space-10); }
+h1.title { font-family: var(--font-display); font-weight: var(--weight-semibold); font-size: var(--text-xl); margin: 0 0 var(--space-3); }
+.intro { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-8); align-items: start; margin-bottom: var(--space-8); }
+.intro p { margin: 0 0 var(--space-2); max-width: 68ch; }
+.intro ul { margin: 0 0 var(--space-2); padding-left: var(--space-5); max-width: 68ch; }
+.refs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.sketch { margin: 0; background: var(--color-surface); border-radius: var(--radius-md); box-shadow: var(--elevation-raised); padding: var(--space-3); }
+.sketch img { display: block; width: 100%; height: auto; }
+.sketch figcaption { margin-top: var(--space-2); font-size: var(--text-xs); color: var(--color-text-muted); }
+.variants { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin-bottom: var(--space-10); }
+.variant { background: var(--color-surface); border-radius: var(--radius-md); box-shadow: var(--elevation-raised); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); }
+.variant .big { display: grid; place-items: center; padding: var(--space-4) 0; }
+.variant h2 { margin: 0; font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--weight-semibold); line-height: var(--leading-snug); }
+.variant p { margin: 0; font-size: var(--text-sm); color: var(--color-text-muted); max-width: 60ch; }
+.sizes { display: flex; align-items: flex-end; gap: var(--space-5); padding-top: var(--space-4); border-top: var(--border-width-hairline) solid var(--color-border); }
+.sizes figure { margin: 0; display: grid; justify-items: center; gap: var(--space-1); }
+.sizes figcaption { font-size: var(--text-xs); color: var(--color-text-muted); }
+.sizes .px { display: flex; align-items: center; gap: var(--space-3); margin-left: auto; }
+.px canvas { width: 64px; height: 64px; image-rendering: pixelated; background: var(--color-surface); box-shadow: inset 0 0 0 var(--border-width-hairline) var(--color-border); }
+.fav { display: inline-block; width: 16px; height: 16px; background: var(--src) center / contain no-repeat; }
+.variant .big img { max-width: 100%; height: auto; }
+.tab { display: flex; align-items: center; gap: var(--space-2); padding-top: var(--space-3); border-top: var(--border-width-hairline) solid var(--color-border); font-size: var(--text-xs); }
+.tab .fav + span { flex: 1; }
+.tab .x { color: var(--color-text-muted); }
+h2.section { font-family: var(--font-display); font-weight: var(--weight-semibold); font-size: var(--text-lg); margin: 0 0 var(--space-4); }
+.in-apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+.in-app h3 { margin: 0 0 var(--space-2); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+.in-app .device { width: 100%; margin: 0; height: auto; min-height: 0; grid-template-columns: 200px 1fr; }
+.in-app .device > header { grid-template-columns: 176px minmax(0, 1fr); }
+.in-app .device > main { overflow: hidden; }
+[data-direction="zakladky"] .in-app .wf-brand::before { width: calc(var(--logo-size) * 81 / 57); } /* знак 81×57 */
+[data-direction="zakladky"] .in-app .drawer-head .mock-title { margin: 0; color: var(--color-text); font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--weight-semibold); line-height: var(--leading-tight); }
+@media (max-width: 1100px) { .variants, .in-apps, .intro { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-direction="zakladky">
+<main class="page">
+  <div class="intro">
+    <div>
+      <h1 class="title">Знак Шухляди: обрано охру</h1>
+      <p>Твої два знаки як є, з твоїх SVG — лише обрізано порожні поля з боків. Поруч лежать твої PNG 944×654 (<a href="../design-system/logo.png">охра</a>, <a href="logo-yellow.png">жовтий</a>) — з них зробимо іконку для домашнього екрана телефона, де потрібна картинка, а не SVG. Нижче — у розмірах 64, 40 (шапка) і 24 px за висотою, у вкладці браузера (16 px) і на шапці «Моєї Шухляди».</p>
+      <p>Обрано охру (рішення PM 2026-12-10): знак тепер у <code>design-system/logo.svg</code> і стоїть у шапці «Моєї Шухляди» й «Пошуку». Жовта версія лишається тут для історії. Раунди 1–3 (мої варіанти й перемальовка) прибрано.</p>
+    </div>
+  </div>
+
+  <div class="variants">
+    <article class="variant">
+      <div class="big"><img src="../design-system/logo.svg" alt="Темна шухляда з охристими лініями, синя ручка, охриста закладка" width="324" height="228"></div>
+      <h2>Охра — обрано</h2>
+      <p>Чорнило #23211D, гірчиця #B58414 і синій #2F5F9E — усі три кольори вже є в токенах. Гірчиця — колір категорії «Курси».</p>
+      <div class="sizes" aria-label="Розміри">
+        <figure><img src="../design-system/logo.svg" alt="" height="64" width="114"><figcaption class="num">64</figcaption></figure>
+        <figure><img src="../design-system/logo.svg" alt="" height="40" width="71"><figcaption class="num">40 · шапка</figcaption></figure>
+        <figure><img src="../design-system/logo.svg" alt="" height="24" width="43"><figcaption class="num">24</figcaption></figure>
+        <figure><span class="fav" style="--src: url(../design-system/logo.svg)"></span><figcaption class="num">16</figcaption></figure>
+        <figure class="px"><canvas width="16" height="16" data-src="../design-system/logo.svg" aria-hidden="true"></canvas><figcaption>16 px справжніми пікселями, ×4</figcaption></figure>
+      </div>
+      <div class="tab" aria-label="Вкладка браузера, 16 px"><span class="fav" style="--src: url(../design-system/logo.svg)"></span><span>Моя Шухляда</span><span class="x" aria-hidden="true">×</span></div>
+    </article>
+    <article class="variant">
+      <div class="big"><img src="logo-yellow.svg" alt="Темна шухляда з жовтими лініями, яскраво-синя ручка, жовта закладка" width="324" height="228"></div>
+      <h2>Жовтий</h2>
+      <p>Жовтий #FEDA5F і синій #005CE7 — обох немає в токенах; яскравіший і контрастніший.</p>
+      <div class="sizes" aria-label="Розміри">
+        <figure><img src="logo-yellow.svg" alt="" height="64" width="114"><figcaption class="num">64</figcaption></figure>
+        <figure><img src="logo-yellow.svg" alt="" height="40" width="71"><figcaption class="num">40 · шапка</figcaption></figure>
+        <figure><img src="logo-yellow.svg" alt="" height="24" width="43"><figcaption class="num">24</figcaption></figure>
+        <figure><span class="fav" style="--src: url(logo-yellow.svg)"></span><figcaption class="num">16</figcaption></figure>
+        <figure class="px"><canvas width="16" height="16" data-src="logo-yellow.svg" aria-hidden="true"></canvas><figcaption>16 px справжніми пікселями, ×4</figcaption></figure>
+      </div>
+      <div class="tab" aria-label="Вкладка браузера, 16 px"><span class="fav" style="--src: url(logo-yellow.svg)"></span><span>Моя Шухляда</span><span class="x" aria-hidden="true">×</span></div>
+    </article>
+  </div>
+
+  <h2 class="section">На «Моїй Шухляді», шапка 40 px</h2>
+  <div class="in-apps">
+  <section class="in-app">
+    <h3>Охра</h3>
+    <div class="device v-ochre">
+      <header>
+        <p class="wf-brand">Шухляда</p>
+        <form role="search" class="wf-search" onsubmit="return false">
+          <label for="q-ochre" class="vh">Шукати в Шухляді</label>
+          <input id="q-ochre" type="search" autocomplete="off" placeholder="Шукай — знайдемо й з одруківкою">
+          <kbd>Ctrl+K</kbd>
+        </form>
+      </header>
+      <nav aria-label="Розділи Шухляди">
+        <ul><li><a href="../wireframes/drawer.html" aria-current="page">Моя Шухляда</a></li></ul>
+        <details class="wf-group" open>
+          <summary>Категорії</summary>
+          <ul>
+            <li><a href="../wireframes/drawer.html"><span>Фільми й серіали</span> <span>12</span></a></li>
+            <li><a href="../wireframes/drawer.html"><span>Місця</span> <span>7</span></a></li>
+            <li><a href="../wireframes/drawer.html"><span>Статті й ресурси</span> <span>13</span></a></li>
+          </ul>
+        </details>
+      </nav>
+      <main>
+        <div class="drawer-head">
+          <p class="mock-title">Моя Шухляда</p>
+          <p>· <data value="48">48</data><span class="vh"> посилань</span></p>
+        </div>
+        <section class="wf-zone" aria-label="Зберегти посилання">
+          <form onsubmit="return false">
+            <label for="p-ochre">Встав посилання — і воно вже в Шухляді</label>
+            <input id="p-ochre" type="text" inputmode="url" autocomplete="off" placeholder="наприклад, youtube.com/watch?v=…">
+          </form>
+        </section>
+      </main>
+    </div>
+  </section>
+  <section class="in-app">
+    <h3>Жовтий</h3>
+    <div class="device v-yellow">
+      <header>
+        <p class="wf-brand">Шухляда</p>
+        <form role="search" class="wf-search" onsubmit="return false">
+          <label for="q-yellow" class="vh">Шукати в Шухляді</label>
+          <input id="q-yellow" type="search" autocomplete="off" placeholder="Шукай — знайдемо й з одруківкою">
+          <kbd>Ctrl+K</kbd>
+        </form>
+      </header>
+      <nav aria-label="Розділи Шухляди">
+        <ul><li><a href="../wireframes/drawer.html" aria-current="page">Моя Шухляда</a></li></ul>
+        <details class="wf-group" open>
+          <summary>Категорії</summary>
+          <ul>
+            <li><a href="../wireframes/drawer.html"><span>Фільми й серіали</span> <span>12</span></a></li>
+            <li><a href="../wireframes/drawer.html"><span>Місця</span> <span>7</span></a></li>
+            <li><a href="../wireframes/drawer.html"><span>Статті й ресурси</span> <span>13</span></a></li>
+          </ul>
+        </details>
+      </nav>
+      <main>
+        <div class="drawer-head">
+          <p class="mock-title">Моя Шухляда</p>
+          <p>· <data value="48">48</data><span class="vh"> посилань</span></p>
+        </div>
+        <section class="wf-zone" aria-label="Зберегти посилання">
+          <form onsubmit="return false">
+            <label for="p-yellow">Встав посилання — і воно вже в Шухляді</label>
+            <input id="p-yellow" type="text" inputmode="url" autocomplete="off" placeholder="наприклад, youtube.com/watch?v=…">
+          </form>
+        </section>
+      </main>
+    </div>
+  </section>
+  </div>
+</main>
+<script>
+/* 16 px справжніми пікселями: вписуємо знак у полотно 16×16 і збільшуємо без згладжування */
+document.querySelectorAll('.px canvas').forEach(function (c) {
+  var img = new Image();
+  img.onload = function () { var h = 16 * 57 / 81; c.getContext('2d').drawImage(img, 0, (16 - h) / 2, 16, h); };
+  img.src = c.getAttribute('data-src');
+});
+</script>
+<script src="../_nav/nav.js" data-root="../"></script>
+</body>
+</html>

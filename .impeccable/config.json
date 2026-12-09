@@ -1,0 +1,36 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "em-dash-overuse",
+        "value": "*",
+        "files": [
+          "wireframes/drawer*.html",
+          "wireframes/search*.html"
+        ],
+        "createdAt": "2026-12-04T15:21:49.747Z",
+        "reason": "Рішення PM 2026-12-04: тире — частина голосу (voice.md, «Що вирішено після звірки»)"
+      },
+      {
+        "rule": "em-dash-overuse",
+        "value": "*",
+        "files": [
+          "concept/logo.html"
+        ],
+        "createdAt": "2026-12-06T22:51:21.894Z",
+        "reason": "Рішення PM 2026-12-04: тире — частина голосу (voice.md); на сторінці — тексти продукту з microcopy.md"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "concept/logo.html"
+        ],
+        "createdAt": "2026-12-06T22:51:22.076Z",
+        "reason": "Хибне спрацювання: .wf-zone у копії шапки має border: 0 у drawer.css, детектор бачить лише ранішу рамку з _frame.css"
+      }
+    ]
+  }
+}

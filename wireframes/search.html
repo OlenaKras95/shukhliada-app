@@ -24,6 +24,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Пошук · вайрфрейм</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap"> <!-- шрифти напряму «Закладки» -->
+  <link rel="stylesheet" href="../design-system/tokens.css"> <!-- значення напряму «Закладки»: лише звідси -->
+  <link rel="icon" href="../design-system/logo-square.png" type="image/png"> <!-- квадратна версія знака для вкладки (DESIGN.md, рядок «Знак у шапці») -->
   <link rel="stylesheet" href="_frame.css">
   <link rel="stylesheet" href="drawer.css"> <!-- картки — ті самі, що на «Моїй Шухляді» -->
   <link rel="stylesheet" href="search.css">
@@ -46,7 +51,7 @@
     body:has(#vydalyty-teh:target) .wf-note__variant[data-variant="vydalyty-teh"] { display: block; }
   </style>
 </head>
-<body>
+<body data-direction="zakladky"> <!-- напрям «Закладки» (DESIGN.md), як на «Моїй Шухляді»; стилі шару — search.css під цією позначкою -->
 
 <!-- Стани екрана — інструмент перегляду вайрфрейму, поза рамкою (_conventions.md, розділ 7). Успіх — лише для видалення тегу (flow «R3, далі») -->
 <nav class="wf-states" aria-label="Стани шару «Пошук»">
@@ -165,7 +170,7 @@
   <main inert>
     <div class="drawer-head">
       <h1>Моя Шухляда</h1>
-      <p>48 посилань</p>
+      <p>· <data value="48">48</data><span class="vh"> посилань</span></p>
     </div>
 
     <!-- Зона 1. Поле для вставки — R1, main job «відкласти». Нагорі: на телефоні це перше, що бачить П1 -->
@@ -173,24 +178,33 @@
       <h2 id="save-title" class="vh">Зберегти посилання</h2>
       <form action="drawer-loading.html#vkladaietsia"> <!-- вставка → «вкладається»; Ctrl+V будь-де — етап 3 -->
         <label for="paste">Встав посилання — і воно вже в Шухляді</label>
-        <input id="paste" name="link" type="text" inputmode="url" autocomplete="off"> <!-- без кнопки «Зберегти»: вставка і є збереження -->
+        <input id="paste" name="link" type="text" inputmode="url" autocomplete="off" placeholder="наприклад, youtube.com/watch?v=…"> <!-- без кнопки «Зберегти»: вставка і є збереження -->
         <p class="wf-hint wf-desktop-only">Або натисни <kbd>Ctrl+V</kbd> будь-де в Шухляді</p>
       </form>
     </section>
+
+    <!-- Зріз (напрям «Закладки», DESIGN.md; sitemap.md, «Що на кожному екрані»): кожне посилання — прапорець кольору своєї категорії, за датою додавання, новіше ліворуч.
+         Тексти — microcopy.md, drawer.edge.* -->
+    <figure class="edge" role="img" tabindex="0" aria-label="Усі 48 посилань за датою додавання, новіше ліворуч: листопад — 18, жовтень — 16, вересень — 14. За категоріями: Фільми й серіали — 12, Місця — 7, Статті й ресурси — 13, Документи — 4, Події — 3, Курси — 5, Покупки — 2, Інше — 2">
+      <p class="edge-title" aria-hidden="true">Усі 48 за часом</p> <!-- drawer.edge.title -->
+      <ol class="edge-flags"><li data-cat="films" data-label="Фільми й серіали · додано сьогодні"></li><li data-cat="shop" data-label="Покупки · додано сьогодні"></li><li data-cat="articles" data-label="Статті й ресурси · додано сьогодні"></li><li data-cat="docs" data-label="Документи · додано вчора"></li><li data-cat="places" data-label="Місця · додано вчора"></li><li data-cat="events" data-label="Події · додано 23 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 22 листопада"></li><li data-cat="other" data-label="Інше · додано 20 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 18 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 16 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 14 листопада"></li><li data-cat="places" data-label="Місця · додано 12 листопада"></li><li data-cat="courses" data-label="Курси · додано 11 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 9 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 7 листопада"></li><li data-cat="docs" data-label="Документи · додано 5 листопада"></li><li data-cat="places" data-label="Місця · додано 3 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 1 листопада"></li><li data-cat="events" data-label="Події · додано 31 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 29 жовтня"></li><li data-cat="courses" data-label="Курси · додано 27 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 25 жовтня"></li><li data-cat="shop" data-label="Покупки · додано 23 жовтня"></li><li data-cat="places" data-label="Місця · додано 21 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 19 жовтня"></li><li data-cat="other" data-label="Інше · додано 17 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 15 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 13 жовтня"></li><li data-cat="places" data-label="Місця · додано 11 жовтня"></li><li data-cat="courses" data-label="Курси · додано 9 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 7 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 5 жовтня"></li><li data-cat="docs" data-label="Документи · додано 3 жовтня"></li><li data-cat="places" data-label="Місця · додано 1 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 30 вересня"></li><li data-cat="events" data-label="Події · додано 28 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 26 вересня"></li><li data-cat="courses" data-label="Курси · додано 23 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 21 вересня"></li><li data-cat="places" data-label="Місця · додано 19 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 17 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 14 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 12 вересня"></li><li data-cat="courses" data-label="Курси · додано 10 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 8 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 5 вересня"></li><li data-cat="docs" data-label="Документи · додано 3 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 1 вересня"></li></ol>
+      <p class="edge-months" aria-hidden="true"><span data-count="18">листопад</span><span data-count="16">жовтень</span><span data-count="14">вересень</span></p>
+    </figure>
 
     <!-- Зона 2. «Нещодавно додане» — новіше першим, на всю ширину. Дотик до назви відкриває сторінку сайту,
          чип тегу — шар «Пошук» з фільтром тегу, «⋯» — шар «Посилання» (рішення PM 2026-11-22) -->
     <section class="wf-zone" aria-labelledby="recent-title">
       <h2 id="recent-title">Нещодавно додане</h2>
+      <p class="wf-hint recent-order">новіше першим</p> <!-- drawer.recent.order; порядок, а не назва (voice.md, «нещодавно додане») -->
       <ol class="cards">
         <li>
           <article>
-            <span class="wf-icon" aria-hidden="true"></span>
+            <img class="wf-icon" src="favicons/imdb.com.png" alt="" width="24" height="24">
             <div class="card-text">
               <h3><a href="https://www.imdb.com/title/tt0816692" target="_blank" rel="noopener">Interstellar (2014) — IMDb</a></h3>
               <div class="meta">
                 <span>imdb.com</span>
-                <span class="cat"><span class="vh">Категорія: </span>Фільми й серіали</span>
+                <span class="cat" data-cat="films"><span class="vh">Категорія: </span>Фільми й серіали</span>
                 <span>додано сьогодні</span>
                 <ul class="tags" aria-label="Теги">
                   <li><a class="wf-chip" href="search-loading.html#teh">на вихідні</a></li>
@@ -202,12 +216,12 @@
         </li>
         <li>
           <article>
-            <span class="wf-icon" aria-hidden="true"></span>
+            <img class="wf-icon" src="favicons/rozetka.com.ua.png" alt="" width="24" height="24">
             <div class="card-text">
               <h3><a href="https://rozetka.com.ua/ua/ryukzak-turystychnyi-40l" target="_blank" rel="noopener">Рюкзак туристичний 40 л</a></h3>
               <div class="meta">
                 <span>rozetka.com.ua</span>
-                <span class="cat"><span class="vh">Категорія: </span>Покупки</span>
+                <span class="cat" data-cat="shop"><span class="vh">Категорія: </span>Покупки</span>
                 <span>додано сьогодні</span>
                 <ul class="tags" aria-label="Теги">
                   <li><a class="wf-chip" href="search-loading.html#teh">карпати</a></li>
@@ -219,12 +233,12 @@
         </li>
         <li>
           <article>
-            <span class="wf-icon" aria-hidden="true"></span>
+            <img class="wf-icon" src="favicons/youtube.com.png" alt="" width="24" height="24">
             <div class="card-text">
               <h3><a href="https://www.youtube.com/watch?v=hike-backpack" target="_blank" rel="noopener">Як скласти рюкзак у похід</a></h3>
               <div class="meta">
                 <span>youtube.com</span>
-                <span class="cat"><span class="vh">Категорія: </span>Статті й ресурси</span>
+                <span class="cat" data-cat="articles"><span class="vh">Категорія: </span>Статті й ресурси</span>
                 <span>додано сьогодні</span>
                 <ul class="tags" aria-label="Теги">
                   <li><a class="wf-chip" href="search-loading.html#teh">карпати</a></li>
@@ -237,12 +251,12 @@
         </li>
         <li>
           <article>
-            <span class="wf-icon" aria-hidden="true"></span>
+            <img class="wf-icon" src="favicons/docs.google.com.png" alt="" width="24" height="24">
             <div class="card-text">
               <h3><a href="https://docs.google.com/document/d/karpaty-plan" target="_blank" rel="noopener">Поїздка в Карпати — план</a></h3>
               <div class="meta">
                 <span>docs.google.com</span>
-                <span class="cat"><span class="vh">Категорія: </span>Документи</span>
+                <span class="cat" data-cat="docs"><span class="vh">Категорія: </span>Документи</span>
                 <span>додано вчора</span>
                 <ul class="tags" aria-label="Теги">
                   <li><a class="wf-chip" href="search-loading.html#teh">карпати</a></li>
@@ -254,12 +268,12 @@
         </li>
         <li>
           <article>
-            <span class="wf-icon" aria-hidden="true"></span>
+            <img class="wf-icon" src="favicons/maps.google.com.png" alt="" width="24" height="24">
             <div class="card-text">
               <h3><a href="https://www.google.com/maps/place/khanenko-museum" target="_blank" rel="noopener">Музей Ханенків — Google Карти</a></h3>
               <div class="meta">
                 <span>google.com/maps</span> <!-- домен нічого не каже про сервіс — показуємо з першим розділом адреси -->
-                <span class="cat"><span class="vh">Категорія: </span>Місця</span>
+                <span class="cat" data-cat="places"><span class="vh">Категорія: </span>Місця</span>
                 <span>додано вчора</span>
                 <ul class="tags" aria-label="Теги">
                   <li><a class="wf-chip" href="search-loading.html#teh">київ</a></li>
@@ -272,12 +286,12 @@
         </li>
         <li>
           <article>
-            <span class="wf-icon" aria-hidden="true"></span>
+            <img class="wf-icon" src="favicons/eventbrite.com.png" alt="" width="24" height="24">
             <div class="card-text">
               <h3><a href="https://www.eventbrite.com/e/design-talks-kyiv" target="_blank" rel="noopener">Design Talks Kyiv</a></h3>
               <div class="meta">
                 <span>eventbrite.com</span>
-                <span class="cat"><span class="vh">Категорія: </span>Події</span>
+                <span class="cat" data-cat="events"><span class="vh">Категорія: </span>Події</span>
                 <span>додано 23 листопада</span>
                 <ul class="tags" aria-label="Теги">
                   <li><a class="wf-chip" href="search-loading.html#teh">дизайн</a></li>
@@ -286,18 +300,18 @@
               </div>
             </div>
             <!-- Дата події — поле «Дата події», лише для «Подій» (бриф §3.3) формат -->
-            <p class="event-date"><span>Подія</span> <b><time datetime="2026-12-05">5 грудня</time></b> <span>субота</span></p>
+            <p class="event-date"><b><time datetime="2026-12-05">5 грудня</time></b> <span>субота</span></p>
             <a class="wf-btn" href="link.html" aria-label="Змінити посилання «Design Talks Kyiv»">⋯</a>
           </article>
         </li>
         <li>
           <article>
-            <span class="wf-icon" aria-hidden="true"></span>
+            <img class="wf-icon" src="favicons/dou.ua.png" alt="" width="24" height="24">
             <div class="card-text">
               <h3><a href="https://dou.ua/lenta/articles/designer-interview" target="_blank" rel="noopener">Як дизайнеру підготуватися до співбесіди</a></h3>
               <div class="meta">
                 <span>dou.ua</span>
-                <span class="cat"><span class="vh">Категорія: </span>Статті й ресурси</span>
+                <span class="cat" data-cat="articles"><span class="vh">Категорія: </span>Статті й ресурси</span>
                 <span>додано 22 листопада</span>
                 <ul class="tags" aria-label="Теги">
                   <li><a class="wf-chip" href="search-loading.html#teh">робота</a></li>
@@ -317,7 +331,7 @@
               <h3><a href="https://telegra.ph/notes-11-20" target="_blank" rel="noopener">telegra.ph</a></h3>
               <div class="meta">
                 <span>telegra.ph</span>
-                <span class="cat"><span class="vh">Категорія: </span>Інше</span>
+                <span class="cat" data-cat="other"><span class="vh">Категорія: </span>Інше</span>
                 <span>додано 20 листопада</span>
               </div>
             </div>
@@ -326,14 +340,14 @@
         </li>
         <li>
           <article>
-            <span class="wf-icon" aria-hidden="true"></span>
+            <img class="wf-icon" src="favicons/letterboxd.com.png" alt="" width="24" height="24">
             <div class="card-text">
               <h3><a href="https://letterboxd.com/film/shadows-of-forgotten-ancestors" target="_blank" rel="noopener">Shadows of Forgotten Ancestors (1965)</a></h3>
               <div class="meta">
                 <span>letterboxd.com</span>
-                <span class="cat"><span class="vh">Категорія: </span>Фільми й серіали</span>
+                <span class="cat" data-cat="films"><span class="vh">Категорія: </span>Фільми й серіали</span>
                 <span>додано 18 листопада</span>
-                <span>Вже переглянуто</span>
+                <span data-status="seen">Вже переглянуто</span>
               </div>
             </div>
             <a class="wf-btn" href="link.html" aria-label="Змінити посилання «Shadows of Forgotten Ancestors (1965)»">⋯</a>
@@ -383,15 +397,16 @@
       </fieldset>
       <section class="results" aria-label="Нещодавно додане">
         <h3>Нещодавно додане</h3> <!-- поки запит порожній — новіше першим, щоб упізнати й без слова -->
+        <p class="wf-hint recent-order">новіше першим</p> <!-- drawer.recent.order -->
         <ol class="cards">
           <li>
             <article>
-              <span class="wf-icon" aria-hidden="true"></span>
+              <img class="wf-icon" src="favicons/imdb.com.png" alt="" width="24" height="24">
               <div class="card-text">
                 <h4><a href="https://www.imdb.com/title/tt0816692" target="_blank" rel="noopener">Interstellar (2014) — IMDb</a></h4>
                 <div class="meta">
                   <span>imdb.com</span>
-                  <span class="cat"><span class="vh">Категорія: </span>Фільми й серіали</span>
+                  <span class="cat" data-cat="films"><span class="vh">Категорія: </span>Фільми й серіали</span>
                   <span>додано сьогодні</span>
                   <ul class="tags" aria-label="Теги">
                     <li><a class="wf-chip" href="search-loading.html#teh">на вихідні</a></li>
@@ -403,12 +418,12 @@
           </li>
           <li>
             <article>
-              <span class="wf-icon" aria-hidden="true"></span>
+              <img class="wf-icon" src="favicons/rozetka.com.ua.png" alt="" width="24" height="24">
               <div class="card-text">
                 <h4><a href="https://rozetka.com.ua/ua/ryukzak-turystychnyi-40l" target="_blank" rel="noopener">Рюкзак туристичний 40 л</a></h4>
                 <div class="meta">
                   <span>rozetka.com.ua</span>
-                  <span class="cat"><span class="vh">Категорія: </span>Покупки</span>
+                  <span class="cat" data-cat="shop"><span class="vh">Категорія: </span>Покупки</span>
                   <span>додано сьогодні</span>
                   <ul class="tags" aria-label="Теги">
                     <li><a class="wf-chip" href="search-loading.html#teh">карпати</a></li>
@@ -420,12 +435,12 @@
           </li>
           <li>
             <article>
-              <span class="wf-icon" aria-hidden="true"></span>
+              <img class="wf-icon" src="favicons/youtube.com.png" alt="" width="24" height="24">
               <div class="card-text">
                 <h4><a href="https://www.youtube.com/watch?v=hike-backpack" target="_blank" rel="noopener">Як скласти рюкзак у похід</a></h4>
                 <div class="meta">
                   <span>youtube.com</span>
-                  <span class="cat"><span class="vh">Категорія: </span>Статті й ресурси</span>
+                  <span class="cat" data-cat="articles"><span class="vh">Категорія: </span>Статті й ресурси</span>
                   <span>додано сьогодні</span>
                   <ul class="tags" aria-label="Теги">
                     <li><a class="wf-chip" href="search-loading.html#teh">карпати</a></li>
@@ -438,12 +453,12 @@
           </li>
           <li>
             <article>
-              <span class="wf-icon" aria-hidden="true"></span>
+              <img class="wf-icon" src="favicons/docs.google.com.png" alt="" width="24" height="24">
               <div class="card-text">
                 <h4><a href="https://docs.google.com/document/d/karpaty-plan" target="_blank" rel="noopener">Поїздка в Карпати — план</a></h4>
                 <div class="meta">
                   <span>docs.google.com</span>
-                  <span class="cat"><span class="vh">Категорія: </span>Документи</span>
+                  <span class="cat" data-cat="docs"><span class="vh">Категорія: </span>Документи</span>
                   <span>додано вчора</span>
                   <ul class="tags" aria-label="Теги">
                     <li><a class="wf-chip" href="search-loading.html#teh">карпати</a></li>
@@ -455,12 +470,12 @@
           </li>
           <li>
             <article>
-              <span class="wf-icon" aria-hidden="true"></span>
+              <img class="wf-icon" src="favicons/maps.google.com.png" alt="" width="24" height="24">
               <div class="card-text">
                 <h4><a href="https://www.google.com/maps/place/khanenko-museum" target="_blank" rel="noopener">Музей Ханенків — Google Карти</a></h4>
                 <div class="meta">
                   <span>google.com/maps</span>
-                  <span class="cat"><span class="vh">Категорія: </span>Місця</span>
+                  <span class="cat" data-cat="places"><span class="vh">Категорія: </span>Місця</span>
                   <span>додано вчора</span>
                   <ul class="tags" aria-label="Теги">
                     <li><a class="wf-chip" href="search-loading.html#teh">київ</a></li>
@@ -513,12 +528,12 @@
         <ol class="cards">
           <li>
             <article>
-              <span class="wf-icon" aria-hidden="true"></span>
+              <img class="wf-icon" src="favicons/rozetka.com.ua.png" alt="" width="24" height="24">
               <div class="card-text">
                 <h4><a href="https://rozetka.com.ua/ua/ryukzak-turystychnyi-40l" target="_blank" rel="noopener">Рюкзак туристичний 40 л</a></h4>
                 <div class="meta">
                   <span>rozetka.com.ua</span>
-                  <span class="cat"><span class="vh">Категорія: </span>Покупки</span>
+                  <span class="cat" data-cat="shop"><span class="vh">Категорія: </span>Покупки</span>
                   <span>додано сьогодні</span>
                   <ul class="tags" aria-label="Теги">
                     <li><a class="wf-chip" href="search-loading.html#teh"><mark>карпати</mark></a></li>
@@ -531,12 +546,12 @@
           </li>
           <li>
             <article>
-              <span class="wf-icon" aria-hidden="true"></span>
+              <img class="wf-icon" src="favicons/youtube.com.png" alt="" width="24" height="24">
               <div class="card-text">
                 <h4><a href="https://www.youtube.com/watch?v=hike-backpack" target="_blank" rel="noopener">Як скласти рюкзак у похід</a></h4>
                 <div class="meta">
                   <span>youtube.com</span>
-                  <span class="cat"><span class="vh">Категорія: </span>Статті й ресурси</span>
+                  <span class="cat" data-cat="articles"><span class="vh">Категорія: </span>Статті й ресурси</span>
                   <span>додано сьогодні</span>
                   <ul class="tags" aria-label="Теги">
                     <li><a class="wf-chip" href="search-loading.html#teh"><mark>карпати</mark></a></li>
@@ -550,12 +565,12 @@
           </li>
           <li>
             <article>
-              <span class="wf-icon" aria-hidden="true"></span>
+              <img class="wf-icon" src="favicons/docs.google.com.png" alt="" width="24" height="24">
               <div class="card-text">
                 <h4><a href="https://docs.google.com/document/d/karpaty-plan" target="_blank" rel="noopener">Поїздка в <mark>Карпати</mark> — план</a></h4>
                 <div class="meta">
                   <span>docs.google.com</span>
-                  <span class="cat"><span class="vh">Категорія: </span>Документи</span>
+                  <span class="cat" data-cat="docs"><span class="vh">Категорія: </span>Документи</span>
                   <span>додано вчора</span>
                   <ul class="tags" aria-label="Теги">
                     <li><a class="wf-chip" href="search-loading.html#teh"><mark>карпати</mark></a></li>
@@ -568,12 +583,12 @@
           </li>
           <li>
             <article>
-              <span class="wf-icon" aria-hidden="true"></span>
+              <img class="wf-icon" src="favicons/send.monobank.ua.png" alt="" width="24" height="24">
               <div class="card-text">
                 <h4><a href="https://send.monobank.ua/jar/karpaty" target="_blank" rel="noopener">Банка «На <mark>Карпати</mark>»</a></h4>
                 <div class="meta">
                   <span>send.monobank.ua</span>
-                  <span class="cat"><span class="vh">Категорія: </span>Інше</span>
+                  <span class="cat" data-cat="other"><span class="vh">Категорія: </span>Інше</span>
                   <span>додано 15 листопада</span>
                   <ul class="tags" aria-label="Теги">
                     <li><a class="wf-chip" href="search-loading.html#teh"><mark>карпати</mark></a></li>
@@ -586,12 +601,12 @@
           </li>
           <li> <!-- тестове посилання для пошуку -->
             <article>
-              <span class="wf-icon" aria-hidden="true"></span>
+              <img class="wf-icon" src="favicons/booking.uz.gov.ua.png" alt="" width="24" height="24">
               <div class="card-text">
                 <h4><a href="https://booking.uz.gov.ua/train/kyiv-vorokhta" target="_blank" rel="noopener">Київ — Ворохта: квитки на потяг</a></h4>
                 <div class="meta">
                   <span>booking.uz.gov.ua</span>
-                  <span class="cat"><span class="vh">Категорія: </span>Статті й ресурси</span>
+                  <span class="cat" data-cat="articles"><span class="vh">Категорія: </span>Статті й ресурси</span>
                   <span>додано 14 листопада</span>
                   <ul class="tags" aria-label="Теги">
                     <li><a class="wf-chip" href="search-loading.html#teh"><mark>карпати</mark></a></li>
@@ -604,12 +619,12 @@
           </li>
           <li> <!-- тестове посилання для пошуку -->
             <article>
-              <span class="wf-icon" aria-hidden="true"></span>
+              <img class="wf-icon" src="favicons/maps.google.com.png" alt="" width="24" height="24">
               <div class="card-text">
                 <h4><a href="https://www.google.com/maps/place/hoverla" target="_blank" rel="noopener">Говерла — Google Карти</a></h4>
                 <div class="meta">
                   <span>google.com/maps</span>
-                  <span class="cat"><span class="vh">Категорія: </span>Місця</span>
+                  <span class="cat" data-cat="places"><span class="vh">Категорія: </span>Місця</span>
                   <span>додано 10 листопада</span>
                   <ul class="tags" aria-label="Теги">
                     <li><a class="wf-chip" href="search-loading.html#teh"><mark>карпати</mark></a></li>
@@ -627,12 +642,12 @@
         <ol class="cards">
           <li> <!-- тестове посилання для пошуку -->
             <article>
-              <span class="wf-icon" aria-hidden="true"></span>
+              <img class="wf-icon" src="favicons/youtube.com.png" alt="" width="24" height="24">
               <div class="card-text">
                 <h4><a href="https://www.youtube.com/watch?v=winter-karpaty" target="_blank" rel="noopener">Взимку в <mark>Карпатах</mark>: що взяти з собою</a></h4>
                 <div class="meta">
                   <span>youtube.com</span>
-                  <span class="cat"><span class="vh">Категорія: </span>Статті й ресурси</span>
+                  <span class="cat" data-cat="articles"><span class="vh">Категорія: </span>Статті й ресурси</span>
                   <span>додано 5 листопада</span>
                 </div>
                 <p class="match">Інша форма слова: «Карпатах»</p>
@@ -682,12 +697,12 @@
         <ol class="cards">
           <li>
             <article>
-              <span class="wf-icon" aria-hidden="true"></span>
+              <img class="wf-icon" src="favicons/maps.google.com.png" alt="" width="24" height="24">
               <div class="card-text">
                 <h4><a href="https://www.google.com/maps/place/khanenko-museum" target="_blank" rel="noopener"><mark>Музей</mark> Ханенків — Google Карти</a></h4>
                 <div class="meta">
                   <span>google.com/maps</span>
-                  <span class="cat"><span class="vh">Категорія: </span>Місця</span>
+                  <span class="cat" data-cat="places"><span class="vh">Категорія: </span>Місця</span>
                   <span>додано вчора</span>
                   <ul class="tags" aria-label="Теги">
                     <li><a class="wf-chip" href="search-loading.html#teh">київ</a></li>
@@ -783,17 +798,18 @@
           </select></label>
         <label><input type="checkbox" name="recent"> Лише нещодавно додане</label> <!-- що саме «нещодавно» — тиждень? -->
       </fieldset>
-      <section class="results" aria-label="Уся категорія, новіше першим">
-        <h3>Уся категорія, новіше першим <span>· 12</span></h3> <!-- далі ще 8 — гортати -->
+      <section class="results" aria-label="Уся категорія">
+        <h3>Уся категорія <span>· 12</span></h3> <!-- далі ще 8 — гортати -->
+        <p class="wf-hint recent-order">новіше першим</p> <!-- drawer.recent.order -->
         <ol class="cards">
           <li>
             <article>
-              <span class="wf-icon" aria-hidden="true"></span>
+              <img class="wf-icon" src="favicons/imdb.com.png" alt="" width="24" height="24">
               <div class="card-text">
                 <h4><a href="https://www.imdb.com/title/tt0816692" target="_blank" rel="noopener">Interstellar (2014) — IMDb</a></h4>
                 <div class="meta">
                   <span>imdb.com</span>
-                  <span class="cat"><span class="vh">Категорія: </span>Фільми й серіали</span>
+                  <span class="cat" data-cat="films"><span class="vh">Категорія: </span>Фільми й серіали</span>
                   <span>додано сьогодні</span>
                   <ul class="tags" aria-label="Теги">
                     <li><a class="wf-chip" href="search-loading.html#teh">на вихідні</a></li>
@@ -805,14 +821,14 @@
           </li>
           <li>
             <article>
-              <span class="wf-icon" aria-hidden="true"></span>
+              <img class="wf-icon" src="favicons/letterboxd.com.png" alt="" width="24" height="24">
               <div class="card-text">
                 <h4><a href="https://letterboxd.com/film/shadows-of-forgotten-ancestors" target="_blank" rel="noopener">Shadows of Forgotten Ancestors (1965)</a></h4>
                 <div class="meta">
                   <span>letterboxd.com</span>
-                  <span class="cat"><span class="vh">Категорія: </span>Фільми й серіали</span>
+                  <span class="cat" data-cat="films"><span class="vh">Категорія: </span>Фільми й серіали</span>
                   <span>додано 18 листопада</span>
-                  <span>Вже переглянуто</span>
+                  <span data-status="seen">Вже переглянуто</span>
                 </div>
               </div>
               <a class="wf-btn" href="link.html" aria-label="Змінити посилання «Shadows of Forgotten Ancestors (1965)»">⋯</a>
@@ -820,12 +836,12 @@
           </li>
           <li> <!-- тестове посилання для пошуку -->
             <article>
-              <span class="wf-icon" aria-hidden="true"></span>
+              <img class="wf-icon" src="favicons/imdb.com.png" alt="" width="24" height="24">
               <div class="card-text">
                 <h4><a href="https://www.imdb.com/title/tt15239678" target="_blank" rel="noopener">Dune: Part Two (2024) — IMDb</a></h4>
                 <div class="meta">
                   <span>imdb.com</span>
-                  <span class="cat"><span class="vh">Категорія: </span>Фільми й серіали</span>
+                  <span class="cat" data-cat="films"><span class="vh">Категорія: </span>Фільми й серіали</span>
                   <span>додано 12 листопада</span>
                   <ul class="tags" aria-label="Теги">
                     <li><a class="wf-chip" href="search-loading.html#teh">на вихідні</a></li>
@@ -837,12 +853,12 @@
           </li>
           <li> <!-- тестове посилання для пошуку -->
             <article>
-              <span class="wf-icon" aria-hidden="true"></span>
+              <img class="wf-icon" src="favicons/imdb.com.png" alt="" width="24" height="24">
               <div class="card-text">
                 <h4><a href="https://www.imdb.com/title/tt11280740" target="_blank" rel="noopener">Severance (2022–) — IMDb</a></h4>
                 <div class="meta">
                   <span>imdb.com</span>
-                  <span class="cat"><span class="vh">Категорія: </span>Фільми й серіали</span>
+                  <span class="cat" data-cat="films"><span class="vh">Категорія: </span>Фільми й серіали</span>
                   <span>додано 2 листопада</span>
                 </div>
               </div>
@@ -890,17 +906,18 @@
           </select></label>
         <label><input type="checkbox" name="recent"> Лише нещодавно додане</label> <!-- що саме «нещодавно» — тиждень? -->
       </fieldset>
-      <section class="results" aria-label="Усі посилання з тегом, новіше першим">
-        <h3>Усі посилання з тегом, новіше першим <span>· 6</span></h3>
+      <section class="results" aria-label="Усі посилання з тегом">
+        <h3>Усі посилання з тегом <span>· 6</span></h3>
+        <p class="wf-hint recent-order">новіше першим</p> <!-- drawer.recent.order -->
         <ol class="cards">
           <li>
             <article>
-              <span class="wf-icon" aria-hidden="true"></span>
+              <img class="wf-icon" src="favicons/rozetka.com.ua.png" alt="" width="24" height="24">
               <div class="card-text">
                 <h4><a href="https://rozetka.com.ua/ua/ryukzak-turystychnyi-40l" target="_blank" rel="noopener">Рюкзак туристичний 40 л</a></h4>
                 <div class="meta">
                   <span>rozetka.com.ua</span>
-                  <span class="cat"><span class="vh">Категорія: </span>Покупки</span>
+                  <span class="cat" data-cat="shop"><span class="vh">Категорія: </span>Покупки</span>
                   <span>додано сьогодні</span>
                   <ul class="tags" aria-label="Теги">
                     <li><a class="wf-chip" href="search-loading.html#teh"><mark>карпати</mark></a></li>
@@ -912,12 +929,12 @@
           </li>
           <li>
             <article>
-              <span class="wf-icon" aria-hidden="true"></span>
+              <img class="wf-icon" src="favicons/youtube.com.png" alt="" width="24" height="24">
               <div class="card-text">
                 <h4><a href="https://www.youtube.com/watch?v=hike-backpack" target="_blank" rel="noopener">Як скласти рюкзак у похід</a></h4>
                 <div class="meta">
                   <span>youtube.com</span>
-                  <span class="cat"><span class="vh">Категорія: </span>Статті й ресурси</span>
+                  <span class="cat" data-cat="articles"><span class="vh">Категорія: </span>Статті й ресурси</span>
                   <span>додано сьогодні</span>
                   <ul class="tags" aria-label="Теги">
                     <li><a class="wf-chip" href="search-loading.html#teh"><mark>карпати</mark></a></li>
@@ -930,12 +947,12 @@
           </li>
           <li>
             <article>
-              <span class="wf-icon" aria-hidden="true"></span>
+              <img class="wf-icon" src="favicons/docs.google.com.png" alt="" width="24" height="24">
               <div class="card-text">
                 <h4><a href="https://docs.google.com/document/d/karpaty-plan" target="_blank" rel="noopener">Поїздка в Карпати — план</a></h4>
                 <div class="meta">
                   <span>docs.google.com</span>
-                  <span class="cat"><span class="vh">Категорія: </span>Документи</span>
+                  <span class="cat" data-cat="docs"><span class="vh">Категорія: </span>Документи</span>
                   <span>додано вчора</span>
                   <ul class="tags" aria-label="Теги">
                     <li><a class="wf-chip" href="search-loading.html#teh"><mark>карпати</mark></a></li>
@@ -947,12 +964,12 @@
           </li>
           <li>
             <article>
-              <span class="wf-icon" aria-hidden="true"></span>
+              <img class="wf-icon" src="favicons/send.monobank.ua.png" alt="" width="24" height="24">
               <div class="card-text">
                 <h4><a href="https://send.monobank.ua/jar/karpaty" target="_blank" rel="noopener">Банка «На Карпати»</a></h4>
                 <div class="meta">
                   <span>send.monobank.ua</span>
-                  <span class="cat"><span class="vh">Категорія: </span>Інше</span>
+                  <span class="cat" data-cat="other"><span class="vh">Категорія: </span>Інше</span>
                   <span>додано 15 листопада</span>
                   <ul class="tags" aria-label="Теги">
                     <li><a class="wf-chip" href="search-loading.html#teh"><mark>карпати</mark></a></li>
@@ -964,12 +981,12 @@
           </li>
           <li> <!-- тестове посилання для пошуку -->
             <article>
-              <span class="wf-icon" aria-hidden="true"></span>
+              <img class="wf-icon" src="favicons/booking.uz.gov.ua.png" alt="" width="24" height="24">
               <div class="card-text">
                 <h4><a href="https://booking.uz.gov.ua/train/kyiv-vorokhta" target="_blank" rel="noopener">Київ — Ворохта: квитки на потяг</a></h4>
                 <div class="meta">
                   <span>booking.uz.gov.ua</span>
-                  <span class="cat"><span class="vh">Категорія: </span>Статті й ресурси</span>
+                  <span class="cat" data-cat="articles"><span class="vh">Категорія: </span>Статті й ресурси</span>
                   <span>додано 14 листопада</span>
                   <ul class="tags" aria-label="Теги">
                     <li><a class="wf-chip" href="search-loading.html#teh"><mark>карпати</mark></a></li>
@@ -981,12 +998,12 @@
           </li>
           <li> <!-- тестове посилання для пошуку -->
             <article>
-              <span class="wf-icon" aria-hidden="true"></span>
+              <img class="wf-icon" src="favicons/maps.google.com.png" alt="" width="24" height="24">
               <div class="card-text">
                 <h4><a href="https://www.google.com/maps/place/hoverla" target="_blank" rel="noopener">Говерла — Google Карти</a></h4>
                 <div class="meta">
                   <span>google.com/maps</span>
-                  <span class="cat"><span class="vh">Категорія: </span>Місця</span>
+                  <span class="cat" data-cat="places"><span class="vh">Категорія: </span>Місця</span>
                   <span>додано 10 листопада</span>
                   <ul class="tags" aria-label="Теги">
                     <li><a class="wf-chip" href="search-loading.html#teh"><mark>карпати</mark></a></li>
@@ -1044,17 +1061,18 @@
           </select></label>
         <label><input type="checkbox" name="recent"> Лише нещодавно додане</label> <!-- що саме «нещодавно» — тиждень? -->
       </fieldset>
-      <section class="results" aria-label="Усі посилання з тегом, новіше першим" inert>
-        <h3>Усі посилання з тегом, новіше першим <span>· 6</span></h3>
+      <section class="results" aria-label="Усі посилання з тегом" inert>
+        <h3>Усі посилання з тегом <span>· 6</span></h3>
+        <p class="wf-hint recent-order">новіше першим</p> <!-- drawer.recent.order -->
         <ol class="cards">
           <li>
             <article>
-              <span class="wf-icon" aria-hidden="true"></span>
+              <img class="wf-icon" src="favicons/rozetka.com.ua.png" alt="" width="24" height="24">
               <div class="card-text">
                 <h4><a href="https://rozetka.com.ua/ua/ryukzak-turystychnyi-40l" target="_blank" rel="noopener">Рюкзак туристичний 40 л</a></h4>
                 <div class="meta">
                   <span>rozetka.com.ua</span>
-                  <span class="cat"><span class="vh">Категорія: </span>Покупки</span>
+                  <span class="cat" data-cat="shop"><span class="vh">Категорія: </span>Покупки</span>
                   <span>додано сьогодні</span>
                   <ul class="tags" aria-label="Теги">
                     <li><a class="wf-chip" href="search-loading.html#teh"><mark>карпати</mark></a></li>
@@ -1066,12 +1084,12 @@
           </li>
           <li>
             <article>
-              <span class="wf-icon" aria-hidden="true"></span>
+              <img class="wf-icon" src="favicons/youtube.com.png" alt="" width="24" height="24">
               <div class="card-text">
                 <h4><a href="https://www.youtube.com/watch?v=hike-backpack" target="_blank" rel="noopener">Як скласти рюкзак у похід</a></h4>
                 <div class="meta">
                   <span>youtube.com</span>
-                  <span class="cat"><span class="vh">Категорія: </span>Статті й ресурси</span>
+                  <span class="cat" data-cat="articles"><span class="vh">Категорія: </span>Статті й ресурси</span>
                   <span>додано сьогодні</span>
                   <ul class="tags" aria-label="Теги">
                     <li><a class="wf-chip" href="search-loading.html#teh"><mark>карпати</mark></a></li>
@@ -1084,12 +1102,12 @@
           </li>
           <li>
             <article>
-              <span class="wf-icon" aria-hidden="true"></span>
+              <img class="wf-icon" src="favicons/docs.google.com.png" alt="" width="24" height="24">
               <div class="card-text">
                 <h4><a href="https://docs.google.com/document/d/karpaty-plan" target="_blank" rel="noopener">Поїздка в Карпати — план</a></h4>
                 <div class="meta">
                   <span>docs.google.com</span>
-                  <span class="cat"><span class="vh">Категорія: </span>Документи</span>
+                  <span class="cat" data-cat="docs"><span class="vh">Категорія: </span>Документи</span>
                   <span>додано вчора</span>
                   <ul class="tags" aria-label="Теги">
                     <li><a class="wf-chip" href="search-loading.html#teh"><mark>карпати</mark></a></li>
@@ -1101,12 +1119,12 @@
           </li>
           <li>
             <article>
-              <span class="wf-icon" aria-hidden="true"></span>
+              <img class="wf-icon" src="favicons/send.monobank.ua.png" alt="" width="24" height="24">
               <div class="card-text">
                 <h4><a href="https://send.monobank.ua/jar/karpaty" target="_blank" rel="noopener">Банка «На Карпати»</a></h4>
                 <div class="meta">
                   <span>send.monobank.ua</span>
-                  <span class="cat"><span class="vh">Категорія: </span>Інше</span>
+                  <span class="cat" data-cat="other"><span class="vh">Категорія: </span>Інше</span>
                   <span>додано 15 листопада</span>
                   <ul class="tags" aria-label="Теги">
                     <li><a class="wf-chip" href="search-loading.html#teh"><mark>карпати</mark></a></li>
@@ -1118,12 +1136,12 @@
           </li>
           <li> <!-- тестове посилання для пошуку -->
             <article>
-              <span class="wf-icon" aria-hidden="true"></span>
+              <img class="wf-icon" src="favicons/booking.uz.gov.ua.png" alt="" width="24" height="24">
               <div class="card-text">
                 <h4><a href="https://booking.uz.gov.ua/train/kyiv-vorokhta" target="_blank" rel="noopener">Київ — Ворохта: квитки на потяг</a></h4>
                 <div class="meta">
                   <span>booking.uz.gov.ua</span>
-                  <span class="cat"><span class="vh">Категорія: </span>Статті й ресурси</span>
+                  <span class="cat" data-cat="articles"><span class="vh">Категорія: </span>Статті й ресурси</span>
                   <span>додано 14 листопада</span>
                   <ul class="tags" aria-label="Теги">
                     <li><a class="wf-chip" href="search-loading.html#teh"><mark>карпати</mark></a></li>
@@ -1135,12 +1153,12 @@
           </li>
           <li> <!-- тестове посилання для пошуку -->
             <article>
-              <span class="wf-icon" aria-hidden="true"></span>
+              <img class="wf-icon" src="favicons/maps.google.com.png" alt="" width="24" height="24">
               <div class="card-text">
                 <h4><a href="https://www.google.com/maps/place/hoverla" target="_blank" rel="noopener">Говерла — Google Карти</a></h4>
                 <div class="meta">
                   <span>google.com/maps</span>
-                  <span class="cat"><span class="vh">Категорія: </span>Місця</span>
+                  <span class="cat" data-cat="places"><span class="vh">Категорія: </span>Місця</span>
                   <span>додано 10 листопада</span>
                   <ul class="tags" aria-label="Теги">
                     <li><a class="wf-chip" href="search-loading.html#teh"><mark>карпати</mark></a></li>

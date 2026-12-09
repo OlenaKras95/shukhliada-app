@@ -86,5 +86,9 @@ window.NAV_TREE = [
         { title: "Успіх", href: "wireframes/login-success.html" }
       ] }
     ] }
+  ] },
+  { title: "Візуальні напрями", href: "concept/directions.html", children: [
+    { title: "«Закладки» з мозаїкою", href: "concept/zakladky.html" },
+    { title: "Знак — варіанти", href: "concept/logo.html" }
   ] }
 ];
