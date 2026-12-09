@@ -88,6 +88,7 @@ window.NAV_TREE = [
     ] }
   ] },
   { title: "Візуальні напрями", href: "concept/directions.html", children: [
-    { title: "«Закладки» з мозаїкою", href: "concept/zakladky.html" }
+    { title: "«Закладки» з мозаїкою", href: "concept/zakladky.html" },
+    { title: "Знак — варіанти", href: "concept/logo.html" }
   ] }
 ];

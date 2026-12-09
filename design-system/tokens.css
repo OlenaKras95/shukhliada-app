@@ -215,8 +215,9 @@
   --duration-hover: 200ms;
 
   /* ---------- Знак ---------- */
-  --logo-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='9.5' y='2.5' width='3.5' height='11' rx='1' fill='%238E2F5B'/%3E%3Crect x='14.25' y='4' width='3.5' height='9.5' rx='1' fill='%232F5F9E'/%3E%3Crect x='19' y='3' width='3.5' height='10.5' rx='1' fill='%236E8F3E'/%3E%3Crect x='5' y='9' width='22' height='20' rx='3' fill='%2323211D'/%3E%3Crect x='7.5' y='24' width='17' height='2' rx='1' fill='%23F4F4F1'/%3E%3C/svg%3E"); /* робочий знак: книжка чорнилом і три закладки кольорів категорій (рішення PM 2026-12-04; стрічки віялом спробували й повернули книжку). Справжній логотип PM обмірковує окремо */
-  --logo-size: 40px;
+  --logo-mark: url("../design-system/logo.svg");   /* знак — темна шухляда з охристими лініями, синьою ручкою й закладкою; малюнок PM, обрано охру (рішення PM 2026-12-10). Шлях — від кореня design-system/: так він правильний і з tokens.css, і зі стилів у wireframes/, де змінну вжито. PNG 942×654 — design-system/logo.png, для іконки телефона */
+  --logo-size: 40px;                                   /* висота знака в шапці */
+  --logo-width: calc(var(--logo-size) * 81 / 57);     /* знак широкий: 81×57 */
 
   /* ---------- Іконки: Solar, стиль linear (DESIGN.md, «Іконки») ----------
      Обведення — #5E5B55 (= --color-text-muted): так іконку можна ставити тлом поля.

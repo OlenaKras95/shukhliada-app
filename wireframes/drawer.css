@@ -411,7 +411,7 @@
 /* Знак замість слова «Шухляда» в шапці: слово лишається в розмітці для екранного читача, видно знак */
 [data-direction="zakladky"] .device > header { column-gap: var(--space-8); } /* поле пошуку починається там, де колонка контенту */
 [data-direction="zakladky"] .wf-brand { display: flex; align-items: center; font-size: 0; line-height: 0; }
-[data-direction="zakladky"] .wf-brand::before { content: ""; width: var(--logo-size); height: var(--logo-size); background: var(--logo-mark) center / contain no-repeat; }
+[data-direction="zakladky"] .wf-brand::before { content: ""; width: var(--logo-width); height: var(--logo-size); background: var(--logo-mark) center / contain no-repeat; }
 
 /* «(48 посилань)» — тихий лічильник біля заголовка: у дужках, число й слово одного розміру, сірі, звичайної ваги (рішення PM 2026-12-04). Дужки — стилем, текст у розмітці той самий */
 [data-direction="zakladky"] .drawer-head p { color: var(--color-text-muted); font-weight: var(--weight-regular); font-size: var(--text-base); }
