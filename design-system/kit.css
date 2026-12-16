@@ -14,6 +14,7 @@
  */
 
 /* ==================== Основа ==================== */
+*, *::before, *::after { box-sizing: border-box; } /* кіт самодостатній: без цього поле вставки вилазило за аркуш поза каркасом вайрфрейму (вітрина, концепт) */
 .vh { position: absolute; width: var(--border-width-hairline); height: var(--border-width-hairline); overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 :where(p, li, dd, small, label) { text-wrap: pretty; } /* без одного слова в останньому рядку (audit 2026-12-16) */
 ::selection { background: var(--color-accent-soft); color: var(--color-text); }

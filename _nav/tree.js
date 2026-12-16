@@ -91,6 +91,19 @@ window.NAV_TREE = [
     { title: "«Закладки» з мозаїкою", href: "concept/zakladky.html" },
     { title: "Знак — варіанти", href: "concept/logo.html" }
   ] },
+  { title: "Концепт «Закладки»", href: "concept.html", children: [
+    { title: "Стиль у дії", href: "concept.html#style" },
+    { title: "Колір", href: "concept.html#color" },
+    { title: "Шрифти і розміри", href: "concept.html#type" },
+    { title: "Форма", href: "concept.html#form" },
+    { title: "Ілюстрації", href: "concept.html#illustrations" },
+    { title: "Іконки", href: "concept.html#icons" },
+    { title: "Компоненти", href: "concept.html#components" },
+    { title: "Правки після перенесення", href: "concept.html#after" },
+    { title: "Екрани в стилі", href: "concept.html#screens" },
+    { title: "Контраст", href: "concept.html#contrast" },
+    { title: "Дефекти", href: "concept.html#defects" }
+  ] },
   { title: "Дизайн-система", children: [
     { title: "Кіт — вітрина", href: "design-system/docs/index.html", children: [
       { title: "Навігація", href: "design-system/docs/index.html#navigation" },

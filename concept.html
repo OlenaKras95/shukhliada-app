@@ -1,0 +1,630 @@
+<!doctype html>
+<!--
+  Концепт «Закладки» — стенд обраного напряму: колір, шрифти, форма, ілюстрації, іконки, компоненти,
+  екрани в стилі, контраст і дефекти. Значення — лише з design-system/tokens.css, компоненти — з kit.css.
+  «Стиль у дії» й компоненти — розмітка з wireframes/drawer.html і вітрини design-system/docs/, як є.
+  Таблицю «Контраст» пише скрипт: node design-system/contrast.mjs --write (між позначками contrast:start/end).
+-->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Концепт «Закладки» · Шухляда</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap">
+<link rel="stylesheet" href="design-system/tokens.css">
+<link rel="stylesheet" href="design-system/kit.css">
+<link rel="icon" href="design-system/logo-square.png" type="image/png">
+<style>
+/* Лише вигляд самої сторінки концепту; значення — з tokens.css */
+body { margin: 0; background: var(--color-bg) var(--texture-desk) 0 0 / var(--texture-desk-size) repeat; color: var(--color-text); font-family: var(--font-ui); font-size: var(--text-base); line-height: var(--leading-body); }
+.cpt { max-width: calc(var(--sidebar-width) * 5); margin: 0 auto; padding: var(--space-8) var(--space-6) var(--space-10); }
+.cpt h1 { margin: 0 0 var(--space-3); font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--weight-semibold); line-height: var(--leading-tight); }
+.cpt-intro { max-width: calc(var(--sidebar-width) * 3.4); }
+.cpt-intro p { margin: 0 0 var(--space-2); }
+.cpt-toc { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: var(--space-4) 0 0; padding: 0; list-style: none; font-size: var(--text-sm); }
+.cpt-section { margin-top: var(--space-10); }
+.cpt-section > h2 { margin: 0 0 var(--space-3); font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--weight-semibold); }
+.cpt-section > h3 { margin: var(--space-8) 0 var(--space-3); font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--weight-semibold); }
+.cpt-section > p, .cpt-section > h3 + p { max-width: calc(var(--sidebar-width) * 3.4); margin: 0 0 var(--space-4); }
+.cpt-section code { font-size: var(--text-sm); }
+.cpt-value { color: var(--color-text-muted); font-size: var(--text-sm); font-variant-numeric: var(--font-numbers-variant); }
+
+/* Стиль у дії: «Моя Шухляда» з кіта, без риштування вайрфрейму */
+.cpt-app { display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); grid-template-rows: auto 1fr; overflow: hidden; border-radius: var(--radius-lg); background: var(--color-bg) var(--texture-desk) 0 0 / var(--texture-desk-size) repeat; box-shadow: var(--elevation-raised); }
+.cpt-app > .app-header { grid-column: 1 / -1; }
+.cpt-app__main { padding: var(--space-6) var(--space-8) var(--space-8); min-width: 0; }
+.cpt-app__main > * + * { margin-top: var(--space-6); }
+
+/* Колір */
+.cpt-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--sidebar-width) * 1.1), 1fr)); gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.cpt-swatch { padding: var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); box-shadow: var(--elevation-raised); font-size: var(--text-sm); }
+.cpt-swatch b, .cpt-token { display: block; }
+.cpt-token { margin-top: var(--space-1); overflow-wrap: anywhere; }
+.cpt-swatch p { margin: var(--space-2) 0 0; }
+.cpt-swatch .cpt-why { color: var(--color-text-muted); }
+.cpt-chip { display: block; height: var(--space-10); margin-bottom: var(--space-3); border-radius: var(--radius-sm); box-shadow: inset 0 0 0 var(--border-width-hairline) var(--color-border); }
+.cpt-chip--flag { width: var(--space-6); height: var(--space-8); border-radius: var(--radius-flag); box-shadow: none; }
+.cpt-swatches--cats { grid-template-columns: repeat(auto-fill, minmax(calc(var(--sidebar-width) * 0.75), 1fr)); }
+.cpt-logo { display: flex; align-items: center; gap: var(--space-5); }
+.cpt-logo img { width: var(--logo-width); height: var(--logo-size); flex: none; }
+[data-token="color-text"] .cpt-chip { background: var(--color-text); }
+[data-token="color-accent"] .cpt-chip { background: var(--color-accent); }
+[data-token="color-accent-soft"] .cpt-chip { background: var(--color-accent-soft); }
+[data-token="color-bg"] .cpt-chip { background: var(--color-bg); }
+[data-token="color-surface"] .cpt-chip { background: var(--color-surface); }
+[data-token="color-text-muted"] .cpt-chip { background: var(--color-text-muted); }
+[data-token="color-border"] .cpt-chip { background: var(--color-border); }
+[data-token="color-border-field"] .cpt-chip { background: var(--color-border-field); }
+[data-token="color-tag-bg"] .cpt-chip { background: var(--color-tag-bg); }
+[data-token="color-error"] .cpt-chip { background: var(--color-error); }
+[data-token="tone-success-fg"] .cpt-chip { background: var(--tone-success-fg); }
+[data-token="tone-progress-fg"] .cpt-chip { background: var(--tone-progress-fg); }
+[data-token="color-scrim"] .cpt-chip { background: var(--color-scrim); }
+[data-token="color-cat-films"] .cpt-chip { background: var(--color-cat-films); }
+[data-token="color-cat-places"] .cpt-chip { background: var(--color-cat-places); }
+[data-token="color-cat-articles"] .cpt-chip { background: var(--color-cat-articles); }
+[data-token="color-cat-docs"] .cpt-chip { background: var(--color-cat-docs); }
+[data-token="color-cat-events"] .cpt-chip { background: var(--color-cat-events); }
+[data-token="color-cat-courses"] .cpt-chip { background: var(--color-cat-courses); }
+[data-token="color-cat-shop"] .cpt-chip { background: var(--color-cat-shop); }
+[data-token="color-cat-other"] .cpt-chip { background: var(--color-cat-other); }
+
+/* Шрифти */
+.cpt-type { margin: 0; padding: 0; list-style: none; }
+.cpt-type li { padding: var(--space-4) 0; border-top: var(--border-width-hairline) solid var(--color-border); }
+.cpt-type p { margin: 0; }
+.cpt-type__label { font-size: var(--text-sm); color: var(--color-text-muted); }
+.cpt-type__sample { margin-top: var(--space-1); line-height: var(--leading-snug); }
+.cpt-type__sample--display { font-family: var(--font-display); }
+.cpt-type__sample--semibold { font-weight: var(--weight-semibold); }
+.cpt-type__sample--medium { font-weight: var(--weight-medium); }
+.cpt-type__sample--regular { font-weight: var(--weight-regular); }
+[data-type="text-xl"] .cpt-type__sample { font-size: var(--text-xl); }
+[data-type="text-lg"] .cpt-type__sample { font-size: var(--text-lg); }
+[data-type="text-title"] .cpt-type__sample { font-size: var(--text-title); }
+[data-type="text-base"] .cpt-type__sample { font-size: var(--text-base); }
+[data-type="text-md"] .cpt-type__sample { font-size: var(--text-md); }
+[data-type="text-sm"] .cpt-type__sample { font-size: var(--text-sm); }
+[data-type="text-xs"] .cpt-type__sample { font-size: var(--text-xs); }
+
+/* Форма */
+.cpt-shapes { display: flex; flex-wrap: wrap; gap: var(--space-6); margin: 0; padding: 0; list-style: none; }
+.cpt-shapes li { width: calc(var(--sidebar-width) * 0.8); font-size: var(--text-sm); }
+.cpt-shapes p { margin: var(--space-1) 0 0; color: var(--color-text-muted); }
+.cpt-shape { display: block; height: var(--space-10); margin-bottom: var(--space-3); background: var(--color-surface); border: var(--border-width-field) solid var(--color-border-field); }
+.cpt-shape--sheet { border: 0; border-radius: var(--radius-md); }
+.cpt-shapes + p { margin-top: var(--space-6); }
+.cpt-spaces { margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); }
+.cpt-spaces li { display: grid; grid-template-columns: calc(var(--sidebar-width) * 0.4) calc(var(--sidebar-width) * 0.2) 1fr; align-items: center; padding: var(--space-1) 0; }
+.cpt-bar { display: block; height: var(--space-3); background: var(--color-cat-events); border-radius: var(--radius-flag); }
+[data-radius="radius-sm"] .cpt-shape { border-radius: var(--radius-sm); }
+[data-radius="radius-md"] .cpt-shape { border-radius: var(--radius-md); }
+[data-radius="radius-lg"] .cpt-shape { border-radius: var(--radius-lg); }
+[data-radius="radius-pill"] .cpt-shape { border-radius: var(--radius-pill); }
+[data-radius="radius-flag"] .cpt-shape { border-radius: var(--radius-flag); }
+[data-elevation="elevation-flat"] .cpt-shape { box-shadow: var(--elevation-flat); }
+[data-elevation="elevation-raised"] .cpt-shape { box-shadow: var(--elevation-raised); }
+[data-elevation="elevation-raised-hover"] .cpt-shape { box-shadow: var(--elevation-raised-hover); }
+[data-space="1"] .cpt-bar { width: var(--space-1); }
+[data-space="2"] .cpt-bar { width: var(--space-2); }
+[data-space="3"] .cpt-bar { width: var(--space-3); }
+[data-space="4"] .cpt-bar { width: var(--space-4); }
+[data-space="5"] .cpt-bar { width: var(--space-5); }
+[data-space="6"] .cpt-bar { width: var(--space-6); }
+[data-space="7"] .cpt-bar { width: var(--space-7); }
+[data-space="8"] .cpt-bar { width: var(--space-8); }
+[data-space="9"] .cpt-bar { width: var(--space-9); }
+[data-space="10"] .cpt-bar { width: var(--space-10); }
+
+/* Ілюстрації */
+.cpt-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--sidebar-width) * 0.9), 1fr)); gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.cpt-gallery li { padding: var(--space-3); background: var(--color-surface); border-radius: var(--radius-md); box-shadow: var(--elevation-raised); font-size: var(--text-sm); }
+.cpt-gallery img { display: block; width: 100%; aspect-ratio: var(--illustration-error-aspect); object-fit: contain; }
+.cpt-gallery p { margin: var(--space-1) 0 0; }
+.cpt-gallery p + p { color: var(--color-text-muted); }
+
+/* Іконки */
+.cpt-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--sidebar-width) * 0.75), 1fr)); gap: var(--space-4); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); }
+.cpt-icons li { padding: var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); }
+.cpt-icons p { margin: var(--space-1) 0 0; color: var(--color-text-muted); }
+.cpt-icon { display: block; width: var(--icon-size-xl); height: var(--icon-size-xl); margin-bottom: var(--space-3); background-color: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+[data-icon="magnifier"] { --ico: var(--icon-magnifier); }
+[data-icon="link"] { --ico: var(--icon-link); }
+[data-icon="menu-dots"] { --ico: var(--icon-menu-dots); }
+[data-icon="user-circle"] { --ico: var(--icon-user-circle); }
+[data-icon="tag"] { --ico: var(--icon-tag); }
+[data-icon="trash"] { --ico: var(--icon-trash); }
+[data-icon="chevron-down"] { --ico: var(--icon-chevron-down); }
+[data-icon="close-circle"] { --ico: var(--icon-close-circle); }
+[data-icon="clock-circle"] { --ico: var(--icon-clock-circle); }
+[data-icon="check-circle"] { --ico: var(--icon-check-circle); }
+[data-icon="danger-circle"] { --ico: var(--icon-danger-circle); }
+[data-icon="eye"] { --ico: var(--icon-eye); }
+
+/* Компоненти */
+.cpt-demo { margin: var(--space-6) 0 0; }
+.cpt-demo > figcaption { margin-bottom: var(--space-2); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+.cpt-demo > figcaption span { font-weight: var(--weight-regular); color: var(--color-text-muted); }
+.cpt-stage { padding: var(--space-6); border: var(--border-width-hairline) dashed var(--color-border); border-radius: var(--radius-md); }
+.cpt-stage > * { max-width: calc(var(--sidebar-width) * 3); }
+
+/* Таблиці */
+.cpt-table { width: 100%; border-collapse: collapse; background: var(--color-surface); border-radius: var(--radius-md); box-shadow: var(--elevation-raised); overflow: hidden; font-size: var(--text-sm); }
+.cpt-table th, .cpt-table td { padding: var(--space-2) var(--space-3); border-bottom: var(--border-width-hairline) solid var(--color-border); text-align: left; vertical-align: top; }
+.cpt-table th { font-weight: var(--weight-semibold); color: var(--color-text-muted); }
+.cpt-table tr:last-child td { border-bottom: 0; }
+.cpt-table td.cpt-num { font-variant-numeric: var(--font-numbers-variant); white-space: nowrap; }
+.cpt-scroll { overflow-x: auto; border-radius: var(--radius-md); box-shadow: var(--elevation-raised); }
+.cpt-scroll > .cpt-table { box-shadow: none; min-width: calc(var(--sidebar-width) * 2.6); }
+
+@media (max-width: 720px) {
+  .cpt { padding: var(--space-6) var(--space-4) var(--space-10); }
+  .cpt-app { grid-template-columns: minmax(0, 1fr); }
+  .cpt-app > .sidebar { display: none; }
+  .cpt-app__main { padding: var(--space-5) var(--space-4); }
+  .cpt-spaces li { grid-template-columns: calc(var(--sidebar-width) * 0.45) calc(var(--sidebar-width) * 0.25) 1fr; }
+}
+</style>
+</head>
+<body>
+<main class="cpt">
+<h1>Концепт: «Закладки»</h1>
+<div class="cpt-intro">
+<p>Обраний напрям — «Закладки» з мозаїкою на зрізі, паперові прапорці (рішення PM 2026-12-03), з <a href="concept/directions.html">трьох напрямів</a>. Шухляда як книжка, з якої визирають закладки: білі аркуші й тепле чорнило на столі з ледь помітним зерном паперу. Колір мають лише прапорці 8 категорій.</p>
+<p>Ця сторінка — стенд стилю. Усі значення — у <a href="design-system/tokens.css">design-system/tokens.css</a>, компоненти — у кіті <a href="design-system/kit.css">kit.css</a> і його <a href="design-system/docs/index.html">вітрині</a>. Атрибути, вибір і звідки кожне значення — <a href="DESIGN.md">DESIGN.md</a>. Тема одна — світла.</p>
+</div>
+<ul class="cpt-toc"><li><a href="#style">Стиль у дії</a></li><li><a href="#color">Колір</a></li><li><a href="#type">Шрифти і розміри</a></li><li><a href="#form">Форма</a></li><li><a href="#illustrations">Ілюстрації</a></li><li><a href="#icons">Іконки</a></li><li><a href="#components">Компоненти</a></li><li><a href="#after">Правки після перенесення</a></li><li><a href="#screens">Екрани в стилі</a></li><li><a href="#contrast">Контраст</a></li><li><a href="#defects">Дефекти</a></li></ul>
+
+<section class="cpt-section" id="style" aria-labelledby="style-title">
+<h2 id="style-title">Стиль у дії</h2>
+<p>«Моя Шухляда», базовий вигляд — та сама розмітка, що на екрані, без риштування вайрфрейму. Тепло дають серифи, папір і світло лампи під полем вставки; чорнило — лише на головній дії й фокусі.</p>
+<div class="cpt-app">
+<header class="app-header">
+    <p class="logo-mark">Шухляда</p>
+    <form role="search" action="wireframes/search-loading.html#shukaiemo" class="search-field">
+      <label for="q-hero" class="vh">Шукати в Шухляді</label>
+      <input id="q-hero" name="q" type="search" autocomplete="off"
+             placeholder="Шукай — знайдемо й з одруківкою">
+      <kbd class="kbd">Ctrl+K</kbd>
+    </form>
+  </header>
+<nav class="sidebar" id="menu-hero" aria-label="Розділи Шухляди">
+    <ul>
+      <li><a href="wireframes/drawer.html" aria-current="page">Моя Шухляда</a></li>
+    </ul>
+    <details class="sidebar-group sidebar-group--categories" open>
+      <summary>Категорії</summary>
+      <ul>
+        <li><a href="wireframes/search-loading.html#katehoriia"><span>Фільми й серіали</span> <span class="count count--table">12</span></a></li>
+        <li><a href="wireframes/search-loading.html#katehoriia"><span>Місця</span> <span class="count count--table">7</span></a></li>
+        <li><a href="wireframes/search-loading.html#katehoriia"><span>Статті й ресурси</span> <span class="count count--table">13</span></a></li>
+        <li><a href="wireframes/search-loading.html#katehoriia"><span>Документи</span> <span class="count count--table">4</span></a></li>
+        <li><a href="wireframes/search-loading.html#katehoriia"><span>Події</span> <span class="count count--table">3</span></a></li>
+        <li><a href="wireframes/search-loading.html#katehoriia"><span>Курси</span> <span class="count count--table">5</span></a></li>
+        <li><a href="wireframes/search-loading.html#katehoriia"><span>Покупки</span> <span class="count count--table">2</span></a></li>
+        <li><a href="wireframes/search-loading.html#katehoriia"><span>Інше</span> <span class="count count--table">2</span></a></li>
+      </ul>
+    </details>
+    <details class="sidebar-group" open>
+      <summary>Теги</summary>
+      <ul>
+        <li><a href="wireframes/search-loading.html#teh"><span class="tag-pill">дизайн</span> <span class="count count--table">8</span></a></li>
+        <li><a href="wireframes/search-loading.html#teh"><span class="tag-pill">карпати</span> <span class="count count--table">6</span></a></li>
+        <li><a href="wireframes/search-loading.html#teh"><span class="tag-pill">київ</span> <span class="count count--table">5</span></a></li>
+        <li><a href="wireframes/search-loading.html#teh"><span class="tag-pill">на вихідні</span> <span class="count count--table">4</span></a></li>
+        <li><a href="wireframes/search-loading.html#teh"><span class="tag-pill">робота</span> <span class="count count--table">3</span></a></li>
+      </ul>
+    </details>
+    <footer>
+      <ul>
+        <li><a href="wireframes/account.html">Акаунт</a></li>
+      </ul>
+    </footer>
+  </nav>
+<main class="cpt-app__main">
+<div class="page-header">
+      <h1>Моя Шухляда</h1>
+      <p class="count">· <data value="48">48</data><span class="vh"> посилань</span></p>
+    </div>
+<section class="paste-field" aria-labelledby="save-title-1-hero">
+      <h2 id="save-title-1-hero" class="vh">Зберегти посилання</h2>
+      <form action="wireframes/drawer-loading.html#vkladaietsia">
+        <label for="paste-1-hero">Встав посилання — і воно вже в Шухляді</label>
+        <input id="paste-1-hero" name="link" type="text" inputmode="url" autocomplete="off" placeholder="наприклад, youtube.com/watch?v=…">
+        <p class="hint">Або натисни <kbd class="kbd">Ctrl+V</kbd> будь-де в Шухляді</p>
+      </form>
+    </section>
+<figure class="spine" role="img" tabindex="0" aria-label="Усі 48 посилань за датою додавання, новіше ліворуч: листопад — 18, жовтень — 16, вересень — 14. За категоріями: Фільми й серіали — 12, Місця — 7, Статті й ресурси — 13, Документи — 4, Події — 3, Курси — 5, Покупки — 2, Інше — 2">
+      <p class="spine__title" aria-hidden="true">Усі 48 за часом</p>
+      <ol class="spine__flags"><li data-cat="films" data-label="Фільми й серіали · додано сьогодні"></li><li data-cat="shop" data-label="Покупки · додано сьогодні"></li><li data-cat="articles" data-label="Статті й ресурси · додано сьогодні"></li><li data-cat="docs" data-label="Документи · додано вчора"></li><li data-cat="places" data-label="Місця · додано вчора"></li><li data-cat="events" data-label="Події · додано 23 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 22 листопада"></li><li data-cat="other" data-label="Інше · додано 20 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 18 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 16 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 14 листопада"></li><li data-cat="places" data-label="Місця · додано 12 листопада"></li><li data-cat="courses" data-label="Курси · додано 11 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 9 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 7 листопада"></li><li data-cat="docs" data-label="Документи · додано 5 листопада"></li><li data-cat="places" data-label="Місця · додано 3 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 1 листопада"></li><li data-cat="events" data-label="Події · додано 31 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 29 жовтня"></li><li data-cat="courses" data-label="Курси · додано 27 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 25 жовтня"></li><li data-cat="shop" data-label="Покупки · додано 23 жовтня"></li><li data-cat="places" data-label="Місця · додано 21 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 19 жовтня"></li><li data-cat="other" data-label="Інше · додано 17 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 15 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 13 жовтня"></li><li data-cat="places" data-label="Місця · додано 11 жовтня"></li><li data-cat="courses" data-label="Курси · додано 9 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 7 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 5 жовтня"></li><li data-cat="docs" data-label="Документи · додано 3 жовтня"></li><li data-cat="places" data-label="Місця · додано 1 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 30 вересня"></li><li data-cat="events" data-label="Події · додано 28 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 26 вересня"></li><li data-cat="courses" data-label="Курси · додано 23 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 21 вересня"></li><li data-cat="places" data-label="Місця · додано 19 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 17 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 14 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 12 вересня"></li><li data-cat="courses" data-label="Курси · додано 10 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 8 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 5 вересня"></li><li data-cat="docs" data-label="Документи · додано 3 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 1 вересня"></li></ol>
+      <p class="spine__months" aria-hidden="true"><span data-count="18">листопад</span><span data-count="16">жовтень</span><span data-count="14">вересень</span></p>
+    </figure>
+<section aria-labelledby="recent-title-1-hero">
+      <h2 class="link-list__title" id="recent-title-1-hero">Нещодавно додане</h2>
+      <p class="hint sort-hint">новіше першим</p>
+      <ol class="link-list">
+<li>
+          <article class="link-card">
+            <img class="site-icon" src="wireframes/favicons/imdb.com.png" alt="">
+            <div class="link-card__text">
+              <h3><a href="https://www.imdb.com/title/tt0816692" target="_blank" rel="noopener">Interstellar (2014) — IMDb</a></h3>
+              <div class="link-meta">
+                <span>imdb.com</span>
+                <span class="category-flag" data-cat="films"><span class="vh">Категорія: </span>Фільми й серіали</span>
+                <span class="date-label">додано сьогодні</span>
+                <ul class="tag-list" aria-label="Теги">
+                  <li><a class="tag-pill" href="wireframes/search-loading.html#teh">на вихідні</a></li>
+                </ul>
+              </div>
+            </div>
+            <a class="button button--icon button--more" href="wireframes/link.html" aria-label="Змінити посилання «Interstellar (2014) — IMDb»">⋯</a>
+          </article>
+        </li>
+<li>
+          <article class="link-card">
+            <img class="site-icon" src="wireframes/favicons/rozetka.com.ua.png" alt="">
+            <div class="link-card__text">
+              <h3><a href="https://rozetka.com.ua/ua/ryukzak-turystychnyi-40l" target="_blank" rel="noopener">Рюкзак туристичний 40 л</a></h3>
+              <div class="link-meta">
+                <span>rozetka.com.ua</span>
+                <span class="category-flag" data-cat="shop"><span class="vh">Категорія: </span>Покупки</span>
+                <span class="date-label">додано сьогодні</span>
+                <ul class="tag-list" aria-label="Теги">
+                  <li><a class="tag-pill" href="wireframes/search-loading.html#teh">карпати</a></li>
+                </ul>
+              </div>
+            </div>
+            <a class="button button--icon button--more" href="wireframes/link.html" aria-label="Змінити посилання «Рюкзак туристичний 40 л»">⋯</a>
+          </article>
+        </li>
+<li>
+          <article class="link-card">
+            <img class="site-icon" src="wireframes/favicons/youtube.com.png" alt="">
+            <div class="link-card__text">
+              <h3><a href="https://www.youtube.com/watch?v=hike-backpack" target="_blank" rel="noopener">Як скласти рюкзак у похід</a></h3>
+              <div class="link-meta">
+                <span>youtube.com</span>
+                <span class="category-flag" data-cat="articles"><span class="vh">Категорія: </span>Статті й ресурси</span>
+                <span class="date-label">додано сьогодні</span>
+                <ul class="tag-list" aria-label="Теги">
+                  <li><a class="tag-pill" href="wireframes/search-loading.html#teh">карпати</a></li>
+                  <li><a class="tag-pill" href="wireframes/search-loading.html#teh">на вихідні</a></li>
+                </ul>
+              </div>
+            </div>
+            <a class="button button--icon button--more" href="wireframes/link.html" aria-label="Змінити посилання «Як скласти рюкзак у похід»">⋯</a>
+          </article>
+        </li>
+</ol>
+    </section>
+</main>
+</div>
+<p class="hint">Екран зі станами й варіантами — <a href="wireframes/drawer.html">wireframes/drawer.html</a>.</p>
+</section>
+
+<section class="cpt-section" id="color" aria-labelledby="color-title">
+<h2 id="color-title">Колір</h2>
+<p>Під кожною карткою — токен, значення й причина. Причини — пари атрибутів з <code>DESIGN.md</code>, «Атрибути».</p>
+<ul class="cpt-swatches">
+<li class="cpt-swatch" data-token="color-text"><span class="cpt-chip"></span><b>Тепле чорнило</b><span class="cpt-token"><code>--color-text</code> <span class="cpt-value" data-value="color-text"></span></span><p>Текст, межа кнопки й поля пошуку у фокусі</p><p class="cpt-why">Атрибут 1 «Затишний»: теплий майже чорний, а не холодний</p></li>
+<li class="cpt-swatch" data-token="color-accent"><span class="cpt-chip"></span><b>Чорнило — головна дія</b><span class="cpt-token"><code>--color-accent</code> <span class="cpt-value" data-value="color-accent"></span></span><p>Головна кнопка (стос аркушів чорнила) і фокус. Активний стан — біла плашка й вага, без кольору</p><p class="cpt-why">Те саме чорнило, що й текст: акцент — не колір, а матеріал. Рішення PM 2026-12-04: жовтий маркер «токсичний», коньяк «не пасує», теракоту вгадують з теми</p></li>
+<li class="cpt-swatch" data-token="color-accent-soft"><span class="cpt-chip"></span><b>Позначка людини</b><span class="cpt-token"><code>--color-accent-soft</code> <span class="cpt-value" data-value="color-accent-soft"></span></span><p>Ярлик «щойно», «Вже переглянуто», збіг у «Пошуку», виділення тексту</p><p class="cpt-why">Атрибут 4 «Прозорий»: щойно збережене видно — і без кольору категорій</p></li>
+<li class="cpt-swatch" data-token="color-bg"><span class="cpt-chip"></span><b>Стіл</b><span class="cpt-token"><code>--color-bg</code> <span class="cpt-value" data-value="color-bg"></span></span><p>Тло екрана з ледь помітним зерном паперу (--texture-desk)</p><p class="cpt-why">Атрибут 1: тепла нейтральна; смак — Craft, папір</p></li>
+<li class="cpt-swatch" data-token="color-surface"><span class="cpt-chip"></span><b>Аркуш</b><span class="cpt-token"><code>--color-surface</code> <span class="cpt-value" data-value="color-surface"></span></span><p>Картка, поле, шар, повідомлення</p><p class="cpt-why">Напрям «Закладки»: білі аркуші на столі</p></li>
+<li class="cpt-swatch" data-token="color-text-muted"><span class="cpt-chip"></span><b>Другорядний текст</b><span class="cpt-token"><code>--color-text-muted</code> <span class="cpt-value" data-value="color-text-muted"></span></span><p>Категорія · сайт · дата, підказки, «⋯»</p><p class="cpt-why">Атрибут 2 «Впорядкований»: один тихий рядок, як у Raindrop</p></li>
+<li class="cpt-swatch" data-token="color-border"><span class="cpt-chip"></span><b>Межа</b><span class="cpt-token"><code>--color-border</code> <span class="cpt-value" data-value="color-border"></span></span><p>Тонкі лінії між зонами, межа тегу під курсором</p><p class="cpt-why">Атрибут 2: повітря замість ліній — межа ледь видна</p></li>
+<li class="cpt-swatch" data-token="color-border-field"><span class="cpt-chip"></span><b>Межа поля</b><span class="cpt-token"><code>--color-border-field</code> <span class="cpt-value" data-value="color-border-field"></span></span><p>Поле вставки, доріжка перемикача</p><p class="cpt-why">WCAG 1.4.11: межу поля видно — щонайменше 3:1 на аркуші й на столі</p></li>
+<li class="cpt-swatch" data-token="color-tag-bg"><span class="cpt-chip"></span><b>Тег</b><span class="cpt-token"><code>--color-tag-bg</code> <span class="cpt-value" data-value="color-tag-bg"></span></span><p>Пігулка тегу на картці й у сайдбарі</p><p class="cpt-why">Смак, Bear: пласкі #теги</p></li>
+<li class="cpt-swatch" data-token="color-error"><span class="cpt-chip"></span><b>Не вдалося</b><span class="cpt-token"><code>--color-error</code> <span class="cpt-value" data-value="color-error"></span></span><p>Заголовок і знак «не вдалося», «Видалити назавжди», межа поля вставки з помилкою</p><p class="cpt-why">Атрибут 4 і voice.md: помилку видно, але картка лишається теплою, без червоної рамки</p></li>
+<li class="cpt-swatch" data-token="tone-success-fg"><span class="cpt-chip"></span><b>Вдалося</b><span class="cpt-token"><code>--tone-success-fg</code> <span class="cpt-value" data-value="tone-success-fg"></span></span><p>«Збережено в Шухляді», «Архів завантажено»</p><p class="cpt-why">Атрибут 4: після дії видно, що сталося; поруч завжди іконка й слово</p></li>
+<li class="cpt-swatch" data-token="tone-progress-fg"><span class="cpt-chip"></span><b>Триває</b><span class="cpt-token"><code>--tone-progress-fg</code> <span class="cpt-value" data-value="tone-progress-fg"></span></span><p>«Зберігаємо…», «Беремо назву…», годинник</p><p class="cpt-why">Атрибут 4: процес має свій вигляд, не сірий</p></li>
+<li class="cpt-swatch" data-token="color-scrim"><span class="cpt-chip"></span><b>Затемнення</b><span class="cpt-token"><code>--color-scrim</code> <span class="cpt-value" data-value="color-scrim"></span></span><p>Під меню й шаром на телефоні</p><p class="cpt-why">Рішення PM 2026-12-10: чорне затемнення холодило — «Не хочу: холодний вигляд»</p></li>
+</ul>
+<h3>8 категорій — колір мають лише прапорці</h3>
+<p>Приглушені тони, розведені за світлістю (L* 35–58): кожен — щонайменше 3:1 на білому аркуші, тож прапорець видно й без підпису. Атрибут 3 «Впізнаваний без картинки»: картку без прев'ю тримають іконка сайту, антиква й колір категорії (бриф §3.1).</p>
+<ul class="cpt-swatches cpt-swatches--cats">
+<li class="cpt-swatch" data-token="color-cat-films"><span class="cpt-chip cpt-chip--flag"></span><b>Фільми й серіали</b><span class="cpt-token"><code>--color-cat-films</code> <span class="cpt-value" data-value="color-cat-films"></span></span></li>
+<li class="cpt-swatch" data-token="color-cat-places"><span class="cpt-chip cpt-chip--flag"></span><b>Місця</b><span class="cpt-token"><code>--color-cat-places</code> <span class="cpt-value" data-value="color-cat-places"></span></span></li>
+<li class="cpt-swatch" data-token="color-cat-articles"><span class="cpt-chip cpt-chip--flag"></span><b>Статті й ресурси</b><span class="cpt-token"><code>--color-cat-articles</code> <span class="cpt-value" data-value="color-cat-articles"></span></span></li>
+<li class="cpt-swatch" data-token="color-cat-docs"><span class="cpt-chip cpt-chip--flag"></span><b>Документи</b><span class="cpt-token"><code>--color-cat-docs</code> <span class="cpt-value" data-value="color-cat-docs"></span></span></li>
+<li class="cpt-swatch" data-token="color-cat-events"><span class="cpt-chip cpt-chip--flag"></span><b>Події</b><span class="cpt-token"><code>--color-cat-events</code> <span class="cpt-value" data-value="color-cat-events"></span></span></li>
+<li class="cpt-swatch" data-token="color-cat-courses"><span class="cpt-chip cpt-chip--flag"></span><b>Курси</b><span class="cpt-token"><code>--color-cat-courses</code> <span class="cpt-value" data-value="color-cat-courses"></span></span></li>
+<li class="cpt-swatch" data-token="color-cat-shop"><span class="cpt-chip cpt-chip--flag"></span><b>Покупки</b><span class="cpt-token"><code>--color-cat-shop</code> <span class="cpt-value" data-value="color-cat-shop"></span></span></li>
+<li class="cpt-swatch" data-token="color-cat-other"><span class="cpt-chip cpt-chip--flag"></span><b>Інше</b><span class="cpt-token"><code>--color-cat-other</code> <span class="cpt-value" data-value="color-cat-other"></span></span></li>
+</ul>
+<h3>Знак</h3>
+<p class="cpt-logo"><img src="design-system/logo.svg" alt="Знак Шухляди: темна шухляда з охристими лініями, синьою ручкою й закладкою"> <span>Малюнок PM (<code>design-system/logo.svg</code>). Його гірчиця й синій — кольори бренду, а не категорій: на екранах вони живуть лише в знаку (рішення PM 2026-12-10).</span></p>
+</section>
+
+<section class="cpt-section" id="type" aria-labelledby="type-title">
+<h2 id="type-title">Шрифти і розміри</h2>
+<p>Literata — назви посилань і заголовки: картку без картинки тримає типографіка (атрибут 3; смак — Bear). Golos Text — інтерфейс і числа: простий гротеск не забирає уваги в назв (атрибут 5 «Легкий»). Обидва з повною кирилицею. Цифри в списках — табличні (<code>--font-numbers-variant</code>). Шкала — мало кроків: ранг несуть вага й шрифт, а не розмір (атрибут 2).</p>
+<ul class="cpt-type">
+<li data-type="text-xl"><p class="cpt-type__label"><code>--text-xl</code> <span class="cpt-value" data-size="text-xl"></span> · Literata · Заголовок екрана</p><p class="cpt-type__sample cpt-type__sample--display cpt-type__sample--semibold">Моя Шухляда</p></li>
+<li data-type="text-lg"><p class="cpt-type__label"><code>--text-lg</code> <span class="cpt-value" data-size="text-lg"></span> · Literata · Заголовок зони</p><p class="cpt-type__sample cpt-type__sample--display cpt-type__sample--semibold">Нещодавно додане</p></li>
+<li data-type="text-title"><p class="cpt-type__label"><code>--text-title</code> <span class="cpt-value" data-size="text-title"></span> · Literata · Назва посилання на картці — Literata середньої ваги: жирна антиква в кожному рядку довгого списку втомлює</p><p class="cpt-type__sample cpt-type__sample--display cpt-type__sample--medium">Interstellar (2014) — IMDb</p></li>
+<li data-type="text-base"><p class="cpt-type__label"><code>--text-base</code> <span class="cpt-value" data-size="text-base"></span> · Golos Text · Текст інтерфейсу, підпис поля</p><p class="cpt-type__sample cpt-type__sample--ui cpt-type__sample--regular">Встав посилання — і воно вже в Шухляді</p></li>
+<li data-type="text-md"><p class="cpt-type__label"><code>--text-md</code> <span class="cpt-value" data-size="text-md"></span> · Golos Text · Поза шкалою: назви в сайдбарі, другий рядок повідомлення</p><p class="cpt-type__sample cpt-type__sample--ui cpt-type__sample--regular">Фільми й серіали</p></li>
+<li data-type="text-sm"><p class="cpt-type__label"><code>--text-sm</code> <span class="cpt-value" data-size="text-sm"></span> · Golos Text · Метарядок, теги, підказки, нотатка</p><p class="cpt-type__sample cpt-type__sample--ui cpt-type__sample--regular">Фільми й серіали · imdb.com · додано сьогодні</p></li>
+<li data-type="text-xs"><p class="cpt-type__label"><code>--text-xs</code> <span class="cpt-value" data-size="text-xs"></span> · Golos Text · Місяці під зрізом, клавіша</p><p class="cpt-type__sample cpt-type__sample--ui cpt-type__sample--regular">листопад · жовтень · вересень</p></li>
+</ul>
+</section>
+
+<section class="cpt-section" id="form" aria-labelledby="form-title">
+<h2 id="form-title">Форма</h2>
+<p>Три радіуси на весь продукт, крок відступів 4 px, тінь теплого коричневого відтінку на трьох рівнях глибини (рішення PM 2026-12-04). Картки — гладкий папір, зерно — лише на столі.</p>
+<h3>Радіуси</h3>
+<ul class="cpt-shapes"><li data-radius="radius-sm"><span class="cpt-shape"></span><code>--radius-sm</code> <span class="cpt-value" data-radius-value="radius-sm"></span><p>поле, кнопка, бейдж, іконка сайту</p></li><li data-radius="radius-md"><span class="cpt-shape"></span><code>--radius-md</code> <span class="cpt-value" data-radius-value="radius-md"></span><p>картка-аркуш, повідомлення</p></li><li data-radius="radius-lg"><span class="cpt-shape"></span><code>--radius-lg</code> <span class="cpt-value" data-radius-value="radius-lg"></span><p>рамка екрана, рамка ілюстрації</p></li><li data-radius="radius-pill"><span class="cpt-shape"></span><code>--radius-pill</code> <span class="cpt-value" data-radius-value="radius-pill"></span><p>тег, чип категорії</p></li><li data-radius="radius-flag"><span class="cpt-shape"></span><code>--radius-flag</code> <span class="cpt-value" data-radius-value="radius-flag"></span><p>прапорець з краю картки: прямий біля картки, округлий назовні</p></li></ul>
+<h3>Глибина</h3>
+<ul class="cpt-shapes"><li data-elevation="elevation-flat"><span class="cpt-shape cpt-shape--sheet"></span><b>Плоский</b> <code>--elevation-flat</code><p>пошук, сайдбар, теги, фільтри, бейджі, помилка всередині картки</p></li><li data-elevation="elevation-raised"><span class="cpt-shape cpt-shape--sheet"></span><b>Піднятий</b> <code>--elevation-raised</code><p>картка, повідомлення, поле вставки</p></li><li data-elevation="elevation-raised-hover"><span class="cpt-shape cpt-shape--sheet"></span><b>Піднятий під курсором</b> <code>--elevation-raised-hover</code><p>картка під курсором: аркуш трохи піднявся</p></li></ul>
+<p>Третій рівень — натискний: кнопка — стос аркушів однієї геометрії, під натисканням стос сідає. Натисни, щоб побачити:</p>
+<div class="action-row"><button type="button" class="button button--primary">Шукати всюди</button> <button type="button" class="button">Відкрити сторінку</button> <button type="button" class="button button--danger">Видалити назавжди</button></div>
+<h3>Відступи</h3>
+<ul class="cpt-spaces"><li data-space="1"><code>--space-1</code> <span class="cpt-value" data-space-value="1"></span><span class="cpt-bar"></span></li><li data-space="2"><code>--space-2</code> <span class="cpt-value" data-space-value="2"></span><span class="cpt-bar"></span></li><li data-space="3"><code>--space-3</code> <span class="cpt-value" data-space-value="3"></span><span class="cpt-bar"></span></li><li data-space="4"><code>--space-4</code> <span class="cpt-value" data-space-value="4"></span><span class="cpt-bar"></span></li><li data-space="5"><code>--space-5</code> <span class="cpt-value" data-space-value="5"></span><span class="cpt-bar"></span></li><li data-space="6"><code>--space-6</code> <span class="cpt-value" data-space-value="6"></span><span class="cpt-bar"></span></li><li data-space="7"><code>--space-7</code> <span class="cpt-value" data-space-value="7"></span><span class="cpt-bar"></span></li><li data-space="8"><code>--space-8</code> <span class="cpt-value" data-space-value="8"></span><span class="cpt-bar"></span></li><li data-space="9"><code>--space-9</code> <span class="cpt-value" data-space-value="9"></span><span class="cpt-bar"></span></li><li data-space="10"><code>--space-10</code> <span class="cpt-value" data-space-value="10"></span><span class="cpt-bar"></span></li></ul>
+<h3>Рух</h3>
+<p>Прапорець «щойно» сідає на зріз за <code>--duration-tuck</code> <span class="cpt-value" data-raw="duration-tuck"></span> (<code>--ease-out</code>), наведення — <code>--duration-hover</code> <span class="cpt-value" data-raw="duration-hover"></span>. З <code>prefers-reduced-motion</code> руху немає (бриф §6.1).</p>
+</section>
+
+<section class="cpt-section" id="illustrations" aria-labelledby="illustrations-title">
+<h2 id="illustrations-title">Ілюстрації</h2>
+<p>Замість фото — прості ілюстрації: 4 для порожніх станів і 8 для «не вдалося» (бриф §6.1). Папір, книжка, прапорці — метафора шухляди стримано; папок, шухляд і картотек немає («Не хочу»). Усі в одній проєкції (легкий ракурс згори, видно товщину паперу) й одному масштабі, тло чисто біле. Колір прапорця — колір категорії з токенів. Промпт і сюжети — <a href="visuals/README.md">visuals/README.md</a>.</p>
+<ul class="cpt-gallery">
+<li><img src="visuals/drawer-empty--open-book-one-flag.png" alt="" loading="lazy"><p><b>Порожній · «Моя Шухляда» — Шухляда порожня</b></p><p>Розгорнута книжка з чистими сторінками, визирає один прапорець</p></li>
+<li><img src="visuals/search-empty-category--lone-flag.png" alt="" loading="lazy"><p><b>Порожній · «Пошук» — порожня категорія</b></p><p>Один прапорець без аркуша: місце позначене, але ще порожнє</p></li>
+<li><img src="visuals/search-empty-tag--lone-tag-pill.png" alt="" loading="lazy"><p><b>Порожній · «Пошук» — тег без посилань</b></p><p>Пігулка тегу лежить окремо, нічого не прикріплено</p></li>
+<li><img src="visuals/search-empty-drawer--unflagged-stack.png" alt="" loading="lazy"><p><b>Порожній · «Пошук» — шукати поки нічого</b></p><p>Стос чистих аркушів без жодного прапорця</p></li>
+<li><img src="visuals/error--sheet-slipped-from-stack.png" alt="" loading="lazy"><p><b>Не вдалося · «Моя Шухляда» й «Пошук»</b></p><p>Аркуш вислизнув зі стосу, стос цілий: збережене на місці</p></li>
+<li><img src="visuals/link-error--loose-flag-beside-sheet.png" alt="" loading="lazy"><p><b>Не вдалося · «Посилання» — змінити</b></p><p>Поруч з аркушем — неприкріплений прапорець: зміна не стала</p></li>
+<li><img src="visuals/link-error-load--sheet-face-down.png" alt="" loading="lazy"><p><b>Не вдалося · «Посилання» — завантажити</b></p><p>Аркуш лицем донизу: посилання є, його не вдалося показати</p></li>
+<li><img src="visuals/link-error-delete--sheet-still-in-place.png" alt="" loading="lazy"><p><b>Не вдалося · «Посилання» — видалити</b></p><p>Аркуш на своєму місці: нічого не прибрано</p></li>
+<li><img src="visuals/account-error--bundle-string-undone.png" alt="" loading="lazy"><p><b>Не вдалося · «Акаунт» — архів</b></p><p>В'язка аркушів і розв'язана нитка: архів не зібрано, аркуші цілі</p></li>
+<li><img src="visuals/account-error-signout--one-book-still-open.png" alt="" loading="lazy"><p><b>Не вдалося · «Акаунт» — вийти на всіх пристроях</b></p><p>Дві книжки закриті, третя ще розгорнута</p></li>
+<li><img src="visuals/account-error-delete--stack-untouched.png" alt="" loading="lazy"><p><b>Не вдалося · «Акаунт» — видалити акаунт</b></p><p>Стос аркушів з прапорцями — усе на місці</p></li>
+<li><img src="visuals/login-error--book-held-shut.png" alt="" loading="lazy"><p><b>Не вдалося · «Вхід»</b></p><p>Закрита книжка, перехоплена стрічкою: усе всередині ціле</p></li>
+</ul>
+</section>
+
+<section class="cpt-section" id="icons" aria-labelledby="icons-title">
+<h2 id="icons-title">Іконки</h2>
+<p>Solar, стиль linear: тонка лінія однієї товщини, як ручкою по паперу. Колір — від тексту поруч; розміри — <code>--icon-size-xs</code> … <code>--icon-size-xl</code>. Кнопки «Спробувати ще» й «Скопіювати посилання» — без значків, категорію показує прапорець, а не іконка.</p>
+<ul class="cpt-icons">
+<li data-icon="magnifier"><span class="cpt-icon" aria-hidden="true"></span><code>magnifier</code><p>Пошук</p></li>
+<li data-icon="link"><span class="cpt-icon" aria-hidden="true"></span><code>link</code><p>Поле вставки, «лише домен»</p></li>
+<li data-icon="menu-dots"><span class="cpt-icon" aria-hidden="true"></span><code>menu-dots (bold)</code><p>Ще дії «⋯» — виняток зі стилю: лінійні крапки читались як «ooo»</p></li>
+<li data-icon="user-circle"><span class="cpt-icon" aria-hidden="true"></span><code>user-circle</code><p>Акаунт</p></li>
+<li data-icon="tag"><span class="cpt-icon" aria-hidden="true"></span><code>tag</code><p>Тег</p></li>
+<li data-icon="trash"><span class="cpt-icon" aria-hidden="true"></span><code>trash-bin-minimalistic</code><p>Видалити тег, посилання, акаунт</p></li>
+<li data-icon="chevron-down"><span class="cpt-icon" aria-hidden="true"></span><code>alt-arrow-down</code><p>Розгорнути розділ, фільтр, «Фільтри»</p></li>
+<li data-icon="close-circle"><span class="cpt-icon" aria-hidden="true"></span><code>close-circle</code><p>Закрити «не вдалося», зняти тег, очистити запит</p></li>
+<li data-icon="clock-circle"><span class="cpt-icon" aria-hidden="true"></span><code>clock-circle</code><p>Триває</p></li>
+<li data-icon="check-circle"><span class="cpt-icon" aria-hidden="true"></span><code>check-circle</code><p>Вдалося</p></li>
+<li data-icon="danger-circle"><span class="cpt-icon" aria-hidden="true"></span><code>danger-circle</code><p>Не вдалося</p></li>
+<li data-icon="eye"><span class="cpt-icon" aria-hidden="true"></span><code>eye</code><p>«Вже переглянуто»</p></li>
+</ul>
+</section>
+
+<section class="cpt-section" id="components" aria-labelledby="components-title">
+<h2 id="components-title">Компоненти</h2>
+<p>Три головні компоненти. Решта — понад 40 разом зі станами — у <a href="design-system/docs/index.html">вітрині кіта</a>; тексти — з <a href="microcopy.md">microcopy.md</a>.</p>
+<figure class="cpt-demo"><figcaption>Кнопки: головна — стос аркушів чорнила, звичайна — паперова, кнопка-посилання <span>· <a href="design-system/docs/index.html#button">Button</a></span></figcaption><div class="cpt-stage">
+<div class="action-row">
+  <a class="button button--primary" href="design-system/docs/index.html#button">Спробувати ще</a>
+  <a class="button" href="design-system/docs/index.html#button">Змінити</a>
+  <a class="button button--link" href="design-system/docs/index.html#button">Скасувати</a>
+</div>
+</div></figure>
+<figure class="cpt-demo"><figcaption>Картка посилання: іконка сайту, назва антиквою, метарядок, прапорець категорії з краю <span>· <a href="design-system/docs/index.html#link-card">LinkCard</a></span></figcaption><div class="cpt-stage">
+<article class="link-card">
+  <img class="site-icon" src="wireframes/favicons/imdb.com.png" alt="">
+  <div class="link-card__text">
+    <h3><a href="design-system/docs/index.html#link-card">Interstellar (2014) — IMDb</a></h3>
+    <div class="link-meta">
+      <span>imdb.com</span>
+      <span class="category-flag" data-cat="films"><span class="vh">Категорія: </span>Фільми й серіали</span>
+      <span class="date-label" data-when="now">додано щойно</span>
+      <ul class="tag-list" aria-label="Теги">
+        <li><a class="tag-pill" href="design-system/docs/index.html#link-card">на вихідні</a></li>
+      </ul>
+    </div>
+    <p class="link-note">Нотатка: сходити з батьками</p>
+  </div>
+  <a class="button button--icon button--more" href="design-system/docs/index.html#link-card" aria-label="Змінити посилання «Interstellar (2014) — IMDb»">⋯</a>
+</article>
+</div></figure>
+<figure class="cpt-demo"><figcaption>«Не вдалося»: знак і заголовок, що з даними, вихід, ілюстрація <span>· <a href="design-system/docs/index.html#notice-error">Notice --error</a></span></figcaption><div class="cpt-stage">
+<div class="notice notice--error" role="alert">
+  <p><b>Не вдалося завантажити Шухляду</b></p>
+  <p>Збережене на місці — його просто не вдалося показати. Спробуй ще раз.</p>
+  <div class="action-row">
+    <a class="button button--primary" href="design-system/docs/index.html#notice-error">Спробувати ще</a>
+    <a class="button button--link" href="design-system/docs/index.html#notice-error">Не минає? Напиши нам на пошту</a>
+  </div>
+  <img class="notice__illustration" loading="lazy" src="visuals/error--sheet-slipped-from-stack.png" alt="" width="1024" height="1024">
+</div>
+</div></figure>
+</section>
+
+<section class="cpt-section" id="after" aria-labelledby="after-title">
+<h2 id="after-title">Правки після перенесення</h2>
+<p>Цього не було на сторінці напрямів: дизайнер додав це на екранах, коли переносив стиль на всі п'ять, — після critique (2026-12-15) і аудиту (2026-12-16). Кожна правка — у кіті, тож однакова на всіх екранах. Повний список рішень — <code>DESIGN.md</code>, «Напрями і вибір».</p>
+<div class="cpt-scroll"><table class="cpt-table"><thead><tr><th>Що</th><th>Де</th><th>Значення</th><th>Чому</th></tr></thead><tbody>
+<tr><td><a href="design-system/docs/index.html#text-field">Червона межа поля вставки, коли вставили не посилання</a></td><td>«Моя Шухляда»</td><td><code>--tone-error-border</code>, лише в полі вставки</td><td>Рішення PM 2026-12-16: помилку видно в самому полі, а решта екрана лишається спокійною</td></tr>
+<tr><td><a href="design-system/docs/index.html#mobile-nav">Тепле затемнення під меню й шаром</a></td><td>Усі, телефон</td><td><code>--color-scrim</code></td><td>Рішення PM 2026-12-10: чорне затемнення з сірого каркаса холодило</td></tr>
+<tr><td><a href="design-system/docs/index.html#skip-link">Перехід «До поля вставки» — перше під Tab</a></td><td>«Моя Шухляда»</td><td><code>.skip-link</code></td><td>Бриф §6.3, рішення PM 2026-12-15</td></tr>
+<tr><td><a href="design-system/docs/index.html#button">Цілі для пальця</a></td><td>Усі</td><td><code>--touch-target</code>; на комп'ютері — не менші за 24 px</td><td>WCAG 2.2 і персона «Скидає з телефона»: «Закрити», «Меню», «×» тегу були 16–31 px</td></tr>
+<tr><td><a href="design-system/docs/index.html#search-filters">Шар на телефоні — на весь екран; фільтри — за кнопкою «Фільтри»</a></td><td>«Пошук», «Посилання»</td><td><code>.search-filters-toggle</code></td><td>Дві прокрутки й ~450 px керування до першого результату (рішення PM 2026-12-15)</td></tr>
+<tr><td><a href="design-system/docs/index.html#search-field">«×» «Очистити запит» і підказка клавіш ↑ ↓, Enter, Esc</a></td><td>«Пошук»</td><td><code>--icon-close-circle</code>, <code>.kbd</code></td><td>Рішення PM 2026-12-15: швидко почати знову й знати, як ходити результатами</td></tr>
+<tr><td><a href="design-system/docs/index.html#status-badge">Статус процесу — завжди годинник</a></td><td>Усі</td><td><code>--icon-clock-circle</code>, <code>--tone-progress-*</code></td><td>Той самий стан «працюємо» мав три вигляди</td></tr>
+<tr><td><a href="design-system/docs/index.html#date-label">«додано щойно» — тихий ярлик</a></td><td>«Моя Шухляда», «Пошук»</td><td><code>data-when="now"</code>, <code>--color-accent-soft</code></td><td>Маркер під словами читався як посилання (рішення PM 2026-12-15)</td></tr>
+<tr><td><a href="design-system/docs/index.html#checkbox">«Відкрити сторінку» — паперова кнопка; «Вже переглянуто» — перемикач з доріжкою</a></td><td>«Посилання»</td><td><code>.button</code>, <code>.checkbox--switch</code></td><td>Ключова дія не відрізнялась від «Закрити»; вигляд не відповідав ролі switch</td></tr>
+<tr><td><a href="design-system/docs/index.html#notice">Підтвердження з «Закрити», зникає саме за 10 с</a></td><td>Усі</td><td><code>.notice--success</code></td><td>Повідомлення висіли без виходу (рішення PM 2026-12-15)</td></tr>
+<tr><td><a href="design-system/docs/index.html#confirm-dialog">Повтор незворотного видалення — червоний</a></td><td>«Пошук», «Посилання», «Акаунт»</td><td><code>.button--danger</code></td><td>Та сама дія «назавжди», що й у попередженні</td></tr>
+<tr><td><a href="design-system/docs/index.html#account-zone">«Архів уже забрано» — позначка «зроблено»</a></td><td>«Акаунт»</td><td><code>--status-link-saved-fg</code></td><td>Рішення PM 2026-12-15: після архіву пропозиції «спершу забери» вже немає</td></tr>
+<tr><td><a href="design-system/docs/index.html#date-label">Плитка дати події — малий прапорець «Подій» над датою</a></td><td>«Моя Шухляда», «Пошук», «Посилання»</td><td><code>--color-cat-events</code>, <code>--flag-mark-*</code></td><td>Рішення PM 2026-12-16: смуга на заокругленій плитці — шаблонний прийом</td></tr>
+<tr><td><a href="design-system/docs/index.html#empty-state">Ілюстрації на білому; на телефоні менші, під текстом</a></td><td>«не вдалося», порожні стани</td><td><code>--illustration-error-aspect</code></td><td>Сірий квадрат на білому аркуші; ілюстрація займала пів екрана</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="cpt-section" id="screens" aria-labelledby="screens-title">
+<h2 id="screens-title">Екрани в стилі</h2>
+<p>Стиль перенесено на всі п'ять екранів і всі їхні стани — 23 сторінки. Сторінки підключають лише <code>tokens.css</code> і <code>kit.css</code>, власних стилів немає; розмітка компонента — одна, з вітрини. На телефоні — та сама розмітка (до 720 px).</p>
+<div class="cpt-scroll"><table class="cpt-table"><thead><tr><th>Екран</th><th>Сторінка</th><th>Ілюстрація чи графіка стану</th></tr></thead><tbody>
+<tr><td>Моя Шухляда</td><td><a href="wireframes/drawer.html">drawer.html</a></td><td>зріз за датою; тепла пляма лампи під полем вставки</td></tr>
+<tr><td>… порожній</td><td><a href="wireframes/drawer-empty.html">drawer-empty.html</a></td><td><code>drawer-empty--open-book-one-flag</code></td></tr>
+<tr><td>… завантаження</td><td><a href="wireframes/drawer-loading.html">drawer-loading.html</a></td><td>заглушки й годинник «Завантажуємо Шухляду…»</td></tr>
+<tr><td>… помилка</td><td><a href="wireframes/drawer-error.html">drawer-error.html</a></td><td><code>error--sheet-slipped-from-stack</code></td></tr>
+<tr><td>… успіх</td><td><a href="wireframes/drawer-success.html">drawer-success.html</a></td><td>прапорець «щойно» сідає на зріз</td></tr>
+<tr><td>Пошук</td><td><a href="wireframes/search.html">search.html</a></td><td>шар над «Моєю Шухлядою»</td></tr>
+<tr><td>… порожній</td><td><a href="wireframes/search-empty.html">search-empty.html</a></td><td><code>search-empty-category--lone-flag</code>, <code>search-empty-tag--lone-tag-pill</code>, <code>search-empty-drawer--unflagged-stack</code></td></tr>
+<tr><td>… завантаження</td><td><a href="wireframes/search-loading.html">search-loading.html</a></td><td>заглушки й годинник</td></tr>
+<tr><td>… помилка</td><td><a href="wireframes/search-error.html">search-error.html</a></td><td><code>error--sheet-slipped-from-stack</code></td></tr>
+<tr><td>… успіх</td><td><a href="wireframes/search-success.html">search-success.html</a></td><td>«Тег видалено» з «Закрити»</td></tr>
+<tr><td>Посилання</td><td><a href="wireframes/link.html">link.html</a></td><td>поля посилання й «Видалити»</td></tr>
+<tr><td>… завантаження</td><td><a href="wireframes/link-loading.html">link-loading.html</a></td><td>годинник «Беремо назву…»</td></tr>
+<tr><td>… помилка</td><td><a href="wireframes/link-error.html">link-error.html</a></td><td><code>link-error--loose-flag-beside-sheet</code>, <code>link-error-load--sheet-face-down</code>, <code>link-error-delete--sheet-still-in-place</code></td></tr>
+<tr><td>… успіх</td><td><a href="wireframes/link-success.html">link-success.html</a></td><td>«Збережено»</td></tr>
+<tr><td>Акаунт</td><td><a href="wireframes/account.html">account.html</a></td><td>зона «Забрати архів»</td></tr>
+<tr><td>… порожній</td><td><a href="wireframes/account-empty.html">account-empty.html</a></td><td>«назавжди» для порожньої Шухляди</td></tr>
+<tr><td>… завантаження</td><td><a href="wireframes/account-loading.html">account-loading.html</a></td><td>«Готуємо архів…»</td></tr>
+<tr><td>… помилка</td><td><a href="wireframes/account-error.html">account-error.html</a></td><td><code>account-error--bundle-string-undone</code>, <code>account-error-signout--one-book-still-open</code>, <code>account-error-delete--stack-untouched</code></td></tr>
+<tr><td>… успіх</td><td><a href="wireframes/account-success.html">account-success.html</a></td><td>«Архів уже забрано»</td></tr>
+<tr><td>Вхід</td><td><a href="wireframes/login.html">login.html</a></td><td>блок входу на столі</td></tr>
+<tr><td>… завантаження</td><td><a href="wireframes/login-loading.html">login-loading.html</a></td><td>годинник</td></tr>
+<tr><td>… помилка</td><td><a href="wireframes/login-error.html">login-error.html</a></td><td><code>login-error--book-held-shut</code></td></tr>
+<tr><td>… успіх</td><td><a href="wireframes/login-success.html">login-success.html</a></td><td>«Ти в Шухляді»</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="cpt-section" id="contrast" aria-labelledby="contrast-title">
+<h2 id="contrast-title">Контраст</h2>
+<p>Таблицю пише скрипт з токенів: <code>node design-system/contrast.mjs --write</code>. Пороги WCAG AA: текст 4,5:1; значуща графіка й межі контролів 3:1. Текст на столі рахуємо для найгіршої точки — над найтемнішим зерном паперу.</p>
+<!-- contrast:start -->
+<p>59 пар, не проходять: 0.</p>
+<div class="cpt-scroll"><table class="cpt-table"><thead><tr><th>Де</th><th>Текст чи позначка</th><th>Тло</th><th>Контраст</th><th>Поріг</th><th>Результат</th></tr></thead><tbody>
+<tr><td>Текст на столі</td><td><code>--color-text</code> #23211D</td><td><code>--color-bg</code> #F4F4F1</td><td class="cpt-num">14,58:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Текст на картці</td><td><code>--color-text</code> #23211D</td><td><code>--color-surface</code> #FFFFFF</td><td class="cpt-num">16,07:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Другорядний текст на столі</td><td><code>--color-text-muted</code> #5E5B55</td><td><code>--color-bg</code> #F4F4F1</td><td class="cpt-num">6,14:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Сайт, дата, підказка на картці</td><td><code>--color-text-muted</code> #5E5B55</td><td><code>--color-surface</code> #FFFFFF</td><td class="cpt-num">6,77:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Текст на столі — над найтемнішою точкою зерна</td><td><code>--color-text</code> #23211D</td><td><code>--color-bg</code> + зерно #DCDCD8</td><td class="cpt-num">11,69:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Другорядний текст — над найтемнішою точкою зерна</td><td><code>--color-text-muted</code> #5E5B55</td><td><code>--color-bg</code> + зерно #DCDCD8</td><td class="cpt-num">4,92:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Підписи під зрізом — над найтемнішою точкою зерна</td><td><code>--chart-label</code> #5E5B55</td><td><code>--color-bg</code> + зерно #DCDCD8</td><td class="cpt-num">4,92:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Підпис на світлій пігулці, клавіша</td><td><code>--color-text-muted</code> #5E5B55</td><td><code>--color-surface-muted</code> #F4F4F1</td><td class="cpt-num">6,14:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Дата події на картці, текст клавіші</td><td><code>--color-text</code> #23211D</td><td><code>--color-surface-muted</code> #F4F4F1</td><td class="cpt-num">14,58:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Тег — пігулка на картці й у сайдбарі</td><td><code>--color-text</code> #23211D</td><td><code>--color-tag-bg</code> #E2DFD7</td><td class="cpt-num">12,07:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Тег під курсором</td><td><code>--color-text</code> #23211D</td><td><code>--color-border</code> #DAD8D2</td><td class="cpt-num">11,28:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Підпис стану на картці: «Зберігаємо…», «Скасовуємо…»</td><td><code>--tone-progress-fg</code> #4A4740</td><td><code>--tone-progress-bg</code> #F4F4F1</td><td class="cpt-num">8,41:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Іконка «⋯» на картці</td><td><code>--color-text-muted</code> #5E5B55</td><td><code>--color-surface</code> #FFFFFF</td><td class="cpt-num">6,77:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>
+<tr><td>Головна кнопка — чорнило</td><td><code>--color-on-accent</code> #FFFFFF</td><td><code>--color-accent</code> #23211D</td><td class="cpt-num">16,07:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>«щойно» на маркері</td><td><code>--color-text</code> #23211D</td><td><code>--color-accent-soft</code> #ECE5D3</td><td class="cpt-num">12,79:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Увімкнений фільтр у «Пошуку» — біла плашка</td><td><code>--status-search-filter-on-fg</code> #23211D</td><td><code>--status-search-filter-on-bg</code> #FFFFFF</td><td class="cpt-num">16,07:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Головна дія й фокус — чорнило на аркуші</td><td><code>--color-accent</code> #23211D</td><td><code>--color-surface</code> #FFFFFF</td><td class="cpt-num">16,07:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Край аркушів під головною кнопкою</td><td><code>--color-accent-edge</code> #8A867E</td><td><code>--color-bg</code> #F4F4F1</td><td class="cpt-num">3,29:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>
+<tr><td>Триває: «Зберігаємо…», «Беремо назву…», «готується»</td><td><code>--tone-progress-fg</code> #4A4740</td><td><code>--tone-progress-bg</code> #F4F4F1</td><td class="cpt-num">8,41:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Триває — на картці</td><td><code>--tone-progress-fg</code> #4A4740</td><td><code>--color-surface</code> #FFFFFF</td><td class="cpt-num">9,27:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Вдалося: «Збережено в Шухляді», «Архів завантажено»</td><td><code>--tone-success-fg</code> #1F6A3A</td><td><code>--tone-success-bg</code> #E8F3EC</td><td class="cpt-num">5,80:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Вдалося — на картці</td><td><code>--tone-success-fg</code> #1F6A3A</td><td><code>--color-surface</code> #FFFFFF</td><td class="cpt-num">6,60:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Не вдалося: бейдж</td><td><code>--tone-error-fg</code> #B42318</td><td><code>--tone-error-bg</code> #FDECEA</td><td class="cpt-num">5,75:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Не вдалося: заголовок повідомлення на картці</td><td><code>--tone-error-fg</code> #B42318</td><td><code>--color-surface</code> #FFFFFF</td><td class="cpt-num">6,57:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Спокійні стани: вгадана, лише домен, порожня</td><td><code>--tone-neutral-fg</code> #5E5B55</td><td><code>--tone-neutral-bg</code> #F4F4F1</td><td class="cpt-num">6,14:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>«Вже переглянуто»</td><td><code>--tone-marker-fg</code> #5E5B55</td><td><code>--tone-marker-bg</code> #ECE5D3</td><td class="cpt-num">5,39:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>«Змінено щойно, було «Інше»»</td><td><code>--color-text</code> #23211D</td><td><code>--tone-marker-bg</code> #ECE5D3</td><td class="cpt-num">12,79:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Підписи під зрізом</td><td><code>--chart-label</code> #5E5B55</td><td><code>--color-bg</code> #F4F4F1</td><td class="cpt-num">6,14:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Підписи під зрізом на картці</td><td><code>--chart-label</code> #5E5B55</td><td><code>--color-surface</code> #FFFFFF</td><td class="cpt-num">6,77:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Межа поля вставки</td><td><code>--color-border-field</code> #8A867E</td><td><code>--color-surface</code> #FFFFFF</td><td class="cpt-num">3,63:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>
+<tr><td>Межа поля вставки — на столі</td><td><code>--color-border-field</code> #8A867E</td><td><code>--color-bg</code> #F4F4F1</td><td class="cpt-num">3,29:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>
+<tr><td>Межа кнопки, вибраного фільтра й поля пошуку у фокусі</td><td><code>--color-border-strong</code> #23211D</td><td><code>--color-surface</code> #FFFFFF</td><td class="cpt-num">16,07:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>
+<tr><td>Межа фільтра «Пошуку» й поля пошуку</td><td><code>--color-text-muted</code> #5E5B55</td><td><code>--color-surface</code> #FFFFFF</td><td class="cpt-num">6,77:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>
+<tr><td>«#» перед тегом на пігулці</td><td><code>--color-text-muted</code> #5E5B55</td><td><code>--color-tag-bg</code> #E2DFD7</td><td class="cpt-num">5,08:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Небезпечна дія: «Видалити назавжди»</td><td><code>--color-on-danger</code> #FFFFFF</td><td><code>--color-danger</code> #B42318</td><td class="cpt-num">6,57:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Край аркушів під кнопкою небезпечної дії</td><td><code>--color-danger-edge</code> #C0675E</td><td><code>--color-bg</code> #F4F4F1</td><td class="cpt-num">3,57:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>
+<tr><td>Підпис прапорця зрізу під курсором</td><td><code>--color-surface</code> #FFFFFF</td><td><code>--color-text</code> #23211D</td><td class="cpt-num">16,07:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Фільтр «Пошуку» без вибору — світла пігулка</td><td><code>--status-search-filter-off-fg</code> #23211D</td><td><code>--status-search-filter-off-bg</code> #F4F4F1</td><td class="cpt-num">14,58:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Межа фільтра без вибору</td><td><code>--color-text-muted</code> #5E5B55</td><td><code>--status-search-filter-off-bg</code> #F4F4F1</td><td class="cpt-num">6,14:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>
+<tr><td>Бейдж «що саме схоже» в «Пошуку»</td><td><code>--status-search-similar-fg</code> #5E5B55</td><td><code>--status-search-similar-bg</code> #F4F4F1</td><td class="cpt-num">6,14:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Рамка фокусу на столі</td><td><code>--color-focus</code> #23211D</td><td><code>--color-bg</code> #F4F4F1</td><td class="cpt-num">14,58:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>
+<tr><td>Рамка фокусу на картці</td><td><code>--color-focus</code> #23211D</td><td><code>--color-surface</code> #FFFFFF</td><td class="cpt-num">16,07:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>
+<tr><td>Межа повідомлення про помилку</td><td><code>--tone-error-border</code> #B42318</td><td><code>--color-surface</code> #FFFFFF</td><td class="cpt-num">6,57:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>
+<tr><td>Корінець зрізу</td><td><code>--chart-spine</code> #23211D</td><td><code>--color-bg</code> #F4F4F1</td><td class="cpt-num">14,58:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>
+<tr><td>Прапорець «Фільми й серіали»</td><td><code>--color-cat-films</code> #8E2F5B</td><td><code>--color-surface</code> #FFFFFF</td><td class="cpt-num">7,76:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>
+<tr><td>Прапорець «Місця»</td><td><code>--color-cat-places</code> #6E8F3E</td><td><code>--color-surface</code> #FFFFFF</td><td class="cpt-num">3,71:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>
+<tr><td>Прапорець «Статті й ресурси»</td><td><code>--color-cat-articles</code> #2F5F9E</td><td><code>--color-surface</code> #FFFFFF</td><td class="cpt-num">6,46:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>
+<tr><td>Прапорець «Документи»</td><td><code>--color-cat-docs</code> #8F7BD0</td><td><code>--color-surface</code> #FFFFFF</td><td class="cpt-num">3,55:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>
+<tr><td>Прапорець «Події»</td><td><code>--color-cat-events</code> #D2622F</td><td><code>--color-surface</code> #FFFFFF</td><td class="cpt-num">3,80:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>
+<tr><td>Прапорець «Курси»</td><td><code>--color-cat-courses</code> #B58414</td><td><code>--color-surface</code> #FFFFFF</td><td class="cpt-num">3,35:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>
+<tr><td>Прапорець «Покупки»</td><td><code>--color-cat-shop</code> #1F8A87</td><td><code>--color-surface</code> #FFFFFF</td><td class="cpt-num">4,16:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>
+<tr><td>Прапорець «Інше»</td><td><code>--color-cat-other</code> #8A857C</td><td><code>--color-surface</code> #FFFFFF</td><td class="cpt-num">3,67:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>
+<tr><td>Найслабший прапорець — «Курси» на столі</td><td><code>--color-cat-courses</code> #B58414</td><td><code>--color-bg</code> #F4F4F1</td><td class="cpt-num">3,04:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>
+<tr><td>Статус процесу на столі: «Готуємо архів…», «Завантажуємо Шухляду…»</td><td><code>--status-link-saving-fg</code> #4A4740</td><td><code>--color-bg</code> #F4F4F1</td><td class="cpt-num">8,41:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Статус процесу на аркуші</td><td><code>--status-link-saving-fg</code> #4A4740</td><td><code>--color-surface</code> #FFFFFF</td><td class="cpt-num">9,27:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Позначка «зроблено» на столі: «Архів уже забрано»</td><td><code>--status-link-saved-fg</code> #1F6A3A</td><td><code>--color-bg</code> #F4F4F1</td><td class="cpt-num">5,99:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Позначка «зроблено» й «Збережено» на аркуші</td><td><code>--status-link-saved-fg</code> #1F6A3A</td><td><code>--color-surface</code> #FFFFFF</td><td class="cpt-num">6,60:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Доріжка вимкненого перемикача «Вже переглянуто»</td><td><code>--color-border-field</code> #8A867E</td><td><code>--color-surface</code> #FFFFFF</td><td class="cpt-num">3,63:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>
+<tr><td>Повзунок увімкненого перемикача</td><td><code>--color-surface</code> #FFFFFF</td><td><code>--color-accent</code> #23211D</td><td class="cpt-num">16,07:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>
+</tbody></table></div>
+<!-- contrast:end -->
+</section>
+
+<section class="cpt-section" id="defects" aria-labelledby="defects-title">
+<h2 id="defects-title">Дефекти</h2>
+<p>Аудит усіх екранів проти кіта, вітрини й <code>DESIGN.md</code> і <code>/impeccable audit</code> (2026-12-16). Виправлено все: де треба було рішення — за рішенням PM, решта — як пропонував аудит. Кожна правка — у кіті, на всіх екранах і у вітрині разом. Наприкінці: кіт покриває всі 23 сторінки, 59 пар контрасту проходять, <code>style</code> на сторінках немає, знімки 23 екранів до й після чистки каркаса збігаються.</p>
+<div class="cpt-scroll"><table class="cpt-table cpt-table--dense"><thead><tr><th>#</th><th>Файл</th><th>Елемент</th><th>Що не так</th><th>Як виправили</th><th>Доказ</th></tr></thead><tbody>
+<tr><td>1</td><td>link*.html (4)</td><td>Підпис «Теги, що вже є»</td><td>Текст без ключа в microcopy.md</td><td>Додано ключ <code>link.tags.existing-label</code></td><td>Рядок є в microcopy.md</td></tr>
+<tr><td>2</td><td>search*.html (5), вітрина</td><td>Фільтр «Лише за останні 30 днів»</td><td>Розходився з voice.md: «нещодавно додане» — назва і списку, і фільтра</td><td>«Лише нещодавно додане» + тиха підказка «за останні 30 днів» (рішення PM)</td><td>Знімок фільтра; ключ <code>search.filters.recent-hint</code></td></tr>
+<tr><td>3</td><td>login-success.html</td><td>Кнопка «Перейти зараз»</td><td>Розходилась з voice.md, «Кнопки»</td><td>«Перейти до «Моєї Шухляди»», дубль прибрано з тексту (рішення PM)</td><td>Знімок «Ти в Шухляді»; <code>login.success.open</code></td></tr>
+<tr><td>4</td><td>login-success.html#podilytysia</td><td>«Вкладаємо meetup.com…»</td><td>Словник відкинув «вкладати»</td><td>«Зберігаємо meetup.com у Шухляді»</td><td><code>login.success.share-text</code></td></tr>
+<tr><td>5</td><td>*-error.html (5)</td><td>«Не минає? Напиши нам на пошту»</td><td>voice.md казав «посилання в тексті», а PM обрала кнопку-посилання</td><td>Рядок voice.md оновлено</td><td>voice.md, «Не минає?»</td></tr>
+<tr><td>6</td><td>account-success.html</td><td>Посилання на Google Sheets</td><td>Посилання на назві сервісу не каже, що станеться</td><td>«Відкрити в Google Sheets», інструкція — окремим реченням</td><td><code>account.export-done.sheets</code></td></tr>
+<tr><td>7</td><td>kit.css, зріз</td><td>Затримка анімації .3s</td><td>Значення поза токенами</td><td>Токен <code>--delay-tuck</code></td><td>У kit.css немає чисел затримки</td></tr>
+<tr><td>8</td><td>kit.css, зріз</td><td>Множник 0.8 у висоті смуги</td><td>Значення поза токенами</td><td>Токен <code>--chart-paper-height</code></td><td>Те саме</td></tr>
+<tr><td>9</td><td>_frame.css</td><td>Екран під шаром opacity .35</td><td>Поза токенами й не так, як у кіті (0.45)</td><td><code>var(--opacity-inert)</code> (рішення PM)</td><td>Одна неактивність — один вигляд</td></tr>
+<tr><td>10</td><td>drawer, search, link</td><td><code>img.site-icon width="24" height="24"</code></td><td>Числа в сторінці (бриф §6.2)</td><td>Атрибути прибрано, розмір дає кіт</td><td>Пошук <code>width="24"</code>: 0 збігів</td></tr>
+<tr><td>11</td><td>contrast.mjs, DESIGN.md</td><td>5 нових пар кольорів</td><td>Пари не були в перевірці</td><td>Додано в скрипт і таблицю</td><td>8,41 · 9,27 · 5,99 · 6,60 · 16,07:1 — 59 пар, 0 не проходять</td></tr>
+<tr><td>12</td><td>drawer.html, drawer-error.html</td><td>«Закрити» — паперова кнопка</td><td>Деінде «Закрити» в повідомленні — кнопка-посилання</td><td><code>button--link</code> на екранах і у вітрині</td><td>Знімок «Скасовано»</td></tr>
+<tr><td>13</td><td>account, link, search, вітрина</td><td>ConfirmDialog</td><td>Три контейнери й два види заголовка</td><td>Один зразок: <code>section.notice.confirm-dialog</code> з <code>h3</code></td><td>Знімки «Видалити акаунт», «Видалити тег»</td></tr>
+<tr><td>14</td><td>link-error.html, вітрина</td><td>Notice --error</td><td>Різні контейнери (<code>aside</code> і <code>div</code>)</td><td>Скрізь <code>div</code></td><td>Знімок link-error</td></tr>
+<tr><td>15</td><td>drawer.html#skasovano</td><td>«Скасовано»</td><td>Без заголовка, не як інші підтвердження</td><td>Заголовок «Скасовано» + текст, ключі в microcopy.md</td><td>Знімок «Скасовано»</td></tr>
+<tr><td>16</td><td>drawer-empty.html</td><td><code>h3.empty-state__text</code></td><td>Заголовок з класом абзацу</td><td>Клас прибрано</td><td>Як у «Пошуку» й у вітрині</td></tr>
+<tr><td>17</td><td>search, link, вітрина</td><td>SheetHeader</td><td>Різні контейнери</td><td>Скрізь <code>header</code></td><td>—</td></tr>
+<tr><td>18</td><td>вітрина</td><td><code>date-label--now</code></td><td>Такого класу немає в кіті</td><td><code>data-when="now"</code></td><td>—</td></tr>
+<tr><td>19</td><td>вітрина</td><td>16 частин кіта без демо</td><td>Розмітку для «залишаємо» нема звідки брати</td><td>Розділ «Разове й рідкісні варіанти», 9 демо з розміткою екранів</td><td>0 зламаних картинок у розділі</td></tr>
+<tr><td>20</td><td>DESIGN.md, «Іконки»</td><td>refresh, copy, іконки категорій</td><td>Записані, але токенів і значків немає</td><td>Прибрано з таблиці, пояснення дописано</td><td>—</td></tr>
+<tr><td>21</td><td>DESIGN.md, «Іконки»</td><td>close-circle</td><td>Не записано нові вжитки</td><td>Дописано: «×» тегу, «Очистити запит»</td><td>—</td></tr>
+<tr><td>22</td><td>DESIGN.md</td><td>«Токени, яких екрани ще не вживають»</td><td>Застарів: «екрани, які ще сірі»</td><td>Переписано</td><td>—</td></tr>
+<tr><td>23</td><td>DESIGN.md, «Компоненти»</td><td>SearchFilters, метарядок</td><td>Застарілі описи</td><td>Оновлено</td><td>—</td></tr>
+<tr><td>24</td><td>DESIGN.md, «Компоненти»</td><td>«Посилання», «Акаунт», «Вхід»</td><td>Компонентів цих екранів не було</td><td>Розділ дописано</td><td>—</td></tr>
+<tr><td>25</td><td>visuals/</td><td>Набір ілюстрацій</td><td>Різного стилю: плоскі аркуші поруч з об'ємними предметами, тег утричі дрібніший</td><td>Перегенеровано з однією проєкцією й масштабом у промпті</td><td>Галерея вище</td></tr>
+<tr><td>26</td><td>link-error.html</td><td>Ілюстрація «зміна не стала»</td><td>Стояла на «не вдалося завантажити» й «видалити»</td><td>Окремі сюжети (рішення PM)</td><td>link-error-load…, link-error-delete…</td></tr>
+<tr><td>27</td><td>account-error.html</td><td>Ілюстрація «архів не зібрано»</td><td>Стояла на «вийти на всіх пристроях» і «видалити акаунт»</td><td>Окремі сюжети (рішення PM)</td><td>account-error-signout…, account-error-delete…</td></tr>
+<tr><td>28</td><td>visuals/</td><td>Порожня категорія й помилка «Посилання»</td><td>Один мотив на протилежні стани</td><td>Порожня категорія — прапорець без аркуша</td><td>search-empty-category--lone-flag</td></tr>
+<tr><td>29</td><td>kit.css</td><td><code>.notice__illustration</code></td><td>Картка стрибала, поки вантажилась картинка</td><td><code>aspect-ratio: var(--illustration-error-aspect)</code></td><td>—</td></tr>
+<tr><td>30</td><td>account, search-empty, link-error @390</td><td>Абзаци</td><td>Одне слово в останньому рядку</td><td><code>text-wrap: pretty</code> у «Основі» кіта</td><td>Знімки телефона</td></tr>
+<tr><td>31</td><td>kit.css, «Форми»</td><td>Перемикач</td><td>Рух без огляду на prefers-reduced-motion</td><td>Перенесено в <code>@media (prefers-reduced-motion: no-preference)</code></td><td>—</td></tr>
+<tr><td>32</td><td>*-error.html, search-empty.html</td><td>Ілюстрації прихованих варіантів</td><td>Вантажились усі одразу</td><td><code>loading="lazy"</code></td><td>—</td></tr>
+<tr><td>33</td><td>drawer, search, link</td><td>Плитка дати події</td><td>Смуга 4 px згори на заокругленій плитці — шаблонний прийом</td><td>Малий прапорець «Подій» над датою (рішення PM)</td><td>Знімок картки Design Talks Kyiv</td></tr>
+</tbody></table></div>
+</section>
+</main>
+<script>
+/* Значення токенів — з самих токенів: сторінка не тримає власних чисел */
+(function () {
+  var cs = getComputedStyle(document.documentElement);
+  var val = function (t) { return cs.getPropertyValue('--' + t).trim(); };
+  var hex = function (v) { var m = v.match(/^rgba?\(([^)]+)\)$/); if (!m) return v.toUpperCase(); var p = m[1].split(/[ ,\/]+/).map(Number); if (p.length > 3 && p[3] < 1) return v; return '#' + p.slice(0, 3).map(function (n) { return n.toString(16).padStart(2, '0'); }).join('').toUpperCase(); };
+  document.querySelectorAll('[data-value]').forEach(function (el) { var c = el.closest('.cpt-swatch').querySelector('.cpt-chip'); el.textContent = hex(getComputedStyle(c).backgroundColor); });
+  document.querySelectorAll('[data-size]').forEach(function (el) { el.textContent = getComputedStyle(el.closest('li').querySelector('.cpt-type__sample')).fontSize; });
+  document.querySelectorAll('[data-radius-value]').forEach(function (el) { el.textContent = val(el.getAttribute('data-radius-value')); });
+  document.querySelectorAll('[data-space-value]').forEach(function (el) { el.textContent = val('space-' + el.getAttribute('data-space-value')); });
+  document.querySelectorAll('[data-raw]').forEach(function (el) { el.textContent = val(el.getAttribute('data-raw')); });
+  /* Телефон: та сама позначка, що ставить wireframes/_frame.js, — кіт перемикає розкладку за data-phone */
+  var app = document.querySelector('.cpt-app'), mq = matchMedia('(max-width: 720px)');
+  var phone = function () { app.toggleAttribute('data-phone', mq.matches); };
+  phone(); mq.addEventListener('change', phone);
+  /* Зріз: ширина місяця — за кількістю посилань (як wireframes/_frame.js) */
+  document.querySelectorAll('.spine__months [data-count]').forEach(function (el) { el.style.flexGrow = el.getAttribute('data-count'); });
+})();
+</script>
+<script src="_nav/nav.js" data-root="./"></script>
+</body>
+</html>
