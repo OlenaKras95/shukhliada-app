@@ -49,6 +49,46 @@ window.NAV_TREE = [
     ] },
     { title: "Трасування", href: "ia.html#trace" }
   ] },
+  { title: "Візуальні напрями", href: "concept/directions.html", children: [
+    { title: "Напрям", href: "concept/directions.html#direction" },
+    { title: "Палітра", href: "concept/directions.html#palette" },
+    { title: "Шрифти", href: "concept/directions.html#fonts" },
+    { title: "Ключовий блок", href: "concept/directions.html#key-block" },
+    { title: "Категорії з кількістю", href: "concept/directions.html#categories" },
+    { title: "Кнопка й статуси", href: "concept/directions.html#statuses" },
+    { title: "Порожній стан", href: "concept/directions.html#empty" },
+    { title: "Іконки", href: "concept/directions.html#icons" },
+    { title: "Перевірка", href: "concept/directions.html#check" },
+    { title: "Головний екран цілком", href: "concept/directions.html#poster-title" },
+    { title: "Порівняння", href: "concept/directions.html#compare-title" },
+    { title: "Суперники Impeccable", href: "concept/directions.html#rivals" },
+    { title: "Як відповісти", href: "concept/directions.html#answer" },
+    { title: "«Закладки» з мозаїкою", href: "concept/zakladky.html" },
+    { title: "Знак — варіанти", href: "concept/logo.html" }
+  ] },
+  { title: "Концепт «Закладки»", href: "concept.html", children: [
+    { title: "Стиль у дії", href: "concept.html#style" },
+    { title: "Колір", href: "concept.html#color" },
+    { title: "Шрифти і розміри", href: "concept.html#type" },
+    { title: "Форма", href: "concept.html#form" },
+    { title: "Ілюстрації", href: "concept.html#illustrations" },
+    { title: "Іконки", href: "concept.html#icons" },
+    { title: "Компоненти", href: "concept.html#components" },
+    { title: "Правки після перенесення", href: "concept.html#after" },
+    { title: "Екрани в стилі", href: "concept.html#screens" },
+    { title: "Контраст", href: "concept.html#contrast" },
+    { title: "Дефекти", href: "concept.html#defects" }
+  ] },
+  { title: "Дизайн-система", children: [
+    { title: "Кіт — вітрина", href: "design-system/docs/index.html", children: [
+      { title: "Навігація", href: "design-system/docs/index.html#navigation" },
+      { title: "Картки й таблиці", href: "design-system/docs/index.html#cards" },
+      { title: "Форми", href: "design-system/docs/index.html#forms" },
+      { title: "Зворотний зв'язок", href: "design-system/docs/index.html#feedback" },
+      { title: "Дані", href: "design-system/docs/index.html#data" },
+      { title: "Разове й рідкісні варіанти", href: "design-system/docs/index.html#one-off" }
+    ] }
+  ] },
   { title: "Екрани", children: [
     { title: "Шухляда", children: [
       { title: "Моя Шухляда", href: "wireframes/drawer.html", children: [
@@ -85,33 +125,6 @@ window.NAV_TREE = [
         { title: "Помилка", href: "wireframes/login-error.html" },
         { title: "Успіх", href: "wireframes/login-success.html" }
       ] }
-    ] }
-  ] },
-  { title: "Візуальні напрями", href: "concept/directions.html", children: [
-    { title: "«Закладки» з мозаїкою", href: "concept/zakladky.html" },
-    { title: "Знак — варіанти", href: "concept/logo.html" }
-  ] },
-  { title: "Концепт «Закладки»", href: "concept.html", children: [
-    { title: "Стиль у дії", href: "concept.html#style" },
-    { title: "Колір", href: "concept.html#color" },
-    { title: "Шрифти і розміри", href: "concept.html#type" },
-    { title: "Форма", href: "concept.html#form" },
-    { title: "Ілюстрації", href: "concept.html#illustrations" },
-    { title: "Іконки", href: "concept.html#icons" },
-    { title: "Компоненти", href: "concept.html#components" },
-    { title: "Правки після перенесення", href: "concept.html#after" },
-    { title: "Екрани в стилі", href: "concept.html#screens" },
-    { title: "Контраст", href: "concept.html#contrast" },
-    { title: "Дефекти", href: "concept.html#defects" }
-  ] },
-  { title: "Дизайн-система", children: [
-    { title: "Кіт — вітрина", href: "design-system/docs/index.html", children: [
-      { title: "Навігація", href: "design-system/docs/index.html#navigation" },
-      { title: "Картки й таблиці", href: "design-system/docs/index.html#cards" },
-      { title: "Форми", href: "design-system/docs/index.html#forms" },
-      { title: "Зворотний зв'язок", href: "design-system/docs/index.html#feedback" },
-      { title: "Дані", href: "design-system/docs/index.html#data" },
-      { title: "Разове й рідкісні варіанти", href: "design-system/docs/index.html#one-off" }
     ] }
   ] }
 ];
