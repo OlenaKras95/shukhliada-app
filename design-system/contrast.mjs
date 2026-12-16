@@ -1,7 +1,8 @@
 // Контраст пар з design-system/tokens.css за WCAG 2.1.
 // Запуск з кореня репо: node design-system/contrast.mjs
 // Друкує таблицю Markdown — її копія в DESIGN.md, «Напрями і вибір».
-import { readFileSync } from 'node:fs';
+// З --write ще й пише таблицю на сторінку концепту concept.html, між позначками contrast:start і contrast:end.
+import { readFileSync, writeFileSync } from 'node:fs';
 
 const css = readFileSync(new URL('./tokens.css', import.meta.url), 'utf8');
 const raw = {};
@@ -108,6 +109,22 @@ console.log('|---|---|---|---|---|---|');
 for (const x of rows) {
   const bgName = x.bg === 'desk-grain-darkest' ? '`--color-bg` + зерно' : `\`--${x.bg}\``;
   console.log(`| ${x.where} | \`--${x.fg}\` ${hex(x.fg)} | ${bgName} ${hex(x.bg)} | ${fmt(x.r)}:1 | ${x.min === TEXT ? '4,5:1 текст' : '3:1 графіка'} | ${x.ok ? 'так' : '**ні**'} |`);
+}
+if (process.argv.includes('--write')) {
+  const page = new URL('../concept.html', import.meta.url);
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const NL = '\n';
+  const body = rows.map(x => `<tr><td>${esc(x.where)}</td><td><code>--${x.fg}</code> ${hex(x.fg)}</td><td>${x.bg === 'desk-grain-darkest' ? '<code>--color-bg</code> + зерно' : `<code>--${x.bg}</code>`} ${hex(x.bg)}</td><td class="cpt-num">${fmt(x.r)}:1</td><td class="cpt-num">${x.min === TEXT ? '4,5:1 текст' : '3:1 графіка'}</td><td>${x.ok ? 'проходить' : '<b>не проходить</b>'}</td></tr>`).join(NL);
+  const table = ['<!-- contrast:start -->',
+    `<p>${rows.length} пар, не проходять: ${rows.filter(x => !x.ok).length}.</p>`,
+    '<div class="cpt-scroll"><table class="cpt-table"><thead><tr><th>Де</th><th>Текст чи позначка</th><th>Тло</th><th>Контраст</th><th>Поріг</th><th>Результат</th></tr></thead><tbody>',
+    body, '</tbody></table></div>', '<!-- contrast:end -->'].join(NL);
+  const raw = readFileSync(page, 'utf8'); const crlf = raw.includes('\r\n'); const html = raw.replace(/\r\n/g, NL);
+  const marks = /<!-- contrast:start -->[\s\S]*?<!-- contrast:end -->/;
+  if (!marks.test(html)) throw new Error('concept.html: немає позначок contrast:start/end');
+  const next = html.replace(marks, () => table);
+  writeFileSync(page, crlf ? next.replace(/\n/g, '\r\n') : next);
+  console.error('таблицю записано в concept.html');
 }
 const failed = rows.filter(x => !x.ok).length;
 console.error(`${rows.length} пар, не проходять: ${failed}`);

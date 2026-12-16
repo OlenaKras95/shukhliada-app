@@ -336,6 +336,12 @@ kbd{font:inherit;font-size:12px;padding:1px 7px;border-radius:6px}
 .howto ol{margin:0;padding-left:20px;display:grid;gap:6px}
 
 /* --- Головний екран цілком і порівняння (дописано 2026-12-10) --- */
+/* --- Макет від іншого генератора (дописано 2026-12-16) --- */
+.p-alt{margin:16px 0 0}
+.p-alt img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.10),0 8px 24px rgba(0,0,0,.06)}
+.p-alt figcaption{margin-top:8px;max-width:90ch;color:#3E4044;font-size:14px}
+.p-alt-sum{margin-top:24px}
+th .sub{display:block;font-weight:400;color:#5B616A;font-size:12px}
 .posters-wrap,.compare{margin-top:48px}
 .posters-wrap h2,.compare h2{font-size:24px;margin:0 0 6px}
 .cnote{margin:0 0 16px;max-width:90ch;color:#3E4044;font-size:14px}
@@ -370,7 +376,7 @@ kbd{font:inherit;font-size:12px;padding:1px 7px;border-radius:6px}
 <div>
 <h1>Шухляда: три візуальні напрями</h1>
 <p>2026-12-02 · етап 2 (бриф §8). Три напрями стоять поруч на ширині комп'ютера: продукт desktop-first (бриф §5). Обери один — напиши в чаті його назву.</p>
-<p><b>Обрано «Закладки»</b> (рішення PM 2026-12-03). 2026-12-10 дописано <a href="#poster-title">головний екран кожного напряму цілком</a> і <a href="#compare-title">таблицю порівняння</a>.</p>
+<p><b>Обрано «Закладки»</b> (рішення PM 2026-12-03). 2026-12-10 дописано <a href="#poster-title">головний екран кожного напряму цілком</a> і <a href="#compare-title">таблицю порівняння</a>. 2026-12-16 — макет кожного напряму від іншого генератора й рядок «Композиція».</p>
 </div>
 <div>
 <ul>
@@ -496,6 +502,7 @@ kbd{font:inherit;font-size:12px;padding:1px 7px;border-radius:6px}
 </div></div>
 </div>
 </div>
+<figure class="p-alt"><img src="mockups/smalta.webp" alt="«Моя Шухляда» в напрямі «Смальта», намальована gpt-image" loading="lazy" width="1536" height="1024"><figcaption><b>Макет від gpt-image</b> — інший генератор намалював той самий екран у цьому стилі (картинка, не код). Панно переніс з сайдбара в головну зону й склав рядами за категоріями, як цеглу, а не одним візерунком. Заголовки — великими літерами, теги — кольором категорії. Біля поля вставки поставив кнопку «Додати».</figcaption></figure>
 </article>
 <article class="poster b" aria-labelledby="poster-b">
 <div class="p-cap"><h3 id="poster-b">Закладки</h3><span class="kind">Обрано PM 2026-12-03</span></div>
@@ -511,6 +518,7 @@ kbd{font:inherit;font-size:12px;padding:1px 7px;border-radius:6px}
 </div></div>
 </div>
 </div>
+<figure class="p-alt"><img src="mockups/zakladky.webp" alt="«Моя Шухляда» в напрямі «Закладки», намальована gpt-image" loading="lazy" width="1536" height="1024"><figcaption><b>Макет від gpt-image</b> — інший генератор намалював той самий екран у цьому стилі (картинка, не код). Намалював увесь екран розгорнутою книжкою — метафору в лоб, яку ми тримаємо стримано (бриф §6.1). Зріз з прапорцями переніс із сайдбара в головну зону, під поле вставки, — так ми згодом і зробили. Теги — кольоровим текстом без пігулок; жовтий маркер пішов на кнопку «Додати».</figcaption></figure>
 </article>
 <article class="poster c" aria-labelledby="poster-c">
 <div class="p-cap"><h3 id="poster-c">Лінії</h3><span class="kind">Третій напрям</span></div>
@@ -526,10 +534,12 @@ kbd{font:inherit;font-size:12px;padding:1px 7px;border-radius:6px}
 </div></div>
 </div>
 </div>
+<figure class="p-alt"><img src="mockups/linii.webp" alt="«Моя Шухляда» в напрямі «Лінії», намальована gpt-image" loading="lazy" width="1536" height="1024"><figcaption><b>Макет від gpt-image</b> — інший генератор намалював той самий екран у цьому стилі (картинка, не код). Шапку зробив темною табличкою на всю ширину, схему ліній переніс із сайдбара в головну зону. Іконки сайтів перефарбував у кольори категорій — IMDb став червоним, і впізнаваний знак сайту губиться. Біля поля вставки — кнопка «Додати».</figcaption></figure>
 </article>
 </div>
 </section>
 
+<p class="cnote p-alt-sum"><b>Що показали макети від gpt-image (2026-12-16).</b> Усі три поставили біля поля вставки кнопку «Додати», хоча в Шухляді вставка зберігає сама. Для генератора поле без кнопки незвичне — значить, і людині може бути незвичне. Перевірити на прототипі: чи розуміє людина без кнопки, що вставка вже зберегла (бриф §9: до 5 секунд). Усі три винесли огляд категорій із сайдбара в головну зону — так «Закладки» згодом і зробили зрізом під полем вставки. Промпт — той самий опис напряму, що на цій сторінці.</p>
 <section class="compare" aria-labelledby="compare-title">
 <h2 id="compare-title">Порівняння</h2>
 <p class="cnote">Ті самі осі, що в рядках вище, в одній таблиці. «Найсильніше для» — моя оцінка за jobs персон (<code>research/notes/10-personas.md</code>), даними не перевірена.</p>
@@ -537,6 +547,7 @@ kbd{font:inherit;font-size:12px;padding:1px 7px;border-radius:6px}
 <thead><tr><th scope="col"></th><th scope="col" class="a">Смальта</th><th scope="col" class="b">Закладки</th><th scope="col" class="c">Лінії</th></tr></thead>
 <tbody>
 <tr><th scope="row">Фішка напряму</th><td class="a">Архів — мозаїчне панно: кожне посилання — камінчик смальти кольору категорії</td><td class="b">Книжка з паперовими прапорцями: колір лише на прапорцях, що стирчать з краю картки</td><td class="c">Схема метро: категорія — лінія, посилання — станція, «Нещодавно додане» — маршрут</td></tr>
+<tr><th scope="row">Композиція <span class="sub">каркас — шапка, сайдбар, основна зона — спільний, його задає IA</span></th><td class="a">Смарагдова оболонка — головна зона з полем вставки й списком; панно з 48 камінчиків — у сайдбарі, на штукатурці</td><td class="b">Без оболонки: аркуші на столі, прапорці стирчать з правого краю карток; у сайдбарі категорії — прапорці різної довжини</td><td class="c">Без оболонки: у сайдбарі категорії — лінії зі станціями; «Нещодавно додане» — маршрут, іконки сайтів — станції на одній лінії</td></tr>
 <tr><th scope="row">Скільки кольору</th><td class="a">Багато: смарагдова оболонка, вохра на головній дії, насичені камінці</td><td class="b">Мало: папір і чорнило; колір — прапорці й головна дія</td><td class="c">Помірно: білий фон, колір у лініях і станціях, темна табличка</td></tr>
 <tr><th scope="row">Шрифти</th><td class="a">Unbounded (заголовки) + Manrope</td><td class="b">Literata (назви посилань) + Golos Text</td><td class="c">Fira Sans Condensed (заголовки) + Fira Sans</td></tr>
 <tr><th scope="row">Форма</th><td class="a">Камінчики з нерівними округлими кутами</td><td class="b">Рівні паперові аркуші, прапорець — прямий з одного боку</td><td class="c">Пігулки й кола, прямих кутів майже немає</td></tr>
