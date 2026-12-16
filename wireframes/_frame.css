@@ -44,6 +44,9 @@ body {
 /* ---------- шапка: назва продукту · пошук, на всю ширину ---------- */
 .device > header {
   grid-area: 1 / 1 / 2 / -1; /* місця в сітці — явно: шар займає всю рамку, і автопоміщення його б обходило */
+}
+/* Сірий вигляд шапки, сайдбара й заголовків — лише на сторінках без data-kit: сторінки на кіті беруть вигляд з design-system/kit.css */
+:where(body:not([data-kit])) .device > header {
   display: grid;
   grid-template-columns: 208px minmax(0, 640px) 1fr; /* назва — над сайдбаром, пошук — над main */
   align-items: center;
@@ -59,15 +62,17 @@ body {
 /* ---------- глобальна навігація: сайдбар ---------- */
 .device > nav {
   grid-area: 2 / 1 / 3 / 2;
+  overflow-y: auto;
+}
+:where(body:not([data-kit])) .device > nav {
   border-right: 1px solid var(--wf-line);
   padding: 16px 12px;
   display: flex;
   flex-direction: column;
   gap: 4px;
-  overflow-y: auto;
 }
-.device > nav ul { list-style: none; margin: 0; padding: 0; }
-.device > nav a {
+:where(body:not([data-kit])) .device > nav ul { list-style: none; margin: 0; padding: 0; }
+:where(body:not([data-kit])) .device > nav a {
   display: flex;
   justify-content: space-between;
   gap: 8px;
@@ -76,37 +81,24 @@ body {
   text-decoration: none;
   border: 1px solid transparent;
 }
-.device > nav a[aria-current="page"] {
+:where(body:not([data-kit])) .device > nav a[aria-current="page"] {
   background: var(--wf-fill);
   border-color: var(--wf-line);
   font-weight: 600;
 }
-.device > nav footer { margin-top: auto; border-top: 1px solid var(--wf-line-soft); padding-top: 8px; }
+:where(body:not([data-kit])) .device > nav footer { margin-top: auto; border-top: 1px solid var(--wf-line-soft); padding-top: 8px; }
 
 /* розкривні групи сайдбара — категорії, теги: details/summary, без JS */
 .wf-group { margin-top: 8px; border-top: 1px solid var(--wf-line-soft); padding-top: 8px; }
 .wf-group summary { padding: 6px 10px; font-weight: 600; cursor: pointer; }
 .device > nav .wf-group a { padding: 4px 10px 4px 22px; font-size: 14px; }
 .device > nav .wf-group a span:last-child { color: var(--wf-text-2); }
-.wf-group-empty { margin: 2px 10px 0 22px; font-size: 13px; color: var(--wf-text-2); } /* порожній список у групі */
-
-/* чип — тег: рамка, по ньому клікають */
-.wf-chip {
-  display: inline-block;
-  padding: 0 7px;
-  border: 1px solid var(--wf-line);
-  background: var(--wf-surface);
-  color: var(--wf-text);
-  font-size: 12px;
-  line-height: 20px;
-  text-decoration: none;
-}
 
 /* ---------- основна частина ---------- */
-.device > main { grid-area: 2 / -2 / 3 / -1; position: relative; padding: 16px 28px 28px; min-width: 0; overflow-y: auto; } /* relative — щоб приховані .vh не розтягували сторінку */
-main h1 { margin: 0; font-size: 22px; }
-main h2 { margin: 0 0 8px; font-size: 16px; }
-main h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.device > main { grid-area: 2 / -2 / 3 / -1; position: relative; padding: 16px 28px 28px; min-width: 0; overflow-y: auto; overflow-x: hidden; } /* relative — щоб приховані .vh не розтягували сторінку; overflow-x — світло під полем вставки (.paste-field::before) навмисно ширше за поле, без цього під main з’являлась смуга прокрутки вбік */
+:where(body:not([data-kit])) main h1 { margin: 0; font-size: 22px; }
+:where(body:not([data-kit])) main h2 { margin: 0 0 8px; font-size: 16px; }
+:where(body:not([data-kit])) main h3 { margin: 0; font-size: 15px; font-weight: 600; }
 
 /* ---------- зона ---------- */
 .wf-zone {
@@ -115,26 +107,24 @@ main h3 { margin: 0; font-size: 15px; font-weight: 600; }
   margin-top: 12px;
 }
 
-.wf-hint { margin: 6px 0 0; font-size: 13px; color: var(--wf-text-2); }
-
-/* ---------- поля й кнопки — справжні елементи, лише сірі ---------- */
-a { color: var(--wf-text); } /* посилання — без кольору браузера */
-input, button { font: inherit; color: inherit; }
-input[type="text"], input[type="search"] {
+/* ---------- поля й кнопки — сірі, лише на сторінках без кіта (concept/logo.html); екрани беруть їх з кіта ---------- */
+:where(body:not([data-kit])) a { color: var(--wf-text); } /* посилання — без кольору браузера */
+:where(body:not([data-kit])) :is(input, button) { font: inherit; color: inherit; }
+:where(body:not([data-kit])) :is(input[type="text"], input[type="search"]) {
   width: 100%;
   padding: 10px 12px;
   background: var(--wf-fill);
   border: 1px solid var(--wf-line);
 }
 /* Плейсхолдер браузера (~#a9a9a9) на заливці поля — 2,1:1, нижче AA. Беремо другорядний текст: #555 на #f3f3f3 — 6,7:1 */
-::placeholder { color: var(--wf-text-2); opacity: 1; }
-button {
+:where(body:not([data-kit])) ::placeholder { color: var(--wf-text-2); opacity: 1; }
+:where(body:not([data-kit])) button {
   background: var(--wf-surface);
   border: 1px solid var(--wf-line);
   padding: 6px 10px;
   cursor: pointer;
 }
-kbd {
+:where(body:not([data-kit])) kbd {
   font: inherit;
   font-size: 12px;
   padding: 0 4px;
@@ -142,63 +132,7 @@ kbd {
   background: var(--wf-fill);
 }
 
-/* ---------- заглушки ---------- */
-.wf-icon {                /* іконка сайту — сірий квадрат */
-  width: 24px;
-  height: 24px;
-  flex: none;
-  background: var(--wf-fill);
-  border: 1px solid var(--wf-line);
-}
-.wf-icon--none {          /* м'яка заглушка, коли сторінка нічого не віддала */
-  border-style: dashed;
-  background: var(--wf-surface);
-}
-
-/* ---------- стани екрана ---------- */
-.wf-skel {                /* сіра заглушка на місці вмісту, поки завантажується */
-  display: block;
-  height: 12px;
-  background: var(--wf-fill);
-  border: 1px solid var(--wf-line-soft);
-}
-.wf-illustration {        /* місце ілюстрації порожнього стану; саму домалюємо на етапі 2 */
-  display: grid;
-  place-items: center;
-  min-height: 120px;
-  border: 1px dashed var(--wf-line);
-  background: var(--wf-fill);
-  color: var(--wf-text-2);
-  font-size: 13px;
-}
-.wf-status {              /* повідомлення: підтвердження, «не вдалося», «вкладаю» */
-  margin: 8px 0 0;
-  padding: 10px 12px;
-  border: 1px solid var(--wf-line);
-  background: var(--wf-fill);
-}
-.wf-status--error { border: 2px solid var(--wf-text); } /* помилку видно формою, а не кольором */
-.wf-status p { margin: 0; }
-.wf-status p + p { margin-top: 2px; font-size: 14px; }
-.wf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 8px; }
-button:disabled { color: var(--wf-text-2); cursor: default; }
-/* Дія, що в прототипі веде на наступний екран чи стан за flows.md: посилання з виглядом кнопки */
-.wf-btn {
-  display: inline-block;
-  padding: 6px 10px;
-  border: 1px solid var(--wf-line);
-  background: var(--wf-surface);
-  color: var(--wf-text);
-  text-decoration: none;
-  line-height: normal;
-}
-/* Головна дія — одна на екран (на варіант): темна кнопка. Решта дій — звичайні кнопки й посилання */
-:is(a, button).wf-primary {
-  background: var(--wf-text);
-  border: 1px solid var(--wf-text);
-  color: var(--wf-surface);
-  font-weight: 600;
-}
+:where(body:not([data-kit])) button:disabled { color: var(--wf-text-2); cursor: default; }
 /* «Далі за flow» — у примітці над рамкою: куди веде кожна гілка розвилки (так і ні).
    Переходи, які робить сама Шухляда (завантажилось, збереглося), людина тут клікає замість неї */
 .wf-flow { margin: 0; color: var(--wf-text); }
@@ -219,6 +153,7 @@ button:disabled { color: var(--wf-text-2); cursor: default; }
 .wf-note > * + *, .wf-note__variant > * + * { margin-top: 6px; }
 .wf-note__zones { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: 12px; }
 .wf-note__zones b { color: var(--wf-text); font-weight: 600; }
+.wf-note a { color: var(--wf-text); }
 .wf-note__variant { display: none; }
 body:not(:has(.wf-variant:target)) .wf-note__variant:first-of-type { display: block; }
 .wf-note ~ .device { margin-top: 8px; }
@@ -254,6 +189,8 @@ body:not(:has(.wf-variant:target)) .wf-note__variant:first-of-type { display: bl
 .wf-variant:target,
 :is(main, .wf-layer):not(:has(> .wf-variant:target)) > .wf-variant:first-of-type { display: block; }
 body:not(:has(.wf-variant:target)) .wf-tabs li:first-child a { border-color: var(--wf-text); font-weight: 600; }
+.wf-tabs a[aria-current="true"] { border-color: var(--wf-text); font-weight: 600; } /* відкриту вкладку позначає _frame.js */
+.wf-note__variant.is-current { display: block; }
 
 /* ---------- шар: «Пошук», «Посилання» ----------
    Поверх усієї рамки, як Ctrl+K: власне поле, свої дії. Екран під шаром приглушений і недоступний (inert) —
@@ -275,7 +212,7 @@ body:not(:has(.wf-variant:target)) .wf-tabs li:first-child a { border-color: var
   color: inherit;
   overflow-y: auto;
 }
-.device:has(> .wf-layer[open]) > :not(.wf-layer) { opacity: .35; }
+.device:has(> .wf-layer[open]) > :not(.wf-layer) { opacity: var(--opacity-inert); } /* екран під шаром — та сама приглушеність, що й решта шару під попередженням */
 .wf-layer-close { display: block; width: max-content; margin: 0 0 6px auto; font-size: 14px; } /* «Закрити» — першим рядком шару, праворуч */
 .wf-layer h4 { margin: 0; font-size: 15px; font-weight: 600; }
 mark { background: none; color: inherit; font-weight: 700; text-decoration: underline; } /* збіг — формою, не кольором */
@@ -295,7 +232,7 @@ mark { background: none; color: inherit; font-weight: 700; text-decoration: unde
   }
   .wf-states, .wf-tabs, .wf-note { width: calc(100% - 16px); }
   /* шапка: бургер · назва, під ними — пошук на всю ширину */
-  .device > header {
+  :where(body:not([data-kit])) .device > header {
     grid-template-columns: auto 1fr;
     gap: 8px 10px;
     padding: 8px 12px;
@@ -318,11 +255,55 @@ mark { background: none; color: inherit; font-weight: 700; text-decoration: unde
   }
   .device.wf-menu-open > nav { visibility: visible; transform: none; }
   .wf-menu-close { display: block; align-self: flex-end; }
+  .device.wf-menu-open > .mobile-nav__scrim { display: block; position: fixed; inset: 0; z-index: 19; } /* сторінки на кіті: колір затемнення — з кіта */
   .device.wf-menu-open > .wf-scrim { display: block; position: fixed; inset: 0; z-index: 19; background: rgb(0 0 0 / .4); }
 
   .device > main { padding: 12px 14px 20px; }
-  .wf-layer { width: calc(100% - 16px); margin-top: 8px; padding: 12px 14px 16px; max-height: calc(100% - 16px); }
+  .wf-layer { width: 100%; height: 100%; margin: 0; padding: 12px 14px 16px; max-height: 100%; align-self: stretch; } /* шар на телефоні — на весь екран: одна прокрутка, без «провалювання» в список під ним (critique 2026-12-15) */
 }
+
+/* ---------- рамка в кольорі: напрям «Закладки» (DESIGN.md) ----------
+   Лише під [data-direction="zakladky"]. Стіл із зерном паперу, шрифт і колір тексту рамки; змінні каркаса --wf-* беруть значення
+   з design-system/tokens.css, тож сірі правила, що ще діють на сторінках без кіта, теж у кольорі. Компоненти — design-system/kit.css. */
+[data-direction="zakladky"] .device {
+  --wf-surface: var(--color-surface);
+  --wf-fill: var(--color-surface-muted);
+  --wf-line: var(--color-border);
+  --wf-line-soft: var(--color-border);
+  --wf-text: var(--color-text);
+  --wf-text-2: var(--color-text-muted);
+  background: var(--color-bg) var(--texture-desk) 0 0 / var(--texture-desk-size) repeat;
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  border-radius: var(--radius-lg);
+  caret-color: var(--color-text);
+}
+[data-direction="zakladky"] .device > nav { --wf-fill: var(--color-border); } /* заглушки в сайдбарі — видно на столі */
+/* зона — без пунктирних меж: аркуші лежать на столі, розділяє повітря */
+[data-direction="zakladky"] .wf-zone { border: 0; padding: 0; margin-top: var(--space-8); }
+
+/* ---------- рамка без навігації: «Вхід» (_conventions.md, розділ 3) ----------
+   Сітка в одну колонку, main на всю ширину під шапкою. Раніше — wireframes/login.css */
+.device:not(:has(> nav)) { grid-template-columns: minmax(0, 1fr); }
+
+/* ---------- варіанти, що змінюють рамку ----------
+   Поки йде незворотна дія (data-inert-chrome на варіанті, ставить _frame.js): шапка й сайдбар недоступні й приглушені, як решта екрана під шаром */
+.device.wf-chrome-inert > :is(header, nav) { opacity: var(--opacity-inert); }
+
+   «Шухляда порожня» (data-sidebar="empty", ставить _frame.js): під шаром порожній екран, а не список «Моєї Шухляди» */
+.device > .sidebar--empty ~ main { visibility: hidden; }
+/* Шар закрито (data-layer="closed" на .wf-variant у main, link-success.html → «видалено»): шар ховається, екран під ним не приглушений,
+   шапка й сайдбар знову працюють; поки шар відкрито — вони недоступні, як inert (атрибут inert CSS не знімає — властивість interactivity).
+   Кількість після видалення — з даних (data-after-delete), без чисел у стилях */
+[data-kit] .device { position: relative; } /* «До поля вставки» (.skip-link) з’являється у фокусі в куті рамки, а не над сторінкою */
+.device:has(.wf-variant[data-layer="closed"]:target) > .wf-layer { display: none; }
+.device:has(.wf-variant[data-layer="closed"]:target) > :not(.wf-layer) { opacity: 1; }
+.device:has(.wf-variant[data-layer="closed"]):not(:has(.wf-variant[data-layer="closed"]:target)) > :is(header, nav) { interactivity: inert; pointer-events: none; }
+/* Кількість після видалення — з даних (data-after-delete), без чисел у стилях */
+.device:has(.wf-variant[data-layer="closed"]:target) > nav .count[data-after-delete] { font-size: 0; }
+.device:has(.wf-variant[data-layer="closed"]:target) > nav .count[data-after-delete]::after { content: attr(data-after-delete); font-size: var(--number-table-size); }
 
 /* ---------- службове ---------- */
 .vh {
