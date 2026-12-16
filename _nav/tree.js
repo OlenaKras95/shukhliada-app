@@ -90,5 +90,15 @@ window.NAV_TREE = [
   { title: "Візуальні напрями", href: "concept/directions.html", children: [
     { title: "«Закладки» з мозаїкою", href: "concept/zakladky.html" },
     { title: "Знак — варіанти", href: "concept/logo.html" }
+  ] },
+  { title: "Дизайн-система", children: [
+    { title: "Кіт — вітрина", href: "design-system/docs/index.html", children: [
+      { title: "Навігація", href: "design-system/docs/index.html#navigation" },
+      { title: "Картки й таблиці", href: "design-system/docs/index.html#cards" },
+      { title: "Форми", href: "design-system/docs/index.html#forms" },
+      { title: "Зворотний зв'язок", href: "design-system/docs/index.html#feedback" },
+      { title: "Дані", href: "design-system/docs/index.html#data" },
+      { title: "Разове й рідкісні варіанти", href: "design-system/docs/index.html#one-off" }
+    ] }
   ] }
 ];

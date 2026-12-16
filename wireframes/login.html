@@ -9,7 +9,7 @@
   Переходи — за flows.md, Main і E2: «Увійти через Google» → вхід триває (login-loading.html) → ввійшли (login-success.html)
   або не вдалося (login-error.html). Сюди ведуть: перший захід без входу; «Поділитися» до входу; «Вийти»; «Вийти на всіх пристроях»; видалення акаунта.
   «Вхід» — службовий екран без job, вхідна умова для всіх (sitemap.md, «Трасування»). Стоїть до навігації: шапка лише з назвою,
-  без поля пошуку, бургера й сайдбара (_conventions.md, розділ 3); сітка в одну колонку — login.css.
+  без поля пошуку, бургера й сайдбара (_conventions.md, розділ 3); сітка в одну колонку — рамка без nav (_frame.css, «рамка без навігації»).
   Порожнього стану немає («—» у sitemap.md): це форма входу, даних до входу немає. login-empty.html не робимо.
   Тексти переглянуто PM 2026-11-25; ключі — у microcopy.md, екран `login`.
 -->
@@ -18,24 +18,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Вхід · вайрфрейм</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap"> <!-- шрифти напряму «Закладки» -->
+  <link rel="stylesheet" href="../design-system/tokens.css"> <!-- значення напряму «Закладки»: лише звідси -->
+  <link rel="icon" href="../design-system/logo-square.png" type="image/png"> <!-- квадратна версія знака для вкладки (DESIGN.md, рядок «Знак у шапці») -->
   <link rel="stylesheet" href="_frame.css">
-  <link rel="stylesheet" href="login.css"> <!-- розкладка екрана, спільна зі сторінками станів -->
-  <style>
-    /* відкрита вкладка — для кожного якоря */
-    body:has(#forma:target) .wf-tabs a[href="#forma"],
-    body:has(#podilytysia:target) .wf-tabs a[href="#podilytysia"],
-    body:has(#pislia-vykhodu:target) .wf-tabs a[href="#pislia-vykhodu"],
-    body:has(#pislia-vykhodu-vsiudy:target) .wf-tabs a[href="#pislia-vykhodu-vsiudy"],
-    body:has(#akaunt-vydaleno:target) .wf-tabs a[href="#akaunt-vydaleno"] { border-color: var(--wf-text); font-weight: 600; }
-    /* примітка над рамкою: блок відкритого варіанта */
-    body:has(#forma:target) .wf-note__variant[data-variant="forma"],
-    body:has(#podilytysia:target) .wf-note__variant[data-variant="podilytysia"],
-    body:has(#pislia-vykhodu:target) .wf-note__variant[data-variant="pislia-vykhodu"],
-    body:has(#pislia-vykhodu-vsiudy:target) .wf-note__variant[data-variant="pislia-vykhodu-vsiudy"],
-    body:has(#akaunt-vydaleno:target) .wf-note__variant[data-variant="akaunt-vydaleno"] { display: block; }
-  </style>
+  <link rel="stylesheet" href="../design-system/kit.css"> <!-- вигляд компонентів — кіт; каркас і рамка — _frame.css -->
 </head>
-<body>
+<body data-direction="zakladky" data-kit> <!-- напрям «Закладки» (DESIGN.md); data-kit — сторінка на кіті design-system/kit.css: сірий вигляд каркаса (_frame.css) її не чіпає -->
 
 <!-- Стани екрана — інструмент перегляду вайрфрейму, поза рамкою (_conventions.md, розділ 7) -->
 <nav class="wf-states" aria-label="Стани екрана «Вхід»">
@@ -94,21 +85,23 @@
 <div class="device">
 
   <!-- Шапка «Входу» — лише назва: шукати ще нічого, і пунктів навігації до входу немає (_conventions.md, розділ 3).
-       Без бургера й сайдбара; сітка рамки в одну колонку — login.css -->
-  <header>
-    <p class="wf-brand">Шухляда</p>
+       Без бургера й сайдбара; сітка рамки в одну колонку — рамка без nav (_frame.css, «рамка без навігації»). Шапка — AppHeader --compact з вітрини -->
+  <header class="app-header app-header--compact">
+    <p class="logo-mark">Шухляда</p>
   </header>
 
   <main>
     <!-- Варіант «базовий вигляд» -->
     <div class="wf-variant" id="forma">
     <div class="login-box">
-      <h1>Вхід</h1>
-      <p class="login-lead">Усе корисне — в одному місці: збережи за мить, знайди, коли знадобиться. <!-- бриф §1 --></p>
+      <div class="page-header page-header--stacked">
+        <h1>Вхід у Шухляду</h1>
+        <p>Усе корисне — в одному місці: збережи за мить, знайди, коли знадобиться. <!-- бриф §1 --></p>
+      </div>
       <section class="wf-zone" aria-labelledby="login-title-1">
         <h2 id="login-title-1" class="vh">Увійти в Шухляду</h2>
-        <a class="wf-btn login-google wf-primary" href="login-loading.html">Увійти через Google</a>
-        <p class="wf-hint">Лише через Google, без пароля <!-- бриф §3.5 --></p>
+        <a class="button button--primary login-box__google" href="login-loading.html">Увійти через Google</a>
+        <p class="hint">Лише через Google, без пароля <!-- бриф §3.5 --></p>
       </section>
     </div>
     </div>
@@ -116,16 +109,19 @@
     <!-- Варіант «прийшли через «Поділитися» · Android» -->
     <div class="wf-variant" id="podilytysia">
     <div class="login-box">
-      <h1>Вхід</h1>
-      <p class="login-lead">Усе корисне — в одному місці: збережи за мить, знайди, коли знадобиться. <!-- бриф §1 --></p>
+      <div class="page-header page-header--stacked">
+        <h1>Вхід у Шухляду</h1>
+        <p>Усе корисне — в одному місці: збережи за мить, знайди, коли знадобиться. <!-- бриф §1 --></p>
+      </div>
       <section class="wf-zone" aria-labelledby="login-title-2">
         <h2 id="login-title-2" class="vh">Увійти в Шухляду</h2>
-        <aside class="wf-status" role="status">
+        <aside class="notice notice--link" role="status">
           <p><b>Посилання чекає</b></p> <!-- бриф §3.1, рішення PM 2026-11-24 -->
           <p><b>meetup.com</b> — збережемо в Шухляді, щойно увійдеш.</p>
+          <div class="action-row"><button class="button" type="button">Скопіювати посилання</button></div> <!-- login.share.copy -->
         </aside>
-        <a class="wf-btn login-google wf-primary" href="login-loading.html">Увійти через Google</a>
-        <p class="wf-hint">Лише через Google, без пароля <!-- бриф §3.5 --></p>
+        <a class="button button--primary login-box__google" href="login-loading.html">Увійти через Google</a>
+        <p class="hint">Лише через Google, без пароля <!-- бриф §3.5 --></p>
       </section>
     </div>
     </div>
@@ -133,16 +129,17 @@
     <!-- Варіант «після «Вийти»» -->
     <div class="wf-variant" id="pislia-vykhodu">
     <div class="login-box">
-      <h1>Вхід</h1>
-      <p class="login-lead">Усе корисне — в одному місці: збережи за мить, знайди, коли знадобиться. <!-- бриф §1 --></p>
+      <div class="page-header page-header--stacked">
+        <h1>Вхід у Шухляду</h1>
+      </div>
       <section class="wf-zone" aria-labelledby="login-title-3">
         <h2 id="login-title-3" class="vh">Увійти в Шухляду</h2>
-        <aside class="wf-status" role="status">
+        <aside class="notice notice--success" role="status">
           <p><b>На цьому пристрої вхід закрито</b></p> <!-- flows.md, E2: okOut; без роду — бриф §6.4 -->
           <p>Усе збережене на місці — увійди, щоб побачити.</p>
         </aside>
-        <a class="wf-btn login-google wf-primary" href="login-loading.html">Увійти через Google</a>
-        <p class="wf-hint">Лише через Google, без пароля <!-- бриф §3.5 --></p>
+        <a class="button button--primary login-box__google" href="login-loading.html">Увійти через Google</a>
+        <p class="hint">Лише через Google, без пароля <!-- бриф §3.5 --></p>
       </section>
     </div>
     </div>
@@ -150,16 +147,17 @@
     <!-- Варіант «після «Вийти на всіх пристроях»» -->
     <div class="wf-variant" id="pislia-vykhodu-vsiudy">
     <div class="login-box">
-      <h1>Вхід</h1>
-      <p class="login-lead">Усе корисне — в одному місці: збережи за мить, знайди, коли знадобиться. <!-- бриф §1 --></p>
+      <div class="page-header page-header--stacked">
+        <h1>Вхід у Шухляду</h1>
+      </div>
       <section class="wf-zone" aria-labelledby="login-title-4">
         <h2 id="login-title-4" class="vh">Увійти в Шухляду</h2>
-        <aside class="wf-status" role="status">
-          <p><b>Закриваємо вхід на всіх пристроях</b></p> <!-- бриф §3.5, рішення PM 2026-11-24; скільки — етап 3 -->
-          <p>Тут вхід уже закрито. На інших пристроях він закриється не одразу — коли скінчиться поточний. Усе збережене на місці.</p>
+        <aside class="notice notice--success" role="status">
+          <p><b>Тут вхід закрито</b></p> <!-- login.signed-out-all.title -->
+          <p>На інших пристроях вхід закриється трохи згодом.</p> <!-- login.signed-out-all.text -->
         </aside>
-        <a class="wf-btn login-google wf-primary" href="login-loading.html">Увійти через Google</a>
-        <p class="wf-hint">Лише через Google, без пароля <!-- бриф §3.5 --></p>
+        <a class="button button--primary login-box__google" href="login-loading.html">Увійти через Google</a>
+        <p class="hint">Лише через Google, без пароля <!-- бриф §3.5 --></p>
       </section>
     </div>
     </div>
@@ -167,16 +165,17 @@
     <!-- Варіант «акаунт видалено» -->
     <div class="wf-variant" id="akaunt-vydaleno">
     <div class="login-box">
-      <h1>Вхід</h1>
-      <p class="login-lead">Усе корисне — в одному місці: збережи за мить, знайди, коли знадобиться. <!-- бриф §1 --></p>
+      <div class="page-header page-header--stacked">
+        <h1>Вхід у Шухляду</h1>
+      </div>
       <section class="wf-zone" aria-labelledby="login-title-5">
         <h2 id="login-title-5" class="vh">Увійти в Шухляду</h2>
-        <aside class="wf-status" role="status">
+        <aside class="notice notice--success" role="status">
           <p><b>Акаунт видалено</b></p> <!-- flows.md, E2: okDeleted -->
           <p>Посилання, теги й запам'ятовані категорії сайтів видалено назавжди. Увійти можна знову — з порожньою Шухлядою.</p>
         </aside>
-        <a class="wf-btn login-google wf-primary" href="login-loading.html">Увійти через Google</a>
-        <p class="wf-hint">Лише через Google, без пароля <!-- бриф §3.5 --></p>
+        <a class="button login-box__google" href="login-loading.html">Увійти через Google</a>
+        <p class="hint">Лише через Google, без пароля <!-- бриф §3.5 --></p>
       </section>
     </div>
     </div>

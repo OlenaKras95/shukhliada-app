@@ -48,21 +48,7 @@
    Лише під [data-direction="zakladky"] — він стоїть на body п'яти сторінок «Моєї Шухляди»;
    копія екрана під шарами в search*.html і link*.html лишається сірою. Значення — тільки з design-system/tokens.css.
    Іконки Solar linear ще не підключено — наступний крок. */
-[data-direction="zakladky"] .device {
-  --wf-surface: var(--color-surface);
-  --wf-fill: var(--color-surface-muted);
-  --wf-line: var(--color-border);
-  --wf-line-soft: var(--color-border);
-  --wf-text: var(--color-text);
-  --wf-text-2: var(--color-text-muted);
-  background: var(--color-bg) var(--texture-desk) 0 0 / var(--texture-desk-size) repeat;
-  color: var(--color-text);
-  font-family: var(--font-ui);
-  font-size: var(--text-base);
-  line-height: var(--leading-body);
-  border-radius: var(--radius-lg);
-  caret-color: var(--color-text);
-}
+/* Рамка в кольорі (стіл, шрифт, колір) — у _frame.css, розділ «рамка в кольорі» */
 [data-direction="zakladky"] .device ::selection { background: var(--color-accent-soft); color: var(--color-text); }
 [data-direction="zakladky"] .device :focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
 [data-direction="zakladky"] .wf-brand { font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--weight-semibold); }
@@ -96,7 +82,7 @@
 [data-direction="zakladky"] .device > nav details:first-of-type li:nth-child(7) { --cat: var(--color-cat-shop); }
 [data-direction="zakladky"] .device > nav details:first-of-type li:nth-child(8) { --cat: var(--color-cat-other); }
 [data-direction="zakladky"] .device > nav details + details li a span:first-child:not(.wf-skel)::before { content: "#"; color: var(--color-text-muted); } /* без прозорості: 5,08:1 на пігулці (аудит 2026-12-04); у заглушці завантаження «#» ховається разом з текстом (drawer-loading.html) */
-[data-direction="zakladky"] .device > nav { --wf-fill: var(--color-border); } /* заглушки кількостей і тегів у сайдбарі (вбудований стиль drawer-loading.html) — видно на столі */
+/* заглушки в сайдбарі (--wf-fill) — у _frame.css */ /* заглушки кількостей і тегів у сайдбарі (вбудований стиль drawer-loading.html) — видно на столі */
 
 /* заголовки й ключове число */
 [data-direction="zakladky"] main h1 { font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--weight-semibold); line-height: var(--leading-tight); }
@@ -104,7 +90,7 @@
 [data-direction="zakladky"] .drawer-head p { font-family: var(--font-numbers); font-variant-numeric: var(--font-numbers-variant); font-weight: var(--weight-medium); }
 
 /* зони — без пунктирних меж: аркуші лежать на столі, розділяє повітря */
-[data-direction="zakladky"] .wf-zone { border: 0; padding: 0; margin-top: var(--space-8); }
+/* зона в кольорі — у _frame.css */
 
 /* картка посилання — аркуш з прапорцем категорії на краю */
 [data-direction="zakladky"] .cards { display: grid; gap: var(--space-4); padding-right: var(--space-5); }

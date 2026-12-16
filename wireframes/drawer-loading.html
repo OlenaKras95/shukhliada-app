@@ -21,31 +21,9 @@
   <link rel="stylesheet" href="../design-system/tokens.css"> <!-- значення напряму «Закладки»: лише звідси -->
   <link rel="icon" href="../design-system/logo-square.png" type="image/png"> <!-- квадратна версія знака для вкладки (DESIGN.md, рядок «Знак у шапці») -->
   <link rel="stylesheet" href="_frame.css">
-  <link rel="stylesheet" href="drawer.css">
-  <style>
-    /* відкрита вкладка — для кожного якоря */
-    body:has(#shukhliada:target) .wf-tabs a[href="#shukhliada"],
-    body:has(#vkladaietsia:target) .wf-tabs a[href="#vkladaietsia"],
-    body:has(#pidtiahuietsia:target) .wf-tabs a[href="#pidtiahuietsia"],
-    body:has(#skasovuiemo:target) .wf-tabs a[href="#skasovuiemo"],
-    body:has(#katehoriia:target) .wf-tabs a[href="#katehoriia"] { border-color: var(--wf-text); font-weight: 600; }
-    /* «завантажуємо Шухляду»: кількості й теги в сайдбарі ще не прийшли — сірі заглушки. Назви категорій відомі завжди (бриф §3.2) */
-    body:not(:has(.wf-variant:target)) .device > nav .wf-group a span:last-child,
-    body:not(:has(.wf-variant:target)) .device > nav .wf-group:last-of-type a span,
-    body:has(#shukhliada:target) .device > nav .wf-group a span:last-child,
-    body:has(#shukhliada:target) .device > nav .wf-group:last-of-type a span { color: transparent; background: var(--wf-fill); min-width: 20px; }
-    body:not(:has(.wf-variant:target)) .device > nav .wf-group:last-of-type a span:first-child::before,
-    body:has(#shukhliada:target) .device > nav .wf-group:last-of-type a span:first-child::before { color: transparent; } /* «#» тегу теж ще не прийшов */
-    .count-skel { display: inline-block; width: 90px; vertical-align: middle; }
-    /* примітка над рамкою: блок відкритого варіанта */
-    body:has(#shukhliada:target) .wf-note__variant[data-variant="shukhliada"],
-    body:has(#vkladaietsia:target) .wf-note__variant[data-variant="vkladaietsia"],
-    body:has(#pidtiahuietsia:target) .wf-note__variant[data-variant="pidtiahuietsia"],
-    body:has(#skasovuiemo:target) .wf-note__variant[data-variant="skasovuiemo"],
-    body:has(#katehoriia:target) .wf-note__variant[data-variant="katehoriia"] { display: block; }
-  </style>
+  <link rel="stylesheet" href="../design-system/kit.css"> <!-- вигляд компонентів — кіт; каркас і рамка — _frame.css -->
 </head>
-<body data-direction="zakladky"> <!-- напрям «Закладки» (DESIGN.md): стилі в drawer.css лише під цією позначкою — копія під шарами в search/link лишається сірою -->
+<body data-direction="zakladky" data-kit> <!-- напрям «Закладки» (DESIGN.md); data-kit — сторінка на кіті design-system/kit.css: сірий вигляд каркаса (_frame.css) її не чіпає -->
 
 <!-- Стани екрана — інструмент перегляду вайрфрейму, поза рамкою (_conventions.md, розділ 7) -->
 <nav class="wf-states" aria-label="Стани екрана «Моя Шухляда»">
@@ -114,52 +92,53 @@
   </div>
 </aside>
 <div class="device">
+  <a class="skip-link" href="#paste-1">До поля вставки</a> <!-- drawer.skip.paste; у варіантах _frame.js веде в поле відкритого варіанта -->
 
   <!-- Шапка — звичайний компонент, однаковий на кожному екрані: назва продукту й пошук (_conventions.md, розділ 3) -->
-  <header>
+  <header class="app-header">
     <!-- Лише на телефоні: відкриває той самий сайдбар меню (_frame.js). Пошук — не в меню, а нижче в шапці -->
-    <button type="button" class="wf-burger" aria-controls="menu" aria-expanded="false">Меню</button>
-    <p class="wf-brand">Шухляда</p>
+    <button type="button" class="mobile-nav__open" aria-controls="menu" aria-expanded="false">Меню</button>
+    <p class="logo-mark">Шухляда</p>
     <!-- Єдиний вхід у пошук. Дотик чи Ctrl+K / / відкриває шар «Пошук» (search.html) — етап 3; у вайрфреймі Enter веде в «шукаємо» (search-loading.html) -->
-    <form role="search" action="search-loading.html#shukaiemo" class="wf-search">
+    <form role="search" action="search-loading.html#shukaiemo" class="search-field">
       <label for="q" class="vh">Шукати в Шухляді</label>
       <input id="q" name="q" type="search" autocomplete="off"
              placeholder="Шукай — знайдемо й з одруківкою"> <!-- бриф §3.4. Короткий, щоб влазив на телефоні від 360px; «інша форма слова» не влізла -->
-      <kbd>Ctrl+K</kbd>
+      <kbd class="kbd">Ctrl+K</kbd>
     </form>
   </header>
 
   <!-- Глобальна навігація — звичайний компонент (sitemap.md, «Навігація»). Поточний — aria-current.
        Категорії й теги — не пункти, а входи в шар «Пошук» з фільтром -->
-  <nav id="menu" aria-label="Розділи Шухляди">
-    <button type="button" class="wf-menu-close" aria-label="Закрити меню">×</button> <!-- лише на телефоні -->
+  <nav class="sidebar" id="menu" aria-label="Розділи Шухляди">
+    <button type="button" class="mobile-nav__close" aria-label="Закрити меню">×</button> <!-- лише на телефоні -->
     <ul>
       <li><a href="drawer.html" aria-current="page">Моя Шухляда</a></li>
     </ul>
 
     <!-- Розкривні списки без JS: details/summary. Категорії розгорнуто: E3 «порядок» — видно одразу, інших входів на екрані немає -->
-    <details class="wf-group" open>
+    <details class="sidebar-group sidebar-group--categories" open>
       <summary>Категорії</summary>
       <ul>
-        <li><a href="search-loading.html#katehoriia"><span>Фільми й серіали</span> <span>12</span></a></li>
-        <li><a href="search-loading.html#katehoriia"><span>Місця</span> <span>7</span></a></li>
-        <li><a href="search-loading.html#katehoriia"><span>Статті й ресурси</span> <span>13</span></a></li>
-        <li><a href="search-loading.html#katehoriia"><span>Документи</span> <span>4</span></a></li>
-        <li><a href="search-loading.html#katehoriia"><span>Події</span> <span>3</span></a></li>
-        <li><a href="search-loading.html#katehoriia"><span>Курси</span> <span>5</span></a></li>
-        <li><a href="search-loading.html#katehoriia"><span>Покупки</span> <span>2</span></a></li>
-        <li><a href="search-loading.html#katehoriia"><span>Інше</span> <span>2</span></a></li>
+        <li><a href="search-loading.html#katehoriia"><span>Фільми й серіали</span> <span class="count count--table">12</span></a></li>
+        <li><a href="search-loading.html#katehoriia"><span>Місця</span> <span class="count count--table">7</span></a></li>
+        <li><a href="search-loading.html#katehoriia"><span>Статті й ресурси</span> <span class="count count--table">13</span></a></li>
+        <li><a href="search-loading.html#katehoriia"><span>Документи</span> <span class="count count--table">4</span></a></li>
+        <li><a href="search-loading.html#katehoriia"><span>Події</span> <span class="count count--table">3</span></a></li>
+        <li><a href="search-loading.html#katehoriia"><span>Курси</span> <span class="count count--table">5</span></a></li>
+        <li><a href="search-loading.html#katehoriia"><span>Покупки</span> <span class="count count--table">2</span></a></li>
+        <li><a href="search-loading.html#katehoriia"><span>Інше</span> <span class="count count--table">2</span></a></li>
       </ul>
     </details>
     <!-- Теги розгорнуто: інакше в них входу немає, крім чипа на картці. Порядок — за абеткою -->
-    <details class="wf-group" open>
+    <details class="sidebar-group" open>
       <summary>Теги</summary>
       <ul>
-        <li><a href="search-loading.html#teh"><span>дизайн</span> <span>8</span></a></li>
-        <li><a href="search-loading.html#teh"><span>карпати</span> <span>6</span></a></li>
-        <li><a href="search-loading.html#teh"><span>київ</span> <span>5</span></a></li>
-        <li><a href="search-loading.html#teh"><span>на вихідні</span> <span>4</span></a></li>
-        <li><a href="search-loading.html#teh"><span>робота</span> <span>3</span></a></li>
+        <li><a href="search-loading.html#teh"><span class="tag-pill">дизайн</span> <span class="count count--table">8</span></a></li>
+        <li><a href="search-loading.html#teh"><span class="tag-pill">карпати</span> <span class="count count--table">6</span></a></li>
+        <li><a href="search-loading.html#teh"><span class="tag-pill">київ</span> <span class="count count--table">5</span></a></li>
+        <li><a href="search-loading.html#teh"><span class="tag-pill">на вихідні</span> <span class="count count--table">4</span></a></li>
+        <li><a href="search-loading.html#teh"><span class="tag-pill">робота</span> <span class="count count--table">3</span></a></li>
       </ul>
     </details>
 
@@ -170,65 +149,65 @@
       </ul>
     </footer>
   </nav>
-  <div class="wf-scrim" aria-hidden="true"></div> <!-- затемнення під відкритим меню; дотик закриває -->
+  <div class="mobile-nav__scrim" aria-hidden="true"></div> <!-- затемнення під відкритим меню; дотик закриває -->
 
   <main>
     <!-- Варіант «завантажуємо Шухляду» -->
-    <div class="wf-variant" id="shukhliada">
-    <div class="drawer-head">
+    <div class="wf-variant" id="shukhliada" data-sidebar="loading">
+    <div class="page-header">
       <h1>Моя Шухляда</h1>
-      <p><span class="wf-skel count-skel"></span><span class="vh">Рахуємо посилання…</span></p>
+      <p class="count"><span class="skeleton skeleton--count"></span><span class="vh">Рахуємо посилання…</span></p>
     </div>
 
     <!-- Зона 1. Поле для вставки — та сама, що на базовій сторінці -->
-    <section class="wf-zone" aria-labelledby="save-title-1">
+    <section class="wf-zone paste-field" aria-labelledby="save-title-1">
       <h2 id="save-title-1" class="vh">Зберегти посилання</h2>
       <form action="drawer-loading.html#vkladaietsia"> <!-- вставка → «вкладається»; Ctrl+V будь-де — етап 3 -->
         <label for="paste-1">Встав посилання — і воно вже в Шухляді</label>
         <input id="paste-1" name="link" type="text" inputmode="url" autocomplete="off" placeholder="наприклад, youtube.com/watch?v=…">
-        <p class="wf-hint wf-desktop-only">Або натисни <kbd>Ctrl+V</kbd> будь-де в Шухляді</p>
+        <p class="hint wf-desktop-only">Або натисни <kbd class="kbd">Ctrl+V</kbd> будь-де в Шухляді</p>
       </form>
     </section>
     <!-- Зріз, поки Шухляда завантажується: сірі прапорці без кольору — кількість і категорії ще не прийшли -->
-    <figure class="edge edge--loading" aria-hidden="true">
-      <p class="edge-title">Завантажуємо Шухляду…</p> <!-- drawer.loading.text: той самий текст, що під списком; для екранного читача — там (role="status") -->
-      <ol class="edge-flags"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+    <figure class="spine spine--loading" aria-hidden="true">
+      <p class="spine__title">Завантажуємо Шухляду…</p> <!-- drawer.loading.text: той самий текст, що під списком; для екранного читача — там (role="status") -->
+      <ol class="spine__flags"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
     </figure>
+    <p class="vh" role="status">Завантажуємо Шухляду…</p> <!-- drawer.loading.text: для екранного читача; на екрані — у назві зрізу -->
 
 
     <!-- Зона 2. «Нещодавно додане» -->
     <section class="wf-zone" aria-labelledby="recent-title-1" aria-busy="true">
-      <h2 id="recent-title-1">Нещодавно додане</h2>
-      <p class="wf-hint" role="status">Завантажуємо Шухляду…</p>
-      <ol class="cards" aria-hidden="true">
+      <h2 class="link-list__title" id="recent-title-1">Нещодавно додане</h2>
+      <ol class="link-list" aria-hidden="true">
         <li>
-          <article class="card-skel">
-            <span class="wf-icon"></span>
-            <div class="card-text"><span class="wf-skel"></span><span class="wf-skel"></span></div>
+          <article class="link-card link-card--skeleton">
+            <span class="site-icon"></span>
+            <div class="link-card__text"><span class="skeleton"></span><span class="skeleton"></span></div>
           </article>
         </li>
         <li>
-          <article class="card-skel">
-            <span class="wf-icon"></span>
-            <div class="card-text"><span class="wf-skel"></span><span class="wf-skel"></span></div>
+          <article class="link-card link-card--skeleton">
+            <span class="site-icon"></span>
+            <div class="link-card__text"><span class="skeleton"></span><span class="skeleton"></span></div>
           </article>
         </li>
         <li>
-          <article class="card-skel">
-            <span class="wf-icon"></span>
-            <div class="card-text"><span class="wf-skel"></span><span class="wf-skel"></span></div>
+          <article class="link-card link-card--skeleton">
+            <span class="site-icon"></span>
+            <div class="link-card__text"><span class="skeleton"></span><span class="skeleton"></span></div>
           </article>
         </li>
         <li>
-          <article class="card-skel">
-            <span class="wf-icon"></span>
-            <div class="card-text"><span class="wf-skel"></span><span class="wf-skel"></span></div>
+          <article class="link-card link-card--skeleton">
+            <span class="site-icon"></span>
+            <div class="link-card__text"><span class="skeleton"></span><span class="skeleton"></span></div>
           </article>
         </li>
         <li>
-          <article class="card-skel">
-            <span class="wf-icon"></span>
-            <div class="card-text"><span class="wf-skel"></span><span class="wf-skel"></span></div>
+          <article class="link-card link-card--skeleton">
+            <span class="site-icon"></span>
+            <div class="link-card__text"><span class="skeleton"></span><span class="skeleton"></span></div>
           </article>
         </li>
       </ol>
@@ -237,94 +216,94 @@
 
     <!-- Варіант «вкладається» -->
     <div class="wf-variant" id="vkladaietsia">
-    <div class="drawer-head">
+    <div class="page-header">
       <h1>Моя Шухляда</h1>
-      <p>· <data value="48">48</data><span class="vh"> посилань</span></p>
+      <p class="count">· <data value="48">48</data><span class="vh"> посилань</span></p>
     </div>
 
     <!-- Зона 1. Поле для вставки — та сама, що на базовій сторінці -->
-    <section class="wf-zone" aria-labelledby="save-title-2">
+    <section class="wf-zone paste-field" aria-labelledby="save-title-2">
       <h2 id="save-title-2" class="vh">Зберегти посилання</h2>
       <form action="drawer-loading.html#vkladaietsia"> <!-- вставка → «вкладається»; Ctrl+V будь-де — етап 3 -->
         <label for="paste-2">Встав посилання — і воно вже в Шухляді</label>
         <input id="paste-2" name="link" type="text" inputmode="url" autocomplete="off" placeholder="наприклад, youtube.com/watch?v=…">
-        <p class="wf-hint wf-desktop-only">Або натисни <kbd>Ctrl+V</kbd> будь-де в Шухляді</p>
+        <p class="hint wf-desktop-only">Або натисни <kbd class="kbd">Ctrl+V</kbd> будь-де в Шухляді</p>
       </form>
     </section>
     <!-- Зріз (напрям «Закладки», DESIGN.md; sitemap.md, «Що на кожному екрані»): кожне посилання — прапорець кольору своєї категорії, за датою додавання, новіше ліворуч.
          Тексти — microcopy.md, drawer.edge.* -->
-    <figure class="edge" role="img" tabindex="0" aria-label="Усі 48 посилань за датою додавання, новіше ліворуч: листопад — 18, жовтень — 16, вересень — 14. За категоріями: Фільми й серіали — 12, Місця — 7, Статті й ресурси — 13, Документи — 4, Події — 3, Курси — 5, Покупки — 2, Інше — 2">
-      <p class="edge-title" aria-hidden="true">Усі 48 за часом</p> <!-- drawer.edge.title -->
-      <ol class="edge-flags"><li data-cat="films" data-label="Фільми й серіали · додано сьогодні"></li><li data-cat="shop" data-label="Покупки · додано сьогодні"></li><li data-cat="articles" data-label="Статті й ресурси · додано сьогодні"></li><li data-cat="docs" data-label="Документи · додано вчора"></li><li data-cat="places" data-label="Місця · додано вчора"></li><li data-cat="events" data-label="Події · додано 23 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 22 листопада"></li><li data-cat="other" data-label="Інше · додано 20 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 18 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 16 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 14 листопада"></li><li data-cat="places" data-label="Місця · додано 12 листопада"></li><li data-cat="courses" data-label="Курси · додано 11 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 9 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 7 листопада"></li><li data-cat="docs" data-label="Документи · додано 5 листопада"></li><li data-cat="places" data-label="Місця · додано 3 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 1 листопада"></li><li data-cat="events" data-label="Події · додано 31 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 29 жовтня"></li><li data-cat="courses" data-label="Курси · додано 27 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 25 жовтня"></li><li data-cat="shop" data-label="Покупки · додано 23 жовтня"></li><li data-cat="places" data-label="Місця · додано 21 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 19 жовтня"></li><li data-cat="other" data-label="Інше · додано 17 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 15 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 13 жовтня"></li><li data-cat="places" data-label="Місця · додано 11 жовтня"></li><li data-cat="courses" data-label="Курси · додано 9 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 7 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 5 жовтня"></li><li data-cat="docs" data-label="Документи · додано 3 жовтня"></li><li data-cat="places" data-label="Місця · додано 1 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 30 вересня"></li><li data-cat="events" data-label="Події · додано 28 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 26 вересня"></li><li data-cat="courses" data-label="Курси · додано 23 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 21 вересня"></li><li data-cat="places" data-label="Місця · додано 19 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 17 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 14 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 12 вересня"></li><li data-cat="courses" data-label="Курси · додано 10 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 8 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 5 вересня"></li><li data-cat="docs" data-label="Документи · додано 3 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 1 вересня"></li></ol>
-      <p class="edge-months" aria-hidden="true"><span data-count="18">листопад</span><span data-count="16">жовтень</span><span data-count="14">вересень</span></p>
+    <figure class="spine" role="img" tabindex="0" aria-label="Усі 48 посилань за датою додавання, новіше ліворуч: листопад — 18, жовтень — 16, вересень — 14. За категоріями: Фільми й серіали — 12, Місця — 7, Статті й ресурси — 13, Документи — 4, Події — 3, Курси — 5, Покупки — 2, Інше — 2">
+      <p class="spine__title" aria-hidden="true">Усі 48 за часом</p> <!-- drawer.edge.title -->
+      <ol class="spine__flags"><li data-cat="films" data-label="Фільми й серіали · додано сьогодні"></li><li data-cat="shop" data-label="Покупки · додано сьогодні"></li><li data-cat="articles" data-label="Статті й ресурси · додано сьогодні"></li><li data-cat="docs" data-label="Документи · додано вчора"></li><li data-cat="places" data-label="Місця · додано вчора"></li><li data-cat="events" data-label="Події · додано 23 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 22 листопада"></li><li data-cat="other" data-label="Інше · додано 20 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 18 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 16 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 14 листопада"></li><li data-cat="places" data-label="Місця · додано 12 листопада"></li><li data-cat="courses" data-label="Курси · додано 11 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 9 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 7 листопада"></li><li data-cat="docs" data-label="Документи · додано 5 листопада"></li><li data-cat="places" data-label="Місця · додано 3 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 1 листопада"></li><li data-cat="events" data-label="Події · додано 31 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 29 жовтня"></li><li data-cat="courses" data-label="Курси · додано 27 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 25 жовтня"></li><li data-cat="shop" data-label="Покупки · додано 23 жовтня"></li><li data-cat="places" data-label="Місця · додано 21 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 19 жовтня"></li><li data-cat="other" data-label="Інше · додано 17 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 15 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 13 жовтня"></li><li data-cat="places" data-label="Місця · додано 11 жовтня"></li><li data-cat="courses" data-label="Курси · додано 9 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 7 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 5 жовтня"></li><li data-cat="docs" data-label="Документи · додано 3 жовтня"></li><li data-cat="places" data-label="Місця · додано 1 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 30 вересня"></li><li data-cat="events" data-label="Події · додано 28 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 26 вересня"></li><li data-cat="courses" data-label="Курси · додано 23 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 21 вересня"></li><li data-cat="places" data-label="Місця · додано 19 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 17 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 14 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 12 вересня"></li><li data-cat="courses" data-label="Курси · додано 10 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 8 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 5 вересня"></li><li data-cat="docs" data-label="Документи · додано 3 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 1 вересня"></li></ol>
+      <p class="spine__months" aria-hidden="true"><span data-count="18">листопад</span><span data-count="16">жовтень</span><span data-count="14">вересень</span></p>
     </figure>
 
 
     <!-- Зона 2. «Нещодавно додане» -->
     <section class="wf-zone" aria-labelledby="recent-title-2">
-      <h2 id="recent-title-2">Нещодавно додане</h2>
-      <p class="wf-hint recent-order">новіше першим</p> <!-- drawer.recent.order -->
+      <h2 class="link-list__title" id="recent-title-2">Нещодавно додане</h2>
+      <p class="hint sort-hint">новіше першим</p> <!-- drawer.recent.order -->
       <!-- «Зберігаємо…» — research.md, механізм 1; тут буде анімація «вкладання» -->
-      <ol class="cards">
+      <ol class="link-list">
         <li>
-          <article aria-busy="true">
-            <span class="wf-icon wf-icon--none" aria-hidden="true"></span>
-            <div class="card-text">
+          <article class="link-card" aria-busy="true">
+            <span class="site-icon site-icon--none" aria-hidden="true"></span>
+            <div class="link-card__text">
               <h3>meetup.com</h3> <!-- поки вкладається, назви ще немає — домен (sitemap.md, «Сутності») -->
-              <p class="card-state" role="status">Зберігаємо…</p>
+              <p class="status-badge" role="status">Зберігаємо…</p>
             </div>
           </article>
         </li>
         <li>
-          <article>
-            <img class="wf-icon" src="favicons/imdb.com.png" alt="" width="24" height="24">
-            <div class="card-text">
+          <article class="link-card">
+            <img class="site-icon" src="favicons/imdb.com.png" alt="">
+            <div class="link-card__text">
               <h3><a href="https://www.imdb.com/title/tt0816692" target="_blank" rel="noopener">Interstellar (2014) — IMDb</a></h3>
-              <div class="meta">
+              <div class="link-meta">
                 <span>imdb.com</span>
-                <span class="cat" data-cat="films"><span class="vh">Категорія: </span>Фільми й серіали</span>
-                <span>додано сьогодні</span>
-                <ul class="tags" aria-label="Теги">
-                  <li><a class="wf-chip" href="search-loading.html#teh">на вихідні</a></li>
+                <span class="category-flag" data-cat="films"><span class="vh">Категорія: </span>Фільми й серіали</span>
+                <span class="date-label">додано сьогодні</span>
+                <ul class="tag-list" aria-label="Теги">
+                  <li><a class="tag-pill" href="search-loading.html#teh">на вихідні</a></li>
                 </ul>
               </div>
             </div>
-            <a class="wf-btn" href="link.html" aria-label="Змінити посилання «Interstellar (2014) — IMDb»">⋯</a>
+            <a class="button button--icon button--more" href="link.html" aria-label="Змінити посилання «Interstellar (2014) — IMDb»">⋯</a>
           </article>
         </li>
         <li>
-          <article>
-            <img class="wf-icon" src="favicons/rozetka.com.ua.png" alt="" width="24" height="24">
-            <div class="card-text">
+          <article class="link-card">
+            <img class="site-icon" src="favicons/rozetka.com.ua.png" alt="">
+            <div class="link-card__text">
               <h3><a href="https://rozetka.com.ua/ua/ryukzak-turystychnyi-40l" target="_blank" rel="noopener">Рюкзак туристичний 40 л</a></h3>
-              <div class="meta">
+              <div class="link-meta">
                 <span>rozetka.com.ua</span>
-                <span class="cat" data-cat="shop"><span class="vh">Категорія: </span>Покупки</span>
-                <span>додано сьогодні</span>
-                <ul class="tags" aria-label="Теги">
-                  <li><a class="wf-chip" href="search-loading.html#teh">карпати</a></li>
+                <span class="category-flag" data-cat="shop"><span class="vh">Категорія: </span>Покупки</span>
+                <span class="date-label">додано сьогодні</span>
+                <ul class="tag-list" aria-label="Теги">
+                  <li><a class="tag-pill" href="search-loading.html#teh">карпати</a></li>
                 </ul>
               </div>
             </div>
-            <a class="wf-btn" href="link.html" aria-label="Змінити посилання «Рюкзак туристичний 40 л»">⋯</a>
+            <a class="button button--icon button--more" href="link.html" aria-label="Змінити посилання «Рюкзак туристичний 40 л»">⋯</a>
           </article>
         </li>
         <li>
-          <article>
-            <img class="wf-icon" src="favicons/youtube.com.png" alt="" width="24" height="24">
-            <div class="card-text">
+          <article class="link-card">
+            <img class="site-icon" src="favicons/youtube.com.png" alt="">
+            <div class="link-card__text">
               <h3><a href="https://www.youtube.com/watch?v=hike-backpack" target="_blank" rel="noopener">Як скласти рюкзак у похід</a></h3>
-              <div class="meta">
+              <div class="link-meta">
                 <span>youtube.com</span>
-                <span class="cat" data-cat="articles"><span class="vh">Категорія: </span>Статті й ресурси</span>
-                <span>додано сьогодні</span>
-                <ul class="tags" aria-label="Теги">
-                  <li><a class="wf-chip" href="search-loading.html#teh">карпати</a></li>
-                  <li><a class="wf-chip" href="search-loading.html#teh">на вихідні</a></li>
+                <span class="category-flag" data-cat="articles"><span class="vh">Категорія: </span>Статті й ресурси</span>
+                <span class="date-label">додано сьогодні</span>
+                <ul class="tag-list" aria-label="Теги">
+                  <li><a class="tag-pill" href="search-loading.html#teh">карпати</a></li>
+                  <li><a class="tag-pill" href="search-loading.html#teh">на вихідні</a></li>
                 </ul>
               </div>
             </div>
-            <a class="wf-btn" href="link.html" aria-label="Змінити посилання «Як скласти рюкзак у похід»">⋯</a>
+            <a class="button button--icon button--more" href="link.html" aria-label="Змінити посилання «Як скласти рюкзак у похід»">⋯</a>
           </article>
         </li>
       </ol>
@@ -332,100 +311,99 @@
     </div>
 
     <!-- Варіант «підтягується назва, опис, іконка» -->
-    <div class="wf-variant" id="pidtiahuietsia">
-    <div class="drawer-head">
+    <div class="wf-variant" id="pidtiahuietsia" data-sidebar-add="categories:5">
+    <div class="page-header">
       <h1>Моя Шухляда</h1>
-      <p>· <data value="49">49</data><span class="vh"> посилань</span></p>
+      <p class="count">· <data value="49">49</data><span class="vh"> посилань</span></p>
     </div>
 
     <!-- Зона 1. Поле для вставки — та сама, що на базовій сторінці -->
-    <section class="wf-zone" aria-labelledby="save-title-3">
+    <section class="wf-zone paste-field" aria-labelledby="save-title-3">
       <h2 id="save-title-3" class="vh">Зберегти посилання</h2>
       <form action="drawer-loading.html#vkladaietsia"> <!-- вставка → «вкладається»; Ctrl+V будь-де — етап 3 -->
         <label for="paste-3">Встав посилання — і воно вже в Шухляді</label>
         <input id="paste-3" name="link" type="text" inputmode="url" autocomplete="off" placeholder="наприклад, youtube.com/watch?v=…">
-        <p class="wf-hint wf-desktop-only">Або натисни <kbd>Ctrl+V</kbd> будь-де в Шухляді</p>
+        <p class="hint wf-desktop-only">Або натисни <kbd class="kbd">Ctrl+V</kbd> будь-де в Шухляді</p>
       </form>
     </section>
     <!-- Зріз (напрям «Закладки», DESIGN.md; sitemap.md, «Що на кожному екрані»): кожне посилання — прапорець кольору своєї категорії, за датою додавання, новіше ліворуч.
          Тексти — microcopy.md, drawer.edge.* -->
-    <figure class="edge" role="img" tabindex="0" aria-label="Усі 49 посилань за датою додавання, новіше ліворуч: листопад — 19, жовтень — 16, вересень — 14. За категоріями: Фільми й серіали — 12, Місця — 7, Статті й ресурси — 13, Документи — 4, Події — 4, Курси — 5, Покупки — 2, Інше — 2">
-      <p class="edge-title" aria-hidden="true">Усі 49 за часом</p> <!-- drawer.edge.title -->
-      <ol class="edge-flags"><li data-cat="events" data-when="now" data-label="Події · додано щойно"></li><li data-cat="films" data-label="Фільми й серіали · додано сьогодні"></li><li data-cat="shop" data-label="Покупки · додано сьогодні"></li><li data-cat="articles" data-label="Статті й ресурси · додано сьогодні"></li><li data-cat="docs" data-label="Документи · додано вчора"></li><li data-cat="places" data-label="Місця · додано вчора"></li><li data-cat="events" data-label="Події · додано 23 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 22 листопада"></li><li data-cat="other" data-label="Інше · додано 20 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 18 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 16 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 14 листопада"></li><li data-cat="places" data-label="Місця · додано 12 листопада"></li><li data-cat="courses" data-label="Курси · додано 11 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 9 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 7 листопада"></li><li data-cat="docs" data-label="Документи · додано 5 листопада"></li><li data-cat="places" data-label="Місця · додано 3 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 1 листопада"></li><li data-cat="events" data-label="Події · додано 31 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 29 жовтня"></li><li data-cat="courses" data-label="Курси · додано 27 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 25 жовтня"></li><li data-cat="shop" data-label="Покупки · додано 23 жовтня"></li><li data-cat="places" data-label="Місця · додано 21 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 19 жовтня"></li><li data-cat="other" data-label="Інше · додано 17 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 15 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 13 жовтня"></li><li data-cat="places" data-label="Місця · додано 11 жовтня"></li><li data-cat="courses" data-label="Курси · додано 9 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 7 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 5 жовтня"></li><li data-cat="docs" data-label="Документи · додано 3 жовтня"></li><li data-cat="places" data-label="Місця · додано 1 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 30 вересня"></li><li data-cat="events" data-label="Події · додано 28 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 26 вересня"></li><li data-cat="courses" data-label="Курси · додано 23 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 21 вересня"></li><li data-cat="places" data-label="Місця · додано 19 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 17 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 14 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 12 вересня"></li><li data-cat="courses" data-label="Курси · додано 10 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 8 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 5 вересня"></li><li data-cat="docs" data-label="Документи · додано 3 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 1 вересня"></li></ol>
-      <p class="edge-months" aria-hidden="true"><span data-count="19">листопад</span><span data-count="16">жовтень</span><span data-count="14">вересень</span></p>
+    <figure class="spine" role="img" tabindex="0" aria-label="Усі 49 посилань за датою додавання, новіше ліворуч: листопад — 19, жовтень — 16, вересень — 14. За категоріями: Фільми й серіали — 12, Місця — 7, Статті й ресурси — 13, Документи — 4, Події — 4, Курси — 5, Покупки — 2, Інше — 2">
+      <p class="spine__title" aria-hidden="true">Усі 49 за часом</p> <!-- drawer.edge.title -->
+      <ol class="spine__flags"><li data-cat="events" data-when="now" data-label="Події · додано щойно"></li><li data-cat="films" data-label="Фільми й серіали · додано сьогодні"></li><li data-cat="shop" data-label="Покупки · додано сьогодні"></li><li data-cat="articles" data-label="Статті й ресурси · додано сьогодні"></li><li data-cat="docs" data-label="Документи · додано вчора"></li><li data-cat="places" data-label="Місця · додано вчора"></li><li data-cat="events" data-label="Події · додано 23 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 22 листопада"></li><li data-cat="other" data-label="Інше · додано 20 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 18 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 16 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 14 листопада"></li><li data-cat="places" data-label="Місця · додано 12 листопада"></li><li data-cat="courses" data-label="Курси · додано 11 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 9 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 7 листопада"></li><li data-cat="docs" data-label="Документи · додано 5 листопада"></li><li data-cat="places" data-label="Місця · додано 3 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 1 листопада"></li><li data-cat="events" data-label="Події · додано 31 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 29 жовтня"></li><li data-cat="courses" data-label="Курси · додано 27 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 25 жовтня"></li><li data-cat="shop" data-label="Покупки · додано 23 жовтня"></li><li data-cat="places" data-label="Місця · додано 21 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 19 жовтня"></li><li data-cat="other" data-label="Інше · додано 17 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 15 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 13 жовтня"></li><li data-cat="places" data-label="Місця · додано 11 жовтня"></li><li data-cat="courses" data-label="Курси · додано 9 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 7 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 5 жовтня"></li><li data-cat="docs" data-label="Документи · додано 3 жовтня"></li><li data-cat="places" data-label="Місця · додано 1 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 30 вересня"></li><li data-cat="events" data-label="Події · додано 28 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 26 вересня"></li><li data-cat="courses" data-label="Курси · додано 23 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 21 вересня"></li><li data-cat="places" data-label="Місця · додано 19 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 17 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 14 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 12 вересня"></li><li data-cat="courses" data-label="Курси · додано 10 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 8 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 5 вересня"></li><li data-cat="docs" data-label="Документи · додано 3 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 1 вересня"></li></ol>
+      <p class="spine__months" aria-hidden="true"><span data-count="19">листопад</span><span data-count="16">жовтень</span><span data-count="14">вересень</span></p>
     </figure>
 
 
     <!-- Зона 2. «Нещодавно додане» -->
     <section class="wf-zone" aria-labelledby="recent-title-3">
-      <h2 id="recent-title-3">Нещодавно додане</h2>
-      <p class="wf-hint recent-order">новіше першим</p> <!-- drawer.recent.order; порядок, а не назва (voice.md, «нещодавно додане») -->
-      <ol class="cards">
+      <h2 class="link-list__title" id="recent-title-3">Нещодавно додане</h2>
+      <p class="hint sort-hint">новіше першим</p> <!-- drawer.recent.order; порядок, а не назва (voice.md, «нещодавно додане») -->
+      <ol class="link-list">
         <li>
-          <article aria-busy="true">
-            <span class="wf-icon wf-icon--none" aria-hidden="true"></span>
-            <div class="card-text">
+          <article class="link-card" aria-busy="true">
+            <span class="site-icon site-icon--none" aria-hidden="true"></span>
+            <div class="link-card__text">
               <h3><a href="https://www.meetup.com/kyiv-ux/events/december" target="_blank" rel="noopener">meetup.com</a></h3>
-              <div class="meta">
-                <span>meetup.com</span>
-                <span class="cat" data-cat="events"><span class="vh">Категорія: </span>Події</span>
-                <span data-when="now">додано щойно</span>
+              <div class="link-meta">
+                <span class="category-flag" data-cat="events"><span class="vh">Категорія: </span>Події</span>
+                <span class="date-label" data-when="now">додано щойно</span>
               </div>
-              <p class="card-state" role="status">Беремо назву й опис зі сторінки…</p>
+              <p class="status-badge" role="status">Беремо назву й опис зі сторінки…</p>
             </div>
-            <a class="wf-btn" href="link-loading.html#pidtiahuietsia" aria-label="Змінити посилання «meetup.com»">⋯</a>
+            <a class="button button--icon button--more" href="link-loading.html#pidtiahuietsia" aria-label="Змінити посилання «meetup.com»">⋯</a>
           </article>
         </li>
         <li>
-          <article>
-            <img class="wf-icon" src="favicons/imdb.com.png" alt="" width="24" height="24">
-            <div class="card-text">
+          <article class="link-card">
+            <img class="site-icon" src="favicons/imdb.com.png" alt="">
+            <div class="link-card__text">
               <h3><a href="https://www.imdb.com/title/tt0816692" target="_blank" rel="noopener">Interstellar (2014) — IMDb</a></h3>
-              <div class="meta">
+              <div class="link-meta">
                 <span>imdb.com</span>
-                <span class="cat" data-cat="films"><span class="vh">Категорія: </span>Фільми й серіали</span>
-                <span>додано сьогодні</span>
-                <ul class="tags" aria-label="Теги">
-                  <li><a class="wf-chip" href="search-loading.html#teh">на вихідні</a></li>
+                <span class="category-flag" data-cat="films"><span class="vh">Категорія: </span>Фільми й серіали</span>
+                <span class="date-label">додано сьогодні</span>
+                <ul class="tag-list" aria-label="Теги">
+                  <li><a class="tag-pill" href="search-loading.html#teh">на вихідні</a></li>
                 </ul>
               </div>
             </div>
-            <a class="wf-btn" href="link.html" aria-label="Змінити посилання «Interstellar (2014) — IMDb»">⋯</a>
+            <a class="button button--icon button--more" href="link.html" aria-label="Змінити посилання «Interstellar (2014) — IMDb»">⋯</a>
           </article>
         </li>
         <li>
-          <article>
-            <img class="wf-icon" src="favicons/rozetka.com.ua.png" alt="" width="24" height="24">
-            <div class="card-text">
+          <article class="link-card">
+            <img class="site-icon" src="favicons/rozetka.com.ua.png" alt="">
+            <div class="link-card__text">
               <h3><a href="https://rozetka.com.ua/ua/ryukzak-turystychnyi-40l" target="_blank" rel="noopener">Рюкзак туристичний 40 л</a></h3>
-              <div class="meta">
+              <div class="link-meta">
                 <span>rozetka.com.ua</span>
-                <span class="cat" data-cat="shop"><span class="vh">Категорія: </span>Покупки</span>
-                <span>додано сьогодні</span>
-                <ul class="tags" aria-label="Теги">
-                  <li><a class="wf-chip" href="search-loading.html#teh">карпати</a></li>
+                <span class="category-flag" data-cat="shop"><span class="vh">Категорія: </span>Покупки</span>
+                <span class="date-label">додано сьогодні</span>
+                <ul class="tag-list" aria-label="Теги">
+                  <li><a class="tag-pill" href="search-loading.html#teh">карпати</a></li>
                 </ul>
               </div>
             </div>
-            <a class="wf-btn" href="link.html" aria-label="Змінити посилання «Рюкзак туристичний 40 л»">⋯</a>
+            <a class="button button--icon button--more" href="link.html" aria-label="Змінити посилання «Рюкзак туристичний 40 л»">⋯</a>
           </article>
         </li>
         <li>
-          <article>
-            <img class="wf-icon" src="favicons/youtube.com.png" alt="" width="24" height="24">
-            <div class="card-text">
+          <article class="link-card">
+            <img class="site-icon" src="favicons/youtube.com.png" alt="">
+            <div class="link-card__text">
               <h3><a href="https://www.youtube.com/watch?v=hike-backpack" target="_blank" rel="noopener">Як скласти рюкзак у похід</a></h3>
-              <div class="meta">
+              <div class="link-meta">
                 <span>youtube.com</span>
-                <span class="cat" data-cat="articles"><span class="vh">Категорія: </span>Статті й ресурси</span>
-                <span>додано сьогодні</span>
-                <ul class="tags" aria-label="Теги">
-                  <li><a class="wf-chip" href="search-loading.html#teh">карпати</a></li>
-                  <li><a class="wf-chip" href="search-loading.html#teh">на вихідні</a></li>
+                <span class="category-flag" data-cat="articles"><span class="vh">Категорія: </span>Статті й ресурси</span>
+                <span class="date-label">додано сьогодні</span>
+                <ul class="tag-list" aria-label="Теги">
+                  <li><a class="tag-pill" href="search-loading.html#teh">карпати</a></li>
+                  <li><a class="tag-pill" href="search-loading.html#teh">на вихідні</a></li>
                 </ul>
               </div>
             </div>
-            <a class="wf-btn" href="link.html" aria-label="Змінити посилання «Як скласти рюкзак у похід»">⋯</a>
+            <a class="button button--icon button--more" href="link.html" aria-label="Змінити посилання «Як скласти рюкзак у похід»">⋯</a>
           </article>
         </li>
       </ol>
@@ -433,100 +411,100 @@
     </div>
 
     <!-- Варіант «скасовуємо» -->
-    <div class="wf-variant" id="skasovuiemo">
-    <div class="drawer-head">
+    <div class="wf-variant" id="skasovuiemo" data-sidebar-add="categories:5">
+    <div class="page-header">
       <h1>Моя Шухляда</h1>
-      <p>· <data value="49">49</data><span class="vh"> посилань</span></p>
+      <p class="count">· <data value="49">49</data><span class="vh"> посилань</span></p>
     </div>
 
     <!-- Зона 1. Поле для вставки — та сама, що на базовій сторінці -->
-    <section class="wf-zone" aria-labelledby="save-title-4">
+    <section class="wf-zone paste-field" aria-labelledby="save-title-4">
       <h2 id="save-title-4" class="vh">Зберегти посилання</h2>
       <form action="drawer-loading.html#vkladaietsia"> <!-- вставка → «вкладається»; Ctrl+V будь-де — етап 3 -->
         <label for="paste-4">Встав посилання — і воно вже в Шухляді</label>
         <input id="paste-4" name="link" type="text" inputmode="url" autocomplete="off" placeholder="наприклад, youtube.com/watch?v=…">
-        <p class="wf-hint wf-desktop-only">Або натисни <kbd>Ctrl+V</kbd> будь-де в Шухляді</p>
+        <p class="hint wf-desktop-only">Або натисни <kbd class="kbd">Ctrl+V</kbd> будь-де в Шухляді</p>
       </form>
     </section>
     <!-- Зріз (напрям «Закладки», DESIGN.md; sitemap.md, «Що на кожному екрані»): кожне посилання — прапорець кольору своєї категорії, за датою додавання, новіше ліворуч.
          Тексти — microcopy.md, drawer.edge.* -->
-    <figure class="edge" role="img" tabindex="0" aria-label="Усі 49 посилань за датою додавання, новіше ліворуч: листопад — 19, жовтень — 16, вересень — 14. За категоріями: Фільми й серіали — 12, Місця — 7, Статті й ресурси — 13, Документи — 4, Події — 4, Курси — 5, Покупки — 2, Інше — 2">
-      <p class="edge-title" aria-hidden="true">Усі 49 за часом</p> <!-- drawer.edge.title -->
-      <ol class="edge-flags"><li data-cat="events" data-when="now" data-label="Події · додано щойно"></li><li data-cat="films" data-label="Фільми й серіали · додано сьогодні"></li><li data-cat="shop" data-label="Покупки · додано сьогодні"></li><li data-cat="articles" data-label="Статті й ресурси · додано сьогодні"></li><li data-cat="docs" data-label="Документи · додано вчора"></li><li data-cat="places" data-label="Місця · додано вчора"></li><li data-cat="events" data-label="Події · додано 23 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 22 листопада"></li><li data-cat="other" data-label="Інше · додано 20 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 18 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 16 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 14 листопада"></li><li data-cat="places" data-label="Місця · додано 12 листопада"></li><li data-cat="courses" data-label="Курси · додано 11 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 9 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 7 листопада"></li><li data-cat="docs" data-label="Документи · додано 5 листопада"></li><li data-cat="places" data-label="Місця · додано 3 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 1 листопада"></li><li data-cat="events" data-label="Події · додано 31 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 29 жовтня"></li><li data-cat="courses" data-label="Курси · додано 27 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 25 жовтня"></li><li data-cat="shop" data-label="Покупки · додано 23 жовтня"></li><li data-cat="places" data-label="Місця · додано 21 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 19 жовтня"></li><li data-cat="other" data-label="Інше · додано 17 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 15 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 13 жовтня"></li><li data-cat="places" data-label="Місця · додано 11 жовтня"></li><li data-cat="courses" data-label="Курси · додано 9 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 7 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 5 жовтня"></li><li data-cat="docs" data-label="Документи · додано 3 жовтня"></li><li data-cat="places" data-label="Місця · додано 1 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 30 вересня"></li><li data-cat="events" data-label="Події · додано 28 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 26 вересня"></li><li data-cat="courses" data-label="Курси · додано 23 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 21 вересня"></li><li data-cat="places" data-label="Місця · додано 19 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 17 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 14 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 12 вересня"></li><li data-cat="courses" data-label="Курси · додано 10 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 8 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 5 вересня"></li><li data-cat="docs" data-label="Документи · додано 3 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 1 вересня"></li></ol>
-      <p class="edge-months" aria-hidden="true"><span data-count="19">листопад</span><span data-count="16">жовтень</span><span data-count="14">вересень</span></p>
+    <figure class="spine" role="img" tabindex="0" aria-label="Усі 49 посилань за датою додавання, новіше ліворуч: листопад — 19, жовтень — 16, вересень — 14. За категоріями: Фільми й серіали — 12, Місця — 7, Статті й ресурси — 13, Документи — 4, Події — 4, Курси — 5, Покупки — 2, Інше — 2">
+      <p class="spine__title" aria-hidden="true">Усі 49 за часом</p> <!-- drawer.edge.title -->
+      <ol class="spine__flags"><li data-cat="events" data-when="now" data-label="Події · додано щойно"></li><li data-cat="films" data-label="Фільми й серіали · додано сьогодні"></li><li data-cat="shop" data-label="Покупки · додано сьогодні"></li><li data-cat="articles" data-label="Статті й ресурси · додано сьогодні"></li><li data-cat="docs" data-label="Документи · додано вчора"></li><li data-cat="places" data-label="Місця · додано вчора"></li><li data-cat="events" data-label="Події · додано 23 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 22 листопада"></li><li data-cat="other" data-label="Інше · додано 20 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 18 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 16 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 14 листопада"></li><li data-cat="places" data-label="Місця · додано 12 листопада"></li><li data-cat="courses" data-label="Курси · додано 11 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 9 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 7 листопада"></li><li data-cat="docs" data-label="Документи · додано 5 листопада"></li><li data-cat="places" data-label="Місця · додано 3 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 1 листопада"></li><li data-cat="events" data-label="Події · додано 31 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 29 жовтня"></li><li data-cat="courses" data-label="Курси · додано 27 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 25 жовтня"></li><li data-cat="shop" data-label="Покупки · додано 23 жовтня"></li><li data-cat="places" data-label="Місця · додано 21 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 19 жовтня"></li><li data-cat="other" data-label="Інше · додано 17 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 15 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 13 жовтня"></li><li data-cat="places" data-label="Місця · додано 11 жовтня"></li><li data-cat="courses" data-label="Курси · додано 9 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 7 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 5 жовтня"></li><li data-cat="docs" data-label="Документи · додано 3 жовтня"></li><li data-cat="places" data-label="Місця · додано 1 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 30 вересня"></li><li data-cat="events" data-label="Події · додано 28 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 26 вересня"></li><li data-cat="courses" data-label="Курси · додано 23 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 21 вересня"></li><li data-cat="places" data-label="Місця · додано 19 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 17 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 14 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 12 вересня"></li><li data-cat="courses" data-label="Курси · додано 10 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 8 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 5 вересня"></li><li data-cat="docs" data-label="Документи · додано 3 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 1 вересня"></li></ol>
+      <p class="spine__months" aria-hidden="true"><span data-count="19">листопад</span><span data-count="16">жовтень</span><span data-count="14">вересень</span></p>
     </figure>
 
 
     <!-- Зона 2. «Нещодавно додане» -->
     <section class="wf-zone" aria-labelledby="recent-title-4">
-      <h2 id="recent-title-4">Нещодавно додане</h2>
-      <p class="wf-hint recent-order">новіше першим</p> <!-- drawer.recent.order; порядок, а не назва (voice.md, «нещодавно додане») -->
-      <ol class="cards">
+      <h2 class="link-list__title" id="recent-title-4">Нещодавно додане</h2>
+      <p class="hint sort-hint">новіше першим</p> <!-- drawer.recent.order; порядок, а не назва (voice.md, «нещодавно додане») -->
+      <ol class="link-list">
         <li>
-          <article aria-busy="true">
-            <img class="wf-icon" src="favicons/meetup.com.png" alt="" width="24" height="24">
-            <div class="card-text">
+          <article class="link-card" aria-busy="true">
+            <img class="site-icon" src="favicons/meetup.com.png" alt="">
+            <div class="link-card__text">
               <h3><a href="https://www.meetup.com/kyiv-ux/events/december" target="_blank" rel="noopener">Kyiv UX Community — груднева зустріч</a></h3>
-              <div class="meta">
+              <div class="link-meta">
                 <span>meetup.com</span>
-                <span class="cat" data-cat="events"><span class="vh">Категорія: </span>Події</span>
-                <span data-when="now">додано щойно</span>
+                <span class="category-flag" data-cat="events"><span class="vh">Категорія: </span>Події</span>
+                <span class="date-label" data-when="now">додано щойно</span>
               </div>
-              <p class="card-state" role="status">Скасовуємо…</p> <!-- flows.md, Main: cancelling -->
+              <p class="status-badge" role="status">Скасовуємо…</p> <!-- flows.md, Main: cancelling -->
             </div>
-            <button type="button" aria-label="Змінити посилання «Kyiv UX Community — груднева зустріч»" disabled>⋯</button>
+            <button class="button button--icon button--more" type="button" aria-label="Змінити посилання «Kyiv UX Community — груднева зустріч»" disabled>⋯</button>
           </article>
         </li>
         <li>
-          <article>
-            <img class="wf-icon" src="favicons/imdb.com.png" alt="" width="24" height="24">
-            <div class="card-text">
+          <article class="link-card">
+            <img class="site-icon" src="favicons/imdb.com.png" alt="">
+            <div class="link-card__text">
               <h3><a href="https://www.imdb.com/title/tt0816692" target="_blank" rel="noopener">Interstellar (2014) — IMDb</a></h3>
-              <div class="meta">
+              <div class="link-meta">
                 <span>imdb.com</span>
-                <span class="cat" data-cat="films"><span class="vh">Категорія: </span>Фільми й серіали</span>
-                <span>додано сьогодні</span>
-                <ul class="tags" aria-label="Теги">
-                  <li><a class="wf-chip" href="search-loading.html#teh">на вихідні</a></li>
+                <span class="category-flag" data-cat="films"><span class="vh">Категорія: </span>Фільми й серіали</span>
+                <span class="date-label">додано сьогодні</span>
+                <ul class="tag-list" aria-label="Теги">
+                  <li><a class="tag-pill" href="search-loading.html#teh">на вихідні</a></li>
                 </ul>
               </div>
             </div>
-            <a class="wf-btn" href="link.html" aria-label="Змінити посилання «Interstellar (2014) — IMDb»">⋯</a>
+            <a class="button button--icon button--more" href="link.html" aria-label="Змінити посилання «Interstellar (2014) — IMDb»">⋯</a>
           </article>
         </li>
         <li>
-          <article>
-            <img class="wf-icon" src="favicons/rozetka.com.ua.png" alt="" width="24" height="24">
-            <div class="card-text">
+          <article class="link-card">
+            <img class="site-icon" src="favicons/rozetka.com.ua.png" alt="">
+            <div class="link-card__text">
               <h3><a href="https://rozetka.com.ua/ua/ryukzak-turystychnyi-40l" target="_blank" rel="noopener">Рюкзак туристичний 40 л</a></h3>
-              <div class="meta">
+              <div class="link-meta">
                 <span>rozetka.com.ua</span>
-                <span class="cat" data-cat="shop"><span class="vh">Категорія: </span>Покупки</span>
-                <span>додано сьогодні</span>
-                <ul class="tags" aria-label="Теги">
-                  <li><a class="wf-chip" href="search-loading.html#teh">карпати</a></li>
+                <span class="category-flag" data-cat="shop"><span class="vh">Категорія: </span>Покупки</span>
+                <span class="date-label">додано сьогодні</span>
+                <ul class="tag-list" aria-label="Теги">
+                  <li><a class="tag-pill" href="search-loading.html#teh">карпати</a></li>
                 </ul>
               </div>
             </div>
-            <a class="wf-btn" href="link.html" aria-label="Змінити посилання «Рюкзак туристичний 40 л»">⋯</a>
+            <a class="button button--icon button--more" href="link.html" aria-label="Змінити посилання «Рюкзак туристичний 40 л»">⋯</a>
           </article>
         </li>
         <li>
-          <article>
-            <img class="wf-icon" src="favicons/youtube.com.png" alt="" width="24" height="24">
-            <div class="card-text">
+          <article class="link-card">
+            <img class="site-icon" src="favicons/youtube.com.png" alt="">
+            <div class="link-card__text">
               <h3><a href="https://www.youtube.com/watch?v=hike-backpack" target="_blank" rel="noopener">Як скласти рюкзак у похід</a></h3>
-              <div class="meta">
+              <div class="link-meta">
                 <span>youtube.com</span>
-                <span class="cat" data-cat="articles"><span class="vh">Категорія: </span>Статті й ресурси</span>
-                <span>додано сьогодні</span>
-                <ul class="tags" aria-label="Теги">
-                  <li><a class="wf-chip" href="search-loading.html#teh">карпати</a></li>
-                  <li><a class="wf-chip" href="search-loading.html#teh">на вихідні</a></li>
+                <span class="category-flag" data-cat="articles"><span class="vh">Категорія: </span>Статті й ресурси</span>
+                <span class="date-label">додано сьогодні</span>
+                <ul class="tag-list" aria-label="Теги">
+                  <li><a class="tag-pill" href="search-loading.html#teh">карпати</a></li>
+                  <li><a class="tag-pill" href="search-loading.html#teh">на вихідні</a></li>
                 </ul>
               </div>
             </div>
-            <a class="wf-btn" href="link.html" aria-label="Змінити посилання «Як скласти рюкзак у похід»">⋯</a>
+            <a class="button button--icon button--more" href="link.html" aria-label="Змінити посилання «Як скласти рюкзак у похід»">⋯</a>
           </article>
         </li>
       </ol>
@@ -534,82 +512,81 @@
     </div>
     <!-- Варіант «зберігаємо категорію» — після «Змінити» (flows.md, R3, saveCat). Приклад — обгортка linkedin.com з drawer.html#obhortka:
          вгадано «Інше», обрано «Статті й ресурси». Вибір закрито, підтвердження вже зникло — стан на картці, як і помилка (рішення PM 2026-11-24) -->
-    <div class="wf-variant" id="katehoriia">
-    <div class="drawer-head">
+    <div class="wf-variant" id="katehoriia" data-sidebar-add="categories:3">
+    <div class="page-header">
       <h1>Моя Шухляда</h1>
-      <p>· <data value="49">49</data><span class="vh"> посилань</span></p>
+      <p class="count">· <data value="49">49</data><span class="vh"> посилань</span></p>
     </div>
 
     <!-- Зона 1. Поле для вставки — та сама, що на базовій сторінці -->
-    <section class="wf-zone" aria-labelledby="save-title-5">
+    <section class="wf-zone paste-field" aria-labelledby="save-title-5">
       <h2 id="save-title-5" class="vh">Зберегти посилання</h2>
       <form action="drawer-loading.html#vkladaietsia"> <!-- вставка → «вкладається»; Ctrl+V будь-де — етап 3 -->
         <label for="paste-5">Встав посилання — і воно вже в Шухляді</label>
         <input id="paste-5" name="link" type="text" inputmode="url" autocomplete="off" placeholder="наприклад, youtube.com/watch?v=…">
-        <p class="wf-hint wf-desktop-only">Або натисни <kbd>Ctrl+V</kbd> будь-де в Шухляді</p>
+        <p class="hint wf-desktop-only">Або натисни <kbd class="kbd">Ctrl+V</kbd> будь-де в Шухляді</p>
       </form>
     </section>
     <!-- Зріз (напрям «Закладки», DESIGN.md; sitemap.md, «Що на кожному екрані»): кожне посилання — прапорець кольору своєї категорії, за датою додавання, новіше ліворуч.
          Тексти — microcopy.md, drawer.edge.* -->
-    <figure class="edge" role="img" tabindex="0" aria-label="Усі 49 посилань за датою додавання, новіше ліворуч: листопад — 19, жовтень — 16, вересень — 14. За категоріями: Фільми й серіали — 12, Місця — 7, Статті й ресурси — 14, Документи — 4, Події — 3, Курси — 5, Покупки — 2, Інше — 2">
-      <p class="edge-title" aria-hidden="true">Усі 49 за часом</p> <!-- drawer.edge.title -->
-      <ol class="edge-flags"><li data-cat="articles" data-when="now" data-label="Статті й ресурси · додано щойно"></li><li data-cat="films" data-label="Фільми й серіали · додано сьогодні"></li><li data-cat="shop" data-label="Покупки · додано сьогодні"></li><li data-cat="articles" data-label="Статті й ресурси · додано сьогодні"></li><li data-cat="docs" data-label="Документи · додано вчора"></li><li data-cat="places" data-label="Місця · додано вчора"></li><li data-cat="events" data-label="Події · додано 23 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 22 листопада"></li><li data-cat="other" data-label="Інше · додано 20 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 18 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 16 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 14 листопада"></li><li data-cat="places" data-label="Місця · додано 12 листопада"></li><li data-cat="courses" data-label="Курси · додано 11 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 9 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 7 листопада"></li><li data-cat="docs" data-label="Документи · додано 5 листопада"></li><li data-cat="places" data-label="Місця · додано 3 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 1 листопада"></li><li data-cat="events" data-label="Події · додано 31 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 29 жовтня"></li><li data-cat="courses" data-label="Курси · додано 27 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 25 жовтня"></li><li data-cat="shop" data-label="Покупки · додано 23 жовтня"></li><li data-cat="places" data-label="Місця · додано 21 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 19 жовтня"></li><li data-cat="other" data-label="Інше · додано 17 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 15 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 13 жовтня"></li><li data-cat="places" data-label="Місця · додано 11 жовтня"></li><li data-cat="courses" data-label="Курси · додано 9 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 7 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 5 жовтня"></li><li data-cat="docs" data-label="Документи · додано 3 жовтня"></li><li data-cat="places" data-label="Місця · додано 1 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 30 вересня"></li><li data-cat="events" data-label="Події · додано 28 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 26 вересня"></li><li data-cat="courses" data-label="Курси · додано 23 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 21 вересня"></li><li data-cat="places" data-label="Місця · додано 19 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 17 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 14 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 12 вересня"></li><li data-cat="courses" data-label="Курси · додано 10 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 8 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 5 вересня"></li><li data-cat="docs" data-label="Документи · додано 3 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 1 вересня"></li></ol>
-      <p class="edge-months" aria-hidden="true"><span data-count="19">листопад</span><span data-count="16">жовтень</span><span data-count="14">вересень</span></p>
+    <figure class="spine" role="img" tabindex="0" aria-label="Усі 49 посилань за датою додавання, новіше ліворуч: листопад — 19, жовтень — 16, вересень — 14. За категоріями: Фільми й серіали — 12, Місця — 7, Статті й ресурси — 14, Документи — 4, Події — 3, Курси — 5, Покупки — 2, Інше — 2">
+      <p class="spine__title" aria-hidden="true">Усі 49 за часом</p> <!-- drawer.edge.title -->
+      <ol class="spine__flags"><li data-cat="articles" data-when="now" data-label="Статті й ресурси · додано щойно"></li><li data-cat="films" data-label="Фільми й серіали · додано сьогодні"></li><li data-cat="shop" data-label="Покупки · додано сьогодні"></li><li data-cat="articles" data-label="Статті й ресурси · додано сьогодні"></li><li data-cat="docs" data-label="Документи · додано вчора"></li><li data-cat="places" data-label="Місця · додано вчора"></li><li data-cat="events" data-label="Події · додано 23 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 22 листопада"></li><li data-cat="other" data-label="Інше · додано 20 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 18 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 16 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 14 листопада"></li><li data-cat="places" data-label="Місця · додано 12 листопада"></li><li data-cat="courses" data-label="Курси · додано 11 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 9 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 7 листопада"></li><li data-cat="docs" data-label="Документи · додано 5 листопада"></li><li data-cat="places" data-label="Місця · додано 3 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 1 листопада"></li><li data-cat="events" data-label="Події · додано 31 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 29 жовтня"></li><li data-cat="courses" data-label="Курси · додано 27 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 25 жовтня"></li><li data-cat="shop" data-label="Покупки · додано 23 жовтня"></li><li data-cat="places" data-label="Місця · додано 21 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 19 жовтня"></li><li data-cat="other" data-label="Інше · додано 17 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 15 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 13 жовтня"></li><li data-cat="places" data-label="Місця · додано 11 жовтня"></li><li data-cat="courses" data-label="Курси · додано 9 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 7 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 5 жовтня"></li><li data-cat="docs" data-label="Документи · додано 3 жовтня"></li><li data-cat="places" data-label="Місця · додано 1 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 30 вересня"></li><li data-cat="events" data-label="Події · додано 28 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 26 вересня"></li><li data-cat="courses" data-label="Курси · додано 23 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 21 вересня"></li><li data-cat="places" data-label="Місця · додано 19 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 17 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 14 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 12 вересня"></li><li data-cat="courses" data-label="Курси · додано 10 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 8 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 5 вересня"></li><li data-cat="docs" data-label="Документи · додано 3 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 1 вересня"></li></ol>
+      <p class="spine__months" aria-hidden="true"><span data-count="19">листопад</span><span data-count="16">жовтень</span><span data-count="14">вересень</span></p>
     </figure>
 
 
     <!-- Зона 2. «Нещодавно додане» -->
     <section class="wf-zone" aria-labelledby="recent-title-5">
-      <h2 id="recent-title-5">Нещодавно додане</h2>
-      <p class="wf-hint recent-order">новіше першим</p> <!-- drawer.recent.order; порядок, а не назва (voice.md, «нещодавно додане») -->
-      <ol class="cards">
+      <h2 class="link-list__title" id="recent-title-5">Нещодавно додане</h2>
+      <p class="hint sort-hint">новіше першим</p> <!-- drawer.recent.order; порядок, а не назва (voice.md, «нещодавно додане») -->
+      <ol class="link-list">
         <li>
-          <article aria-busy="true">
-            <span class="wf-icon wf-icon--none" aria-hidden="true"></span>
-            <div class="card-text">
+          <article class="link-card" aria-busy="true">
+            <span class="site-icon site-icon--none" aria-hidden="true"></span>
+            <div class="link-card__text">
               <h3><a href="https://www.linkedin.com/safety/go/?url=https%3A%2F%2Fdou.ua%2Flenta%2Farticles%2Fdesign-salaries-2026" target="_blank" rel="noopener">linkedin.com</a></h3> <!-- обгортку не розгорнуто: домен обгортки -->
-              <div class="meta">
-                <span>linkedin.com</span>
-                <span class="cat" data-cat="articles"><span class="vh">Категорія: </span>Статті й ресурси</span>
-                <span data-when="now">додано щойно</span>
+              <div class="link-meta">
+                <span class="category-flag" data-cat="articles"><span class="vh">Категорія: </span>Статті й ресурси</span>
+                <span class="date-label" data-when="now">додано щойно</span>
               </div>
-              <p class="card-state" role="status">Зберігаємо категорію…</p> <!-- flows.md, R3: saveCat -->
+              <p class="status-badge" role="status">Зберігаємо категорію…</p> <!-- flows.md, R3: saveCat -->
             </div>
-            <button type="button" aria-label="Змінити посилання «linkedin.com»" disabled>⋯</button> <!-- поки зберігаємо, шар не відкриваємо -->
+            <button class="button button--icon button--more" type="button" aria-label="Змінити посилання «linkedin.com»" disabled>⋯</button> <!-- поки зберігаємо, шар не відкриваємо -->
           </article>
         </li>
         <li>
-          <article>
-            <img class="wf-icon" src="favicons/imdb.com.png" alt="" width="24" height="24">
-            <div class="card-text">
+          <article class="link-card">
+            <img class="site-icon" src="favicons/imdb.com.png" alt="">
+            <div class="link-card__text">
               <h3><a href="https://www.imdb.com/title/tt0816692" target="_blank" rel="noopener">Interstellar (2014) — IMDb</a></h3>
-              <div class="meta">
+              <div class="link-meta">
                 <span>imdb.com</span>
-                <span class="cat" data-cat="films"><span class="vh">Категорія: </span>Фільми й серіали</span>
-                <span>додано сьогодні</span>
-                <ul class="tags" aria-label="Теги">
-                  <li><a class="wf-chip" href="search-loading.html#teh">на вихідні</a></li>
+                <span class="category-flag" data-cat="films"><span class="vh">Категорія: </span>Фільми й серіали</span>
+                <span class="date-label">додано сьогодні</span>
+                <ul class="tag-list" aria-label="Теги">
+                  <li><a class="tag-pill" href="search-loading.html#teh">на вихідні</a></li>
                 </ul>
               </div>
             </div>
-            <a class="wf-btn" href="link.html" aria-label="Змінити посилання «Interstellar (2014) — IMDb»">⋯</a>
+            <a class="button button--icon button--more" href="link.html" aria-label="Змінити посилання «Interstellar (2014) — IMDb»">⋯</a>
           </article>
         </li>
         <li>
-          <article>
-            <img class="wf-icon" src="favicons/rozetka.com.ua.png" alt="" width="24" height="24">
-            <div class="card-text">
+          <article class="link-card">
+            <img class="site-icon" src="favicons/rozetka.com.ua.png" alt="">
+            <div class="link-card__text">
               <h3><a href="https://rozetka.com.ua/ua/ryukzak-turystychnyi-40l" target="_blank" rel="noopener">Рюкзак туристичний 40 л</a></h3>
-              <div class="meta">
+              <div class="link-meta">
                 <span>rozetka.com.ua</span>
-                <span class="cat" data-cat="shop"><span class="vh">Категорія: </span>Покупки</span>
-                <span>додано сьогодні</span>
-                <ul class="tags" aria-label="Теги">
-                  <li><a class="wf-chip" href="search-loading.html#teh">карпати</a></li>
+                <span class="category-flag" data-cat="shop"><span class="vh">Категорія: </span>Покупки</span>
+                <span class="date-label">додано сьогодні</span>
+                <ul class="tag-list" aria-label="Теги">
+                  <li><a class="tag-pill" href="search-loading.html#teh">карпати</a></li>
                 </ul>
               </div>
             </div>
-            <a class="wf-btn" href="link.html" aria-label="Змінити посилання «Рюкзак туристичний 40 л»">⋯</a>
+            <a class="button button--icon button--more" href="link.html" aria-label="Змінити посилання «Рюкзак туристичний 40 л»">⋯</a>
           </article>
         </li>
       </ol>

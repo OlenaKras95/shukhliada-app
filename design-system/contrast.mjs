@@ -90,6 +90,12 @@ const PAIRS = [
   ['color-cat-shop', 'color-surface', 'Прапорець «Покупки»', UI],
   ['color-cat-other', 'color-surface', 'Прапорець «Інше»', UI],
   ['color-cat-courses', 'color-bg', 'Найслабший прапорець — «Курси» на столі', UI],
+  ['status-link-saving-fg', 'color-bg', 'Статус процесу на столі: «Готуємо архів…», «Завантажуємо Шухляду…»', TEXT],
+  ['status-link-saving-fg', 'color-surface', 'Статус процесу на аркуші', TEXT],
+  ['status-link-saved-fg', 'color-bg', 'Позначка «зроблено» на столі: «Архів уже забрано»', TEXT],
+  ['status-link-saved-fg', 'color-surface', 'Позначка «зроблено» й «Збережено» на аркуші', TEXT],
+  ['color-border-field', 'color-surface', 'Доріжка вимкненого перемикача «Вже переглянуто»', UI],
+  ['color-surface', 'color-accent', 'Повзунок увімкненого перемикача', UI],
 ];
 
 const fmt = n => n.toFixed(2).replace('.', ',');

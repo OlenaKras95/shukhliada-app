@@ -5,7 +5,7 @@
   Розвилка «Вхід вдався?» — в обидва боки, анотацією «Далі за flow»; для «Поділитися» — своя гілка помилки зі «Скопіювати посилання».
   «Скасувати» — вихід, якщо людина передумала чи закрила вікно Google: назад до кнопки входу.
   «Вхід» — службовий екран без job, вхідна умова для всіх (sitemap.md, «Трасування»). Стоїть до навігації: шапка лише з назвою,
-  без поля пошуку, бургера й сайдбара (_conventions.md, розділ 3); сітка в одну колонку — login.css.
+  без поля пошуку, бургера й сайдбара (_conventions.md, розділ 3); сітка в одну колонку — рамка без nav (_frame.css, «рамка без навігації»).
   Порожнього стану немає («—» у sitemap.md): це форма входу, даних до входу немає. login-empty.html не робимо.
   Тексти переглянуто PM 2026-11-25; ключі — у microcopy.md, екран `login`.
 -->
@@ -14,10 +14,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Вхід · завантаження · вайрфрейм</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap"> <!-- шрифти напряму «Закладки» -->
+  <link rel="stylesheet" href="../design-system/tokens.css"> <!-- значення напряму «Закладки»: лише звідси -->
+  <link rel="icon" href="../design-system/logo-square.png" type="image/png"> <!-- квадратна версія знака для вкладки (DESIGN.md, рядок «Знак у шапці») -->
   <link rel="stylesheet" href="_frame.css">
-  <link rel="stylesheet" href="login.css"> <!-- розкладка екрана, спільна зі сторінками станів -->
+  <link rel="stylesheet" href="../design-system/kit.css"> <!-- вигляд компонентів — кіт; каркас і рамка — _frame.css -->
 </head>
-<body>
+<body data-direction="zakladky" data-kit> <!-- напрям «Закладки» (DESIGN.md); data-kit — сторінка на кіті design-system/kit.css: сірий вигляд каркаса (_frame.css) її не чіпає -->
 
 <!-- Стани екрана — інструмент перегляду вайрфрейму, поза рамкою (_conventions.md, розділ 7) -->
 <nav class="wf-states" aria-label="Стани екрана «Вхід»">
@@ -29,6 +34,15 @@
     <li><a href="login-success.html">Успіх</a></li>
   </ul>
 </nav>
+<!-- Варіанти — вкладки без JS: якір і :target (_conventions.md, розділ 7) -->
+<nav class="wf-tabs" aria-label="Варіанти: Вхід · завантаження">
+  <p>Вхід · завантаження — варіанти:</p>
+  <ul>
+    <li><a href="#vkhodymo">входимо</a></li>
+    <li><a href="#podilytysia">після «Поділитися» · Android</a></li>
+  </ul>
+</nav>
+
 
 <!-- Примітка до вайрфрейму — над рамкою, поза нею: переходи за flow і зони з головною дією (_conventions.md, «Примітка над рамкою»).
      Блок варіанта видно разом з його вкладкою -->
@@ -42,23 +56,48 @@
 <div class="device">
 
   <!-- Шапка «Входу» — лише назва: шукати ще нічого, і пунктів навігації до входу немає (_conventions.md, розділ 3).
-       Без бургера й сайдбара; сітка рамки в одну колонку — login.css -->
-  <header>
-    <p class="wf-brand">Шухляда</p>
+       Без бургера й сайдбара; сітка рамки в одну колонку — рамка без nav (_frame.css, «рамка без навігації»). Шапка — AppHeader --compact з вітрини -->
+  <header class="app-header app-header--compact">
+    <p class="logo-mark">Шухляда</p>
   </header>
 
   <main>
+    <div class="wf-variant" id="vkhodymo">
     <div class="login-box">
-      <h1>Вхід</h1>
-      <p class="login-lead">Усе корисне — в одному місці: збережи за мить, знайди, коли знадобиться. <!-- бриф §1 --></p>
+      <div class="page-header page-header--stacked">
+        <h1>Вхід у Шухляду</h1>
+        <p>Усе корисне — в одному місці: збережи за мить, знайди, коли знадобиться. <!-- бриф §1 --></p>
+      </div>
       <section class="wf-zone" aria-labelledby="login-title-1">
         <h2 id="login-title-1" class="vh">Увійти в Шухляду</h2>
-        <button type="button" class="login-google" disabled aria-describedby="login-busy">Увійти через Google</button>
-        <p class="wf-hint" id="login-busy" role="status">Входимо через Google… <!-- flows.md, Main: loadLogin --></p>
-        <div class="wf-actions">
-          <a class="wf-btn" href="login.html">Скасувати</a> <!-- передумали чи закрили вікно Google — назад до кнопки входу (flows.md, Main) -->
+        <button type="button" class="button login-box__google" disabled aria-describedby="login-busy">Увійти через Google</button>
+        <p class="hint hint--busy" id="login-busy" role="status">Входимо через Google… <!-- flows.md, Main: loadLogin --></p>
+        <div class="action-row">
+          <a class="button button--link" href="login.html">Скасувати</a> <!-- передумали чи закрили вікно Google — назад до кнопки входу (flows.md, Main) -->
         </div>
       </section>
+    </div>
+    </div>
+    <div class="wf-variant" id="podilytysia">
+    <div class="login-box">
+      <div class="page-header page-header--stacked">
+        <h1>Вхід у Шухляду</h1>
+        <p>Усе корисне — в одному місці: збережи за мить, знайди, коли знадобиться. <!-- бриф §1 --></p>
+      </div>
+      <section class="wf-zone" aria-labelledby="login-title-2">
+        <h2 id="login-title-2" class="vh">Увійти в Шухляду</h2>
+        <aside class="notice notice--link" role="status">
+          <p><b>Посилання чекає</b></p>
+          <p><b>meetup.com</b> — збережемо в Шухляді, щойно увійдеш.</p>
+          <div class="action-row"><button class="button" type="button">Скопіювати посилання</button></div> <!-- login.share.copy -->
+        </aside>
+        <button type="button" class="button login-box__google" disabled aria-describedby="login-busy-2">Увійти через Google</button>
+        <p class="hint hint--busy" id="login-busy-2" role="status">Входимо через Google… <!-- flows.md, Main: loadLogin --></p>
+        <div class="action-row">
+          <a class="button button--link" href="login.html">Скасувати</a> <!-- передумали чи закрили вікно Google — назад до кнопки входу (flows.md, Main) -->
+        </div>
+      </section>
+    </div>
     </div>
   </main>
 

@@ -4,14 +4,33 @@
  * Фокус не виходить з відкритого меню: решта сторінки — inert. Закрили — фокус на бургер.
  * Ширина телефона — та сама, що в _frame.css.
  */
+// Телефон: позначка data-phone на <body> — на всіх сторінках, і без меню («Вхід»). Кіт бере телефонний вигляд з неї (брейкпоінти — урок 10)
+(() => {
+  const phone = matchMedia('(max-width: 720px)');
+  const set = () => {
+    document.body.toggleAttribute('data-phone', phone.matches);
+    // фільтри «Пошуку»: на телефоні згорнуто за кнопкою «Фільтри», на комп'ютері розгорнуто (рішення PM 2026-12-15)
+    document.querySelectorAll('.search-filters-toggle').forEach((d) => { d.open = !phone.matches; });
+  };
+  phone.addEventListener('change', set);
+  set();
+})();
+
+// «До поля вставки»: фокус у поле без зміни адреси — у вайрфреймі якір у адресі перемкнув би варіант стану
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('.skip-link');
+  const field = a && document.querySelector(a.getAttribute('href'));
+  if (field) { e.preventDefault(); field.focus(); }
+});
+
 (() => {
   const device = document.querySelector('.device');
-  const burger = device && device.querySelector('.wf-burger');
+  const burger = device && device.querySelector('.wf-burger, .mobile-nav__open'); // сірі сторінки — класи каркаса, сторінки на кіті — класи кіта
   const nav = device && device.querySelector(':scope > nav');
   if (!burger || !nav) return;
 
-  const scrim = device.querySelector(':scope > .wf-scrim');
-  const closeBtn = nav.querySelector('.wf-menu-close');
+  const scrim = device.querySelector(':scope > .wf-scrim, :scope > .mobile-nav__scrim');
+  const closeBtn = nav.querySelector('.wf-menu-close, .mobile-nav__close');
   const phone = matchMedia('(max-width: 720px)');
   let outside = [];
 
@@ -61,7 +80,16 @@
   // повернули телефон чи розширили вікно до десктопа — сайдбар знову звичайний
   phone.addEventListener('change', () => {
     if (!phone.matches && isOpen()) close({ focusBurger: false });
+    setPhone();
   });
+
+  // Сторінки на кіті: телефонний вигляд шапки й сайдбара — модифікатори кіта; ширину телефона знає лише каркас
+  const header = device.querySelector(':scope > .app-header');
+  function setPhone() {
+    if (header) header.classList.toggle('app-header--phone', phone.matches);
+    if (nav.classList.contains('sidebar')) nav.classList.toggle('sidebar--phone', phone.matches);
+  }
+  setPhone();
 })();
 
 // Підказки клавіш на Mac — ⌘ замість Ctrl (рішення PM 2026-12-04): «Ctrl+K» → «⌘K», «Ctrl+V» → «⌘V».
@@ -79,7 +107,61 @@
 /* Зріз: ширина підпису місяця — за кількістю посилань у ньому (data-count, _conventions.md §10).
    Кількість — дані, тож у розмітці лише число, а ширину рахує скрипт (рішення PM 2026-12-04) */
 (function () {
-  document.querySelectorAll('.edge-months [data-count]').forEach(function (el) {
+  document.querySelectorAll('.edge-months [data-count], .spine__months [data-count]').forEach(function (el) {
     el.style.flexGrow = el.getAttribute('data-count');
   });
+})();
+
+/* Вкладки варіантів і примітка над рамкою: відкритий варіант — за якорем, без якоря — перший (_conventions.md, розділ 7).
+   Скрипт позначає відкриту вкладку й блок примітки, а сайдбару сторінки на кіті ставить стан з data-sidebar варіанта — кожне слово стає
+   модифікатором кіта sidebar--<слово>: «loading» — кількості й теги ще не прийшли, «no-data» — Шухляду не завантажено,
+   «no-tags» — тегів ще немає, «empty» — Шухляда порожня. data-sidebar-zero — кількості, яких у варіанті ще немає:
+   «categories:7» (7-й рядок категорій), «tags:4», «all» — показуємо «0», на інших вкладках повертаємо справжні.
+   Так на екрані немає вбудованих стилів для кожного якоря */
+(function () {
+  var variants = Array.prototype.slice.call(document.querySelectorAll('main > .wf-variant, .wf-layer > .wf-variant'));
+  if (!variants.length) return;
+  var nav = document.querySelector('.device > nav.sidebar');
+  function sync() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var active = variants.filter(function (v) { return v.id === id; })[0] || variants[0];
+    document.querySelectorAll('.wf-tabs a').forEach(function (a) {
+      if (a.getAttribute('href') === '#' + active.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    document.querySelectorAll('.wf-note__variant').forEach(function (n) { n.classList.toggle('is-current', n.getAttribute('data-variant') === active.id); });
+    if (nav) syncSidebar(nav, active);
+    // «До поля вставки» веде в поле вставки відкритого варіанта
+    var skip = document.querySelector('.skip-link'); var field = active.querySelector('.paste-field input');
+    if (skip && field) skip.setAttribute('href', '#' + field.id);
+    // data-inert-chrome: поки йде незворотна дія, шапка й сайдбар недоступні й приглушені (_frame.css, «варіанти, що змінюють рамку»)
+    var chrome = active.hasAttribute('data-inert-chrome');
+    var device = document.querySelector('.device');
+    if (device) {
+      device.classList.toggle('wf-chrome-inert', chrome);
+      device.querySelectorAll(':scope > header, :scope > nav').forEach(function (el) { el.inert = chrome; });
+    }
+  }
+  function syncSidebar(nav, active) {
+    var states = (active.getAttribute('data-sidebar') || '').split(/\s+/).filter(Boolean);
+    Array.prototype.slice.call(nav.classList).forEach(function (c) {
+      if (/^sidebar--/.test(c) && c !== 'sidebar--phone') nav.classList.remove(c);
+    });
+    states.forEach(function (st) { nav.classList.add('sidebar--' + st); });
+    var zero = (active.getAttribute('data-sidebar-zero') || '').split(/\s+/);
+    var add = (active.getAttribute('data-sidebar-add') || '').split(/\s+/); // щойно додане посилання вже в кількостях: «categories:5» — +1 у 5-му рядку
+    nav.querySelectorAll('.sidebar-group').forEach(function (group) {
+      var key = group.classList.contains('sidebar-group--categories') ? 'categories' : 'tags';
+      group.querySelectorAll('li').forEach(function (li, i) {
+        var count = li.querySelector('.count');
+        if (!count) return;
+        if (!count.hasAttribute('data-value')) count.setAttribute('data-value', count.textContent); // справжня кількість — щоб повернути на іншій вкладці
+        var real = count.getAttribute('data-value');
+        if (zero.indexOf('all') > -1 || zero.indexOf(key + ':' + (i + 1)) > -1) count.textContent = '0';
+        else if (add.indexOf(key + ':' + (i + 1)) > -1) count.textContent = String(Number(real) + 1);
+        else count.textContent = real;
+      });
+    });
+  }
+  sync();
+  window.addEventListener('hashchange', sync);
 })();

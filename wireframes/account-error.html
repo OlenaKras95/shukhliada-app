@@ -21,24 +21,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Акаунт · помилка · вайрфрейм</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap"> <!-- шрифти напряму «Закладки» -->
+  <link rel="stylesheet" href="../design-system/tokens.css"> <!-- значення напряму «Закладки»: лише звідси -->
+  <link rel="icon" href="../design-system/logo-square.png" type="image/png"> <!-- квадратна версія знака для вкладки (DESIGN.md, рядок «Знак у шапці») -->
   <link rel="stylesheet" href="_frame.css">
-  <link rel="stylesheet" href="account.css"> <!-- розкладка екрана, спільна зі сторінками станів -->
-  <style>
-    /* відкрита вкладка — для кожного якоря */
-    body:has(#eksport:target) .wf-tabs a[href="#eksport"],
-    body:has(#arkhiv-ne-zabrano:target) .wf-tabs a[href="#arkhiv-ne-zabrano"],
-    body:has(#vykhid-vsiudy:target) .wf-tabs a[href="#vykhid-vsiudy"],
-    body:has(#bez-merezhi:target) .wf-tabs a[href="#bez-merezhi"],
-    body:has(#vydalennia:target) .wf-tabs a[href="#vydalennia"] { border-color: var(--wf-text); font-weight: 600; }
-    /* примітка над рамкою: блок відкритого варіанта */
-    body:has(#eksport:target) .wf-note__variant[data-variant="eksport"],
-    body:has(#arkhiv-ne-zabrano:target) .wf-note__variant[data-variant="arkhiv-ne-zabrano"],
-    body:has(#vykhid-vsiudy:target) .wf-note__variant[data-variant="vykhid-vsiudy"],
-    body:has(#bez-merezhi:target) .wf-note__variant[data-variant="bez-merezhi"],
-    body:has(#vydalennia:target) .wf-note__variant[data-variant="vydalennia"] { display: block; }
-  </style>
+  <link rel="stylesheet" href="../design-system/kit.css"> <!-- вигляд компонентів — кіт; каркас і рамка — _frame.css -->
 </head>
-<body>
+<body data-direction="zakladky" data-kit> <!-- напрям «Закладки» (DESIGN.md); data-kit — сторінка на кіті design-system/kit.css: сірий вигляд каркаса (_frame.css) її не чіпає -->
 
 <!-- Стани екрана — інструмент перегляду вайрфрейму, поза рамкою (_conventions.md, розділ 7) -->
 <nav class="wf-states" aria-label="Стани екрана «Акаунт»">
@@ -114,50 +105,50 @@
 <div class="device">
 
   <!-- Шапка — звичайний компонент, однаковий на кожному екрані: назва продукту й пошук (_conventions.md, розділ 3) -->
-  <header>
+  <header class="app-header">
     <!-- Лише на телефоні: відкриває той самий сайдбар меню (_frame.js). Пошук — не в меню, а нижче в шапці -->
-    <button type="button" class="wf-burger" aria-controls="menu" aria-expanded="false">Меню</button>
-    <p class="wf-brand">Шухляда</p>
+    <button type="button" class="mobile-nav__open" aria-controls="menu" aria-expanded="false">Меню</button>
+    <p class="logo-mark">Шухляда</p>
     <!-- Єдиний вхід у пошук. Дотик чи Ctrl+K / / відкриває шар «Пошук» (search.html) — етап 3; у вайрфреймі Enter веде в «шукаємо» (search-loading.html) -->
-    <form role="search" action="search-loading.html#shukaiemo" class="wf-search">
+    <form role="search" action="search-loading.html#shukaiemo" class="search-field">
       <label for="q" class="vh">Шукати в Шухляді</label>
       <input id="q" name="q" type="search" autocomplete="off"
              placeholder="Шукай — знайдемо й з одруківкою"> <!-- бриф §3.4. Короткий, щоб влазив на телефоні від 360px; «інша форма слова» не влізла -->
-      <kbd>Ctrl+K</kbd>
+      <kbd class="kbd">Ctrl+K</kbd>
     </form>
   </header>
 
   <!-- Глобальна навігація — звичайний компонент (sitemap.md, «Навігація»). Поточний — aria-current.
        Категорії й теги — не пункти, а входи в шар «Пошук» з фільтром -->
-  <nav id="menu" aria-label="Розділи Шухляди">
-    <button type="button" class="wf-menu-close" aria-label="Закрити меню">×</button> <!-- лише на телефоні -->
+  <nav class="sidebar" id="menu" aria-label="Розділи Шухляди">
+    <button type="button" class="mobile-nav__close" aria-label="Закрити меню">×</button> <!-- лише на телефоні -->
     <ul>
       <li><a href="drawer.html">Моя Шухляда</a></li>
     </ul>
 
     <!-- Розкривні списки без JS: details/summary. Категорії розгорнуто: E3 «порядок» — видно одразу, інших входів на екрані немає -->
-    <details class="wf-group" open>
+    <details class="sidebar-group sidebar-group--categories" open>
       <summary>Категорії</summary>
       <ul>
-        <li><a href="search-loading.html#katehoriia"><span>Фільми й серіали</span> <span>12</span></a></li>
-        <li><a href="search-loading.html#katehoriia"><span>Місця</span> <span>7</span></a></li>
-        <li><a href="search-loading.html#katehoriia"><span>Статті й ресурси</span> <span>13</span></a></li>
-        <li><a href="search-loading.html#katehoriia"><span>Документи</span> <span>4</span></a></li>
-        <li><a href="search-loading.html#katehoriia"><span>Події</span> <span>3</span></a></li>
-        <li><a href="search-loading.html#katehoriia"><span>Курси</span> <span>5</span></a></li>
-        <li><a href="search-loading.html#katehoriia"><span>Покупки</span> <span>2</span></a></li>
-        <li><a href="search-loading.html#katehoriia"><span>Інше</span> <span>2</span></a></li>
+        <li><a href="search-loading.html#katehoriia"><span>Фільми й серіали</span> <span class="count count--table">12</span></a></li>
+        <li><a href="search-loading.html#katehoriia"><span>Місця</span> <span class="count count--table">7</span></a></li>
+        <li><a href="search-loading.html#katehoriia"><span>Статті й ресурси</span> <span class="count count--table">13</span></a></li>
+        <li><a href="search-loading.html#katehoriia"><span>Документи</span> <span class="count count--table">4</span></a></li>
+        <li><a href="search-loading.html#katehoriia"><span>Події</span> <span class="count count--table">3</span></a></li>
+        <li><a href="search-loading.html#katehoriia"><span>Курси</span> <span class="count count--table">5</span></a></li>
+        <li><a href="search-loading.html#katehoriia"><span>Покупки</span> <span class="count count--table">2</span></a></li>
+        <li><a href="search-loading.html#katehoriia"><span>Інше</span> <span class="count count--table">2</span></a></li>
       </ul>
     </details>
     <!-- Теги розгорнуто: інакше в них входу немає, крім чипа на картці. Порядок — за абеткою -->
-    <details class="wf-group" open>
+    <details class="sidebar-group" open>
       <summary>Теги</summary>
       <ul>
-        <li><a href="search-loading.html#teh"><span>дизайн</span> <span>8</span></a></li>
-        <li><a href="search-loading.html#teh"><span>карпати</span> <span>6</span></a></li>
-        <li><a href="search-loading.html#teh"><span>київ</span> <span>5</span></a></li>
-        <li><a href="search-loading.html#teh"><span>на вихідні</span> <span>4</span></a></li>
-        <li><a href="search-loading.html#teh"><span>робота</span> <span>3</span></a></li>
+        <li><a href="search-loading.html#teh"><span class="tag-pill">дизайн</span> <span class="count count--table">8</span></a></li>
+        <li><a href="search-loading.html#teh"><span class="tag-pill">карпати</span> <span class="count count--table">6</span></a></li>
+        <li><a href="search-loading.html#teh"><span class="tag-pill">київ</span> <span class="count count--table">5</span></a></li>
+        <li><a href="search-loading.html#teh"><span class="tag-pill">на вихідні</span> <span class="count count--table">4</span></a></li>
+        <li><a href="search-loading.html#teh"><span class="tag-pill">робота</span> <span class="count count--table">3</span></a></li>
       </ul>
     </details>
 
@@ -168,29 +159,29 @@
       </ul>
     </footer>
   </nav>
-  <div class="wf-scrim" aria-hidden="true"></div> <!-- затемнення під відкритим меню; дотик закриває -->
+  <div class="mobile-nav__scrim" aria-hidden="true"></div> <!-- затемнення під відкритим меню; дотик закриває -->
 
   <main>
     <!-- Варіант «експорт: не вдалося» -->
     <div class="wf-variant" id="eksport">
 
-    <div class="account-head">
+    <div class="page-header">
       <h1>Акаунт</h1>
       <p>Саша Коваленко · sasha.kovalenko.demo@gmail.com · вхід через Google</p> <!-- ім'я й пошта вигадані, не дані реальної людини (_conventions.md, розділ 5) -->
     </div>
 
     <!-- Зона 1. Архів — головна, нагорі (E2): видно, що архів можна забрати, і з чим звірити файл -->
-    <section class="wf-zone" aria-labelledby="export-title-1">
+    <section class="wf-zone account-zone" aria-labelledby="export-title-1">
       <h2 id="export-title-1">Забрати архів</h2>
-      <p class="account-lead">Уся Шухляда в одному архіві. Забрати можна будь-коли — і перед тим, як піти. <!-- бриф §3.5 --></p>
+      <p class="account-zone__lead">Уся Шухляда в одному архіві. Забрати можна будь-коли — і перед тим, як піти. <!-- бриф §3.5 --></p>
       <dl class="export-facts">
-        <dt>В архіві</dt>
-        <dd>48 посилань — уся Шухляда</dd>
+        <dt>У файл піде</dt>
+        <dd class="count count--inherit">48 посилань — уся Шухляда</dd>
         <dt>Формат</dt>
         <dd>таблиця CSV — для Google Sheets чи Excel</dd> <!-- бриф §3.5 -->
         <dt>Колонки</dt>
         <dd>
-          <ul class="export-cols" aria-label="Колонки в архіві">
+          <ul class="export-facts__cols" aria-label="Колонки в архіві">
             <li>адреса</li>
             <li>назва</li>
             <li>опис</li>
@@ -203,38 +194,38 @@
           </ul>
         </dd>
       </dl>
-      <div class="wf-status wf-status--error" role="alert">
+      <div class="notice notice--error" role="alert">
         <p><b>Не вдалося підготувати архів</b></p> <!-- flows.md, E2: errExp -->
         <p>Шухляда на місці — нічого не загубилося. Спробуй ще раз.</p>
-        <div class="wf-actions">
-          <a class="wf-btn wf-primary" href="account-loading.html#eksport">Спробувати ще</a>
-          <a href="mailto:help-shukhliada@gmail.com">Не минає? Напиши нам на пошту</a> <!-- допомога — пошта (рішення PM 2026-11-25) -->
+        <div class="action-row">
+          <a class="button button--primary" href="account-loading.html#eksport">Спробувати ще</a>
+          <a class="button button--link" href="mailto:help-shukhliada@gmail.com">Не минає? Напиши нам на пошту</a> <!-- допомога — пошта (рішення PM 2026-11-25) -->
         </div>
+        <img class="notice__illustration" loading="lazy" src="../visuals/account-error--bundle-string-undone.png" alt=""> <!-- ілюстрація «не вдалося» — visuals/README.md -->
       </div>
-      <p class="wf-hint">Не відкривається в Excel? Відкрий у Google Sheets.</p> <!-- рішення PM 2026-11-22, бриф §3.5 -->
     </section>
 
     <!-- Зона 2. Вихід — службові дії, без job (sitemap.md, «Трасування»): окремо від архіву, щоб не заступали його -->
-    <section class="wf-zone" aria-labelledby="out-title-1">
+    <section class="wf-zone account-zone" aria-labelledby="out-title-1">
       <h2 id="out-title-1">Вийти з Шухляди</h2>
       <ul class="account-rows">
         <li>
-          <a class="wf-btn" href="login.html#pislia-vykhodu">Вийти</a> <!-- на самому пристрої, без мережі: ні завантаження, ні помилки (рішення PM 2026-11-24) -->
-          <p class="wf-hint">Лише на цьому пристрої. Усе збережене лишається в Шухляді. <!-- бриф §3.5 --></p>
+          <a class="button" href="login.html#pislia-vykhodu">Вийти</a> <!-- на самому пристрої, без мережі: ні завантаження, ні помилки (рішення PM 2026-11-24) -->
+          <p class="hint">Лише на цьому пристрої. Усе збережене лишається в Шухляді. <!-- бриф §3.5 --></p>
         </li>
         <li>
-          <a href="account-loading.html#vykhid-vsiudy">Вийти на всіх пристроях</a> <!-- другорядна: посиланням, не кнопкою -->
-          <p class="wf-hint">Якщо Шухляда лишилася відкритою на чужому чи робочому комп'ютері. Тут теж доведеться увійти знову, а на інших пристроях вхід закриється не одразу. <!-- рішення PM 2026-11-24 --></p>
+          <a class="button button--link" href="account-loading.html#vykhid-vsiudy">Вийти на всіх пристроях</a> <!-- другорядна: посиланням, не кнопкою -->
+          <p class="hint">Якщо Шухляда лишилася відкритою на чужому чи робочому комп'ютері. Тут теж доведеться увійти знову, а на інших пристроях вхід закриється не одразу. <!-- рішення PM 2026-11-24 --></p>
         </li>
       </ul>
     </section>
 
-    <!-- Зона 3. Видалити акаунт — окремо внизу, відділено: небезпечна й остаточна дія. Видно формою — товстою рамкою -->
-    <section class="wf-zone account-danger" aria-labelledby="del-title-1">
+    <!-- Зона 3. Видалити акаунт — окремо внизу, відділено: небезпечна й остаточна дія. Видно кошиком на кнопці й лінією над зоною -->
+    <section class="wf-zone account-zone--danger account-zone" aria-labelledby="del-title-1">
       <h2 id="del-title-1">Видалити акаунт</h2>
-      <p class="account-lead">Акаунт зникне назавжди разом з усіма посиланнями, тегами й запам'ятованими категоріями сайтів. Перед цим запропонуємо забрати архів. <!-- бриф §3.5 --></p>
-      <div class="wf-actions">
-        <a class="wf-btn account-danger-btn" href="account.html#propozytsiia">Видалити акаунт</a>
+      <p class="account-zone__lead">Акаунт зникне назавжди разом з усіма посиланнями, тегами й запам'ятованими категоріями сайтів. Перед цим запропонуємо забрати архів. <!-- бриф §3.5 --></p>
+      <div class="action-row">
+        <a class="button button--delete" href="account.html#propozytsiia">Видалити акаунт</a>
       </div>
     </section>
     </div>
@@ -242,23 +233,23 @@
     <!-- Варіант «перед видаленням: архів не забрано» -->
     <div class="wf-variant" id="arkhiv-ne-zabrano">
 
-    <div class="account-head">
+    <div class="page-header">
       <h1>Акаунт</h1>
       <p>Саша Коваленко · sasha.kovalenko.demo@gmail.com · вхід через Google</p> <!-- ім'я й пошта вигадані, не дані реальної людини (_conventions.md, розділ 5) -->
     </div>
 
     <!-- Зона 1. Архів — головна, нагорі (E2): видно, що архів можна забрати, і з чим звірити файл -->
-    <section class="wf-zone" aria-labelledby="export-title-2">
+    <section class="wf-zone account-zone" aria-labelledby="export-title-2">
       <h2 id="export-title-2">Забрати архів</h2>
-      <p class="account-lead">Уся Шухляда в одному архіві. Забрати можна будь-коли — і перед тим, як піти. <!-- бриф §3.5 --></p>
+      <p class="account-zone__lead">Уся Шухляда в одному архіві. Забрати можна будь-коли — і перед тим, як піти. <!-- бриф §3.5 --></p>
       <dl class="export-facts">
-        <dt>В архіві</dt>
-        <dd>48 посилань — уся Шухляда</dd>
+        <dt>У файл піде</dt>
+        <dd class="count count--inherit">48 посилань — уся Шухляда</dd>
         <dt>Формат</dt>
         <dd>таблиця CSV — для Google Sheets чи Excel</dd> <!-- бриф §3.5 -->
         <dt>Колонки</dt>
         <dd>
-          <ul class="export-cols" aria-label="Колонки в архіві">
+          <ul class="export-facts__cols" aria-label="Колонки в архіві">
             <li>адреса</li>
             <li>назва</li>
             <li>опис</li>
@@ -271,38 +262,39 @@
           </ul>
         </dd>
       </dl>
-      <div class="wf-actions">
-        <a class="wf-btn" href="account-loading.html#eksport">Забрати архів</a>
+      <div class="action-row">
+        <a class="button" href="account-loading.html#eksport">Забрати архів</a>
       </div>
-      <p class="wf-hint">Не відкривається в Excel? Відкрий у Google Sheets.</p> <!-- рішення PM 2026-11-22, бриф §3.5 -->
+      <p class="hint">Не відкривається в Excel? Відкрий у Google Sheets.</p> <!-- рішення PM 2026-11-22, бриф §3.5 -->
     </section>
 
     <!-- Зона 2. Вихід — службові дії, без job (sitemap.md, «Трасування»): окремо від архіву, щоб не заступали його -->
-    <section class="wf-zone" aria-labelledby="out-title-2">
+    <section class="wf-zone account-zone" aria-labelledby="out-title-2">
       <h2 id="out-title-2">Вийти з Шухляди</h2>
       <ul class="account-rows">
         <li>
-          <a class="wf-btn" href="login.html#pislia-vykhodu">Вийти</a> <!-- на самому пристрої, без мережі: ні завантаження, ні помилки (рішення PM 2026-11-24) -->
-          <p class="wf-hint">Лише на цьому пристрої. Усе збережене лишається в Шухляді. <!-- бриф §3.5 --></p>
+          <a class="button" href="login.html#pislia-vykhodu">Вийти</a> <!-- на самому пристрої, без мережі: ні завантаження, ні помилки (рішення PM 2026-11-24) -->
+          <p class="hint">Лише на цьому пристрої. Усе збережене лишається в Шухляді. <!-- бриф §3.5 --></p>
         </li>
         <li>
-          <a href="account-loading.html#vykhid-vsiudy">Вийти на всіх пристроях</a> <!-- другорядна: посиланням, не кнопкою -->
-          <p class="wf-hint">Якщо Шухляда лишилася відкритою на чужому чи робочому комп'ютері. Тут теж доведеться увійти знову, а на інших пристроях вхід закриється не одразу. <!-- рішення PM 2026-11-24 --></p>
+          <a class="button button--link" href="account-loading.html#vykhid-vsiudy">Вийти на всіх пристроях</a> <!-- другорядна: посиланням, не кнопкою -->
+          <p class="hint">Якщо Шухляда лишилася відкритою на чужому чи робочому комп'ютері. Тут теж доведеться увійти знову, а на інших пристроях вхід закриється не одразу. <!-- рішення PM 2026-11-24 --></p>
         </li>
       </ul>
     </section>
 
-    <!-- Зона 3. Видалити акаунт — окремо внизу, відділено: небезпечна й остаточна дія. Видно формою — товстою рамкою -->
-    <section class="wf-zone account-danger" aria-labelledby="del-title-2">
+    <!-- Зона 3. Видалити акаунт — окремо внизу, відділено: небезпечна й остаточна дія. Видно кошиком на кнопці й лінією над зоною -->
+    <section class="wf-zone account-zone--danger account-zone" aria-labelledby="del-title-2">
       <h2 id="del-title-2">Видалити акаунт</h2>
-      <div class="wf-status wf-status--error" role="alert">
+      <div class="notice notice--error" role="alert">
         <p><b>Архів не забрано</b></p> <!-- flows.md, E2: noArch -->
         <p>Архів не вдалося підготувати, тож посилання поки лише в Шухляді. Можна повернутися й спробувати пізніше — або видалити акаунт без архіву.</p>
-        <div class="wf-actions">
-          <a class="wf-btn wf-primary" href="account.html">Повернутися до «Акаунта»</a>
-          <a class="wf-btn account-danger-btn" href="account.html#nazavzhdy">Видалити без архіву</a>
-          <a href="mailto:help-shukhliada@gmail.com">Не минає? Напиши нам на пошту</a> <!-- допомога — пошта (рішення PM 2026-11-25) -->
+        <div class="action-row">
+          <a class="button button--primary" href="account.html">Не видаляти</a>
+          <a class="button button--delete" href="account.html#nazavzhdy">Видалити без архіву</a>
+          <a class="button button--link" href="mailto:help-shukhliada@gmail.com">Не минає? Напиши нам на пошту</a> <!-- допомога — пошта (рішення PM 2026-11-25) -->
         </div>
+        <img class="notice__illustration" loading="lazy" src="../visuals/account-error--bundle-string-undone.png" alt=""> <!-- ілюстрація «не вдалося» — visuals/README.md -->
       </div>
     </section>
     </div>
@@ -310,23 +302,23 @@
     <!-- Варіант «не вдалося вийти на всіх пристроях» -->
     <div class="wf-variant" id="vykhid-vsiudy">
 
-    <div class="account-head">
+    <div class="page-header">
       <h1>Акаунт</h1>
       <p>Саша Коваленко · sasha.kovalenko.demo@gmail.com · вхід через Google</p> <!-- ім'я й пошта вигадані, не дані реальної людини (_conventions.md, розділ 5) -->
     </div>
 
     <!-- Зона 1. Архів — головна, нагорі (E2): видно, що архів можна забрати, і з чим звірити файл -->
-    <section class="wf-zone" aria-labelledby="export-title-3">
+    <section class="wf-zone account-zone" aria-labelledby="export-title-3">
       <h2 id="export-title-3">Забрати архів</h2>
-      <p class="account-lead">Уся Шухляда в одному архіві. Забрати можна будь-коли — і перед тим, як піти. <!-- бриф §3.5 --></p>
+      <p class="account-zone__lead">Уся Шухляда в одному архіві. Забрати можна будь-коли — і перед тим, як піти. <!-- бриф §3.5 --></p>
       <dl class="export-facts">
-        <dt>В архіві</dt>
-        <dd>48 посилань — уся Шухляда</dd>
+        <dt>У файл піде</dt>
+        <dd class="count count--inherit">48 посилань — уся Шухляда</dd>
         <dt>Формат</dt>
         <dd>таблиця CSV — для Google Sheets чи Excel</dd> <!-- бриф §3.5 -->
         <dt>Колонки</dt>
         <dd>
-          <ul class="export-cols" aria-label="Колонки в архіві">
+          <ul class="export-facts__cols" aria-label="Колонки в архіві">
             <li>адреса</li>
             <li>назва</li>
             <li>опис</li>
@@ -339,41 +331,42 @@
           </ul>
         </dd>
       </dl>
-      <div class="wf-actions">
-        <a class="wf-btn" href="account-loading.html#eksport">Забрати архів</a>
+      <div class="action-row">
+        <a class="button" href="account-loading.html#eksport">Забрати архів</a>
       </div>
-      <p class="wf-hint">Не відкривається в Excel? Відкрий у Google Sheets.</p> <!-- рішення PM 2026-11-22, бриф §3.5 -->
+      <p class="hint">Не відкривається в Excel? Відкрий у Google Sheets.</p> <!-- рішення PM 2026-11-22, бриф §3.5 -->
     </section>
 
     <!-- Зона 2. Вихід — службові дії, без job (sitemap.md, «Трасування»): окремо від архіву, щоб не заступали його -->
-    <section class="wf-zone" aria-labelledby="out-title-3">
+    <section class="wf-zone account-zone" aria-labelledby="out-title-3">
       <h2 id="out-title-3">Вийти з Шухляди</h2>
       <ul class="account-rows">
         <li>
-          <a class="wf-btn" href="login.html#pislia-vykhodu">Вийти</a> <!-- на самому пристрої, без мережі: ні завантаження, ні помилки (рішення PM 2026-11-24) -->
-          <p class="wf-hint">Лише на цьому пристрої. Усе збережене лишається в Шухляді. <!-- бриф §3.5 --></p>
+          <a class="button" href="login.html#pislia-vykhodu">Вийти</a> <!-- на самому пристрої, без мережі: ні завантаження, ні помилки (рішення PM 2026-11-24) -->
+          <p class="hint">Лише на цьому пристрої. Усе збережене лишається в Шухляді. <!-- бриф §3.5 --></p>
         </li>
         <li>
-          <a href="account-loading.html#vykhid-vsiudy">Вийти на всіх пристроях</a> <!-- другорядна: посиланням, не кнопкою -->
-          <p class="wf-hint">Якщо Шухляда лишилася відкритою на чужому чи робочому комп'ютері. Тут теж доведеться увійти знову, а на інших пристроях вхід закриється не одразу. <!-- рішення PM 2026-11-24 --></p>
-          <div class="wf-status wf-status--error" role="alert">
+          <a class="button button--link" href="account-loading.html#vykhid-vsiudy">Вийти на всіх пристроях</a> <!-- другорядна: посиланням, не кнопкою -->
+          <p class="hint">Якщо Шухляда лишилася відкритою на чужому чи робочому комп'ютері. Тут теж доведеться увійти знову, а на інших пристроях вхід закриється не одразу. <!-- рішення PM 2026-11-24 --></p>
+          <div class="notice notice--error" role="alert">
             <p><b>Не вдалося вийти на всіх пристроях</b></p> <!-- flows.md, E2: errAll -->
             <p>На інших пристроях вхід ще відкритий. Спробуй ще раз.</p>
-            <div class="wf-actions">
-              <a class="wf-btn wf-primary" href="account-loading.html#vykhid-vsiudy">Спробувати ще</a>
-              <a href="mailto:help-shukhliada@gmail.com">Не минає? Напиши нам на пошту</a> <!-- допомога — пошта (рішення PM 2026-11-25) -->
+            <div class="action-row">
+              <a class="button button--primary" href="account-loading.html#vykhid-vsiudy">Спробувати ще</a>
+              <a class="button button--link" href="mailto:help-shukhliada@gmail.com">Не минає? Напиши нам на пошту</a> <!-- допомога — пошта (рішення PM 2026-11-25) -->
             </div>
+            <img class="notice__illustration" loading="lazy" src="../visuals/account-error-signout--one-book-still-open.png" alt=""> <!-- ілюстрація «не вдалося» — visuals/README.md -->
           </div>
         </li>
       </ul>
     </section>
 
-    <!-- Зона 3. Видалити акаунт — окремо внизу, відділено: небезпечна й остаточна дія. Видно формою — товстою рамкою -->
-    <section class="wf-zone account-danger" aria-labelledby="del-title-3">
+    <!-- Зона 3. Видалити акаунт — окремо внизу, відділено: небезпечна й остаточна дія. Видно кошиком на кнопці й лінією над зоною -->
+    <section class="wf-zone account-zone--danger account-zone" aria-labelledby="del-title-3">
       <h2 id="del-title-3">Видалити акаунт</h2>
-      <p class="account-lead">Акаунт зникне назавжди разом з усіма посиланнями, тегами й запам'ятованими категоріями сайтів. Перед цим запропонуємо забрати архів. <!-- бриф §3.5 --></p>
-      <div class="wf-actions">
-        <a class="wf-btn account-danger-btn" href="account.html#propozytsiia">Видалити акаунт</a>
+      <p class="account-zone__lead">Акаунт зникне назавжди разом з усіма посиланнями, тегами й запам'ятованими категоріями сайтів. Перед цим запропонуємо забрати архів. <!-- бриф §3.5 --></p>
+      <div class="action-row">
+        <a class="button button--delete" href="account.html#propozytsiia">Видалити акаунт</a>
       </div>
     </section>
     </div>
@@ -381,23 +374,23 @@
     <!-- Варіант «без мережі» -->
     <div class="wf-variant" id="bez-merezhi">
 
-    <div class="account-head">
+    <div class="page-header">
       <h1>Акаунт</h1>
       <p>Саша Коваленко · sasha.kovalenko.demo@gmail.com · вхід через Google</p> <!-- ім'я й пошта вигадані, не дані реальної людини (_conventions.md, розділ 5) -->
     </div>
 
     <!-- Зона 1. Архів — головна, нагорі (E2): видно, що архів можна забрати, і з чим звірити файл -->
-    <section class="wf-zone" aria-labelledby="export-title-4">
+    <section class="wf-zone account-zone" aria-labelledby="export-title-4">
       <h2 id="export-title-4">Забрати архів</h2>
-      <p class="account-lead">Уся Шухляда в одному архіві. Забрати можна будь-коли — і перед тим, як піти. <!-- бриф §3.5 --></p>
+      <p class="account-zone__lead">Уся Шухляда в одному архіві. Забрати можна будь-коли — і перед тим, як піти. <!-- бриф §3.5 --></p>
       <dl class="export-facts">
-        <dt>В архіві</dt>
-        <dd>48 посилань — уся Шухляда</dd>
+        <dt>У файл піде</dt>
+        <dd class="count count--inherit">48 посилань — уся Шухляда</dd>
         <dt>Формат</dt>
         <dd>таблиця CSV — для Google Sheets чи Excel</dd> <!-- бриф §3.5 -->
         <dt>Колонки</dt>
         <dd>
-          <ul class="export-cols" aria-label="Колонки в архіві">
+          <ul class="export-facts__cols" aria-label="Колонки в архіві">
             <li>адреса</li>
             <li>назва</li>
             <li>опис</li>
@@ -410,40 +403,41 @@
           </ul>
         </dd>
       </dl>
-      <div class="wf-actions">
-        <a class="wf-btn" href="account-loading.html#eksport">Забрати архів</a>
+      <div class="action-row">
+        <a class="button" href="account-loading.html#eksport">Забрати архів</a>
       </div>
-      <p class="wf-hint">Не відкривається в Excel? Відкрий у Google Sheets.</p> <!-- рішення PM 2026-11-22, бриф §3.5 -->
+      <p class="hint">Не відкривається в Excel? Відкрий у Google Sheets.</p> <!-- рішення PM 2026-11-22, бриф §3.5 -->
     </section>
 
     <!-- Зона 2. Вихід — службові дії, без job (sitemap.md, «Трасування»): окремо від архіву, щоб не заступали його -->
-    <section class="wf-zone" aria-labelledby="out-title-4">
+    <section class="wf-zone account-zone" aria-labelledby="out-title-4">
       <h2 id="out-title-4">Вийти з Шухляди</h2>
       <ul class="account-rows">
         <li>
-          <a class="wf-btn" href="login.html#pislia-vykhodu">Вийти</a> <!-- на самому пристрої, без мережі: ні завантаження, ні помилки (рішення PM 2026-11-24) -->
-          <p class="wf-hint">Лише на цьому пристрої. Усе збережене лишається в Шухляді. <!-- бриф §3.5 --></p>
+          <a class="button" href="login.html#pislia-vykhodu">Вийти</a> <!-- на самому пристрої, без мережі: ні завантаження, ні помилки (рішення PM 2026-11-24) -->
+          <p class="hint">Лише на цьому пристрої. Усе збережене лишається в Шухляді. <!-- бриф §3.5 --></p>
         </li>
         <li>
-          <a href="account-loading.html#vykhid-vsiudy">Вийти на всіх пристроях</a> <!-- другорядна: посиланням, не кнопкою -->
-          <p class="wf-hint">Якщо Шухляда лишилася відкритою на чужому чи робочому комп'ютері. Тут теж доведеться увійти знову, а на інших пристроях вхід закриється не одразу. <!-- рішення PM 2026-11-24 --></p>
-          <div class="wf-status wf-status--error" role="alert">
+          <a class="button button--link" href="account-loading.html#vykhid-vsiudy">Вийти на всіх пристроях</a> <!-- другорядна: посиланням, не кнопкою -->
+          <p class="hint">Якщо Шухляда лишилася відкритою на чужому чи робочому комп'ютері. Тут теж доведеться увійти знову, а на інших пристроях вхід закриється не одразу. <!-- рішення PM 2026-11-24 --></p>
+          <div class="notice notice--error" role="alert">
             <p><b>Не вдалося вийти на всіх пристроях — немає мережі</b></p> <!-- рішення PM 2026-11-24 -->
             <p>На інших пристроях вхід ще відкритий. Спробуй, коли мережа повернеться.</p>
-            <div class="wf-actions">
-              <a class="wf-btn wf-primary" href="account-loading.html#vykhid-vsiudy">Спробувати ще</a> <!-- без пошти: причина відома, як у drawer-error.html#bez-merezhi -->
+            <div class="action-row">
+              <a class="button button--primary" href="account-loading.html#vykhid-vsiudy">Спробувати ще</a> <!-- без пошти: причина відома, як у drawer-error.html#bez-merezhi -->
             </div>
+            <img class="notice__illustration" loading="lazy" src="../visuals/account-error-signout--one-book-still-open.png" alt=""> <!-- ілюстрація «не вдалося» — visuals/README.md -->
           </div>
         </li>
       </ul>
     </section>
 
-    <!-- Зона 3. Видалити акаунт — окремо внизу, відділено: небезпечна й остаточна дія. Видно формою — товстою рамкою -->
-    <section class="wf-zone account-danger" aria-labelledby="del-title-4">
+    <!-- Зона 3. Видалити акаунт — окремо внизу, відділено: небезпечна й остаточна дія. Видно кошиком на кнопці й лінією над зоною -->
+    <section class="wf-zone account-zone--danger account-zone" aria-labelledby="del-title-4">
       <h2 id="del-title-4">Видалити акаунт</h2>
-      <p class="account-lead">Акаунт зникне назавжди разом з усіма посиланнями, тегами й запам'ятованими категоріями сайтів. Перед цим запропонуємо забрати архів. <!-- бриф §3.5 --></p>
-      <div class="wf-actions">
-        <a class="wf-btn account-danger-btn" href="account.html#propozytsiia">Видалити акаунт</a>
+      <p class="account-zone__lead">Акаунт зникне назавжди разом з усіма посиланнями, тегами й запам'ятованими категоріями сайтів. Перед цим запропонуємо забрати архів. <!-- бриф §3.5 --></p>
+      <div class="action-row">
+        <a class="button button--delete" href="account.html#propozytsiia">Видалити акаунт</a>
       </div>
     </section>
     </div>
@@ -451,23 +445,23 @@
     <!-- Варіант «не вдалося видалити акаунт» -->
     <div class="wf-variant" id="vydalennia">
 
-    <div class="account-head">
+    <div class="page-header">
       <h1>Акаунт</h1>
       <p>Саша Коваленко · sasha.kovalenko.demo@gmail.com · вхід через Google</p> <!-- ім'я й пошта вигадані, не дані реальної людини (_conventions.md, розділ 5) -->
     </div>
 
     <!-- Зона 1. Архів — головна, нагорі (E2): видно, що архів можна забрати, і з чим звірити файл -->
-    <section class="wf-zone" aria-labelledby="export-title-5">
+    <section class="wf-zone account-zone" aria-labelledby="export-title-5">
       <h2 id="export-title-5">Забрати архів</h2>
-      <p class="account-lead">Уся Шухляда в одному архіві. Забрати можна будь-коли — і перед тим, як піти. <!-- бриф §3.5 --></p>
+      <p class="account-zone__lead">Уся Шухляда в одному архіві. Забрати можна будь-коли — і перед тим, як піти. <!-- бриф §3.5 --></p>
       <dl class="export-facts">
-        <dt>В архіві</dt>
-        <dd>48 посилань — уся Шухляда</dd>
+        <dt>У файл піде</dt>
+        <dd class="count count--inherit">48 посилань — уся Шухляда</dd>
         <dt>Формат</dt>
         <dd>таблиця CSV — для Google Sheets чи Excel</dd> <!-- бриф §3.5 -->
         <dt>Колонки</dt>
         <dd>
-          <ul class="export-cols" aria-label="Колонки в архіві">
+          <ul class="export-facts__cols" aria-label="Колонки в архіві">
             <li>адреса</li>
             <li>назва</li>
             <li>опис</li>
@@ -480,38 +474,39 @@
           </ul>
         </dd>
       </dl>
-      <div class="wf-actions">
-        <a class="wf-btn" href="account-loading.html#eksport">Забрати архів</a>
+      <div class="action-row">
+        <a class="button" href="account-loading.html#eksport">Забрати архів</a>
       </div>
-      <p class="wf-hint">Не відкривається в Excel? Відкрий у Google Sheets.</p> <!-- рішення PM 2026-11-22, бриф §3.5 -->
+      <p class="hint">Не відкривається в Excel? Відкрий у Google Sheets.</p> <!-- рішення PM 2026-11-22, бриф §3.5 -->
     </section>
 
     <!-- Зона 2. Вихід — службові дії, без job (sitemap.md, «Трасування»): окремо від архіву, щоб не заступали його -->
-    <section class="wf-zone" aria-labelledby="out-title-5">
+    <section class="wf-zone account-zone" aria-labelledby="out-title-5">
       <h2 id="out-title-5">Вийти з Шухляди</h2>
       <ul class="account-rows">
         <li>
-          <a class="wf-btn" href="login.html#pislia-vykhodu">Вийти</a> <!-- на самому пристрої, без мережі: ні завантаження, ні помилки (рішення PM 2026-11-24) -->
-          <p class="wf-hint">Лише на цьому пристрої. Усе збережене лишається в Шухляді. <!-- бриф §3.5 --></p>
+          <a class="button" href="login.html#pislia-vykhodu">Вийти</a> <!-- на самому пристрої, без мережі: ні завантаження, ні помилки (рішення PM 2026-11-24) -->
+          <p class="hint">Лише на цьому пристрої. Усе збережене лишається в Шухляді. <!-- бриф §3.5 --></p>
         </li>
         <li>
-          <a href="account-loading.html#vykhid-vsiudy">Вийти на всіх пристроях</a> <!-- другорядна: посиланням, не кнопкою -->
-          <p class="wf-hint">Якщо Шухляда лишилася відкритою на чужому чи робочому комп'ютері. Тут теж доведеться увійти знову, а на інших пристроях вхід закриється не одразу. <!-- рішення PM 2026-11-24 --></p>
+          <a class="button button--link" href="account-loading.html#vykhid-vsiudy">Вийти на всіх пристроях</a> <!-- другорядна: посиланням, не кнопкою -->
+          <p class="hint">Якщо Шухляда лишилася відкритою на чужому чи робочому комп'ютері. Тут теж доведеться увійти знову, а на інших пристроях вхід закриється не одразу. <!-- рішення PM 2026-11-24 --></p>
         </li>
       </ul>
     </section>
 
-    <!-- Зона 3. Видалити акаунт — окремо внизу, відділено: небезпечна й остаточна дія. Видно формою — товстою рамкою -->
-    <section class="wf-zone account-danger" aria-labelledby="del-title-5">
+    <!-- Зона 3. Видалити акаунт — окремо внизу, відділено: небезпечна й остаточна дія. Видно кошиком на кнопці й лінією над зоною -->
+    <section class="wf-zone account-zone--danger account-zone" aria-labelledby="del-title-5">
       <h2 id="del-title-5">Видалити акаунт</h2>
-      <div class="wf-status wf-status--error" role="alert">
+      <div class="notice notice--error" role="alert">
         <p><b>Не вдалося видалити акаунт</b></p> <!-- flows.md, E2: errDel -->
         <p>Нічого не видалено: усі 48 посилань і теги на місці. Спробуй ще раз.</p>
-        <div class="wf-actions">
-          <a class="wf-btn account-danger-btn wf-primary" href="account-loading.html#vydalennia">Спробувати ще</a>
-          <a class="wf-btn" href="account.html">Не видаляти</a>
-          <a href="mailto:help-shukhliada@gmail.com">Не минає? Напиши нам на пошту</a> <!-- допомога — пошта (рішення PM 2026-11-25) -->
+        <div class="action-row">
+          <a class="button button--danger" href="account-loading.html#vydalennia">Спробувати ще</a>
+          <a class="button" href="account.html">Не видаляти</a>
+          <a class="button button--link" href="mailto:help-shukhliada@gmail.com">Не минає? Напиши нам на пошту</a> <!-- допомога — пошта (рішення PM 2026-11-25) -->
         </div>
+        <img class="notice__illustration" loading="lazy" src="../visuals/account-error-delete--stack-untouched.png" alt=""> <!-- ілюстрація «не вдалося» — visuals/README.md -->
       </div>
     </section>
     </div>
