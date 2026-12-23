@@ -1,0 +1,72 @@
+/*
+ * Кнопка · Button — design-system/inventory.md; розмітка — вітрина design-system/docs/.
+ * Колір — лише semantic-ролі (--color-*); геометрія, шрифти, рух і глибина — primitive напряму. Жодного hex, px чи назви шрифту.
+ */
+
+/* Стос аркушів під кнопкою — змінні компонента: аркуші й край кольором ролі, зсув — primitive, тінь під стосом — рівень глибини.
+   Стоять на самій .button, тож їх бачать і кнопки в ConfirmDialog та SheetHeader */
+.button {
+  --stack-paper: 0 var(--size-3) 0 calc(-1 * var(--border-1)) var(--color-action-paper), 0 var(--size-3) 0 0 var(--color-action-paper-edge), 0 var(--space-1-5) 0 calc(-1 * var(--space-0-5)) var(--color-action-paper), 0 var(--space-1-5) 0 calc(-1 * var(--border-1)) var(--color-action-paper-edge), var(--elevation-stack-soft);
+  --stack-paper-pressed: 0 var(--border-1) 0 calc(-1 * var(--border-1)) var(--color-action-paper), 0 var(--border-1) 0 0 var(--color-action-paper-edge), var(--elevation-stack-pressed-soft);
+  --stack-action: 0 var(--size-3) 0 calc(-1 * var(--border-1)) var(--color-action-sheet), 0 var(--size-3) 0 0 var(--color-action-edge), 0 var(--space-1-5) 0 calc(-1 * var(--space-0-5)) var(--color-action-sheet), 0 var(--space-1-5) 0 calc(-1 * var(--border-1)) var(--color-action-edge), var(--elevation-stack);
+  --stack-action-pressed: 0 var(--border-1) 0 calc(-1 * var(--border-1)) var(--color-action-sheet), 0 var(--border-1) 0 0 var(--color-action-edge), var(--elevation-stack-pressed);
+  --stack-danger: 0 var(--size-3) 0 calc(-1 * var(--border-1)) var(--color-danger-sheet), 0 var(--size-3) 0 0 var(--color-danger-edge), 0 var(--space-1-5) 0 calc(-1 * var(--space-0-5)) var(--color-danger-sheet), 0 var(--space-1-5) 0 calc(-1 * var(--border-1)) var(--color-danger-edge), var(--elevation-stack);
+  --stack-danger-pressed: 0 var(--border-1) 0 calc(-1 * var(--border-1)) var(--color-danger-sheet), 0 var(--border-1) 0 0 var(--color-danger-edge), var(--elevation-stack-pressed);
+}
+/* Кнопка · Button — стос аркушів однієї геометрії: паперова, головна з чорнила, небезпечна кольором помилки */
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--size-40); padding: 0 var(--space-5); margin: 0 0 var(--space-1-5);
+  font-family: var(--font-golos); font-size: var(--font-size-13); font-weight: var(--font-weight-600); line-height: var(--line-height-130); color: var(--color-text); text-decoration: none;
+  background: var(--color-action-paper); border: var(--border-1) solid var(--color-border-strong); border-radius: var(--radius-sm);
+  box-shadow: var(--stack-paper); vertical-align: middle; cursor: pointer;
+  transition: transform var(--duration-200) var(--ease-out), box-shadow var(--duration-200) var(--ease-out);
+}
+.button--primary { background: var(--color-action); color: var(--color-on-action); border-color: var(--color-action); box-shadow: var(--stack-action); }
+.button--danger { background: var(--color-danger); color: var(--color-on-danger); border-color: var(--color-danger); box-shadow: var(--stack-danger); }
+/* Посилання-дія — тихе підкреслене, не стос («Скасувати», «Закрити») */
+.button--link {
+  padding-inline: var(--space-2); margin-bottom: 0; background: transparent; border-color: transparent; box-shadow: none; font-weight: var(--font-weight-500); color: var(--color-link);
+  text-decoration: underline; text-decoration-color: var(--color-link-underline); text-decoration-thickness: var(--border-1); text-underline-offset: var(--size-3);
+}
+/* Видалення — кошик перед словом, як «Видалити тег» */
+.button--delete::before { content: ""; width: var(--size-16); height: var(--size-16); flex: none; background-color: currentColor; -webkit-mask: var(--icon-trash) center / contain no-repeat; mask: var(--icon-trash) center / contain no-repeat; }
+/* Значок на картці — «⋯», «×»: пласкі, сірі; знак у розмітці для екранного читача, назву дає aria-label */
+.button--icon {
+  display: inline-grid; place-items: center; width: var(--size-36); height: var(--size-36); min-height: 0; padding: 0; margin-bottom: 0; font-size: 0;
+  background: transparent; border-color: transparent; box-shadow: none; color: var(--color-icon);
+}
+.button--icon::before { content: ""; width: var(--size-20); height: var(--size-20); background-color: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+.button--more { --ico: var(--icon-menu-dots); }
+.button--close { --ico: var(--icon-close-circle); }
+/* Варіант категорії у виборі — легкий аркуш з прапорцем; поточна — межа чорнилом і вага */
+/* Варіант вибору категорії — плаский чип з прапорцем, як у легенді й «Або гортай категорію»: стос аркушів лишається знаком головної дії,
+   а вісім стосів поспіль були шумом (critique №5 F7, 2026-12-23) */
+.button--option { border-color: transparent; background: var(--color-tag-bg); box-shadow: none; border-radius: var(--radius-pill); font-weight: var(--font-weight-500); }
+.button--option::before { content: ""; display: inline-block; width: var(--size-10); height: var(--size-14); vertical-align: calc(var(--space-1) / -2); background: var(--cat); border-radius: 0 var(--radius-2xs) var(--radius-2xs) 0; }
+.button--option[aria-current] { background: var(--color-active-bg); color: var(--color-text); border: var(--border-1) solid var(--color-border-strong); font-weight: var(--font-weight-600); }
+[data-phone] .button--icon { width: var(--size-44); height: var(--size-44); } /* ціль для пальця */
+[data-phone] .button--link { min-height: var(--size-44); }
+/* — після critique, 2026-12-15 — */
+/* Цілі для пальця — не менші за --touch-target (DESIGN.md, «Телефон») */
+[data-phone] .button:not(.button--icon) { min-height: var(--size-44); }
+.button:active { box-shadow: var(--stack-paper-pressed); }
+.button--primary:active { box-shadow: var(--stack-action-pressed); }
+.button--danger:active { box-shadow: var(--stack-danger-pressed); }
+.button--link:is(:hover, :active) {
+  color: var(--color-link); text-decoration-color: var(--color-link); text-decoration-thickness: var(--border-2); transform: none; box-shadow: none;
+}
+.button--icon:hover { color: var(--color-text); }
+.button:disabled { color: var(--color-text-muted); background: var(--color-muted-bg); border-color: var(--color-border); box-shadow: none; transform: none; cursor: default; } /* відступ під стос лишається — підказка під кнопкою не стрибає між станами (critique F14). Вимкнена — без стосу й на сірому папері: видно, що зараз не натискається */
+.button--link:disabled { background: transparent; border-color: transparent; text-decoration-color: transparent; } /* і без підкреслення — не схожа на посилання, яке можна натиснути (critique F7) */ /* вимкнена посилання-дія — без сірого паперу: інакше схожа на фокус («Вийти на всіх пристроях», поки виходимо) */
+.button--icon:disabled { border-color: transparent; background: transparent; opacity: var(--opacity-45); }
+@media (prefers-reduced-motion: no-preference) {
+  .button:not(.button--icon, .button--link):not(:disabled):hover { transform: translateY(calc(-1 * var(--border-1))); }
+  .button:not(.button--icon, .button--link):not(:disabled):active { transform: translateY(calc(var(--border-1) * 2)); }
+}
+/* Видалення першим кроком — товста рамка, а не червоний: червоне — лише «Видалити назавжди» в попередженні. Інакше «Видалити» й «Видалити акаунт»
+   виглядали так само, як «Додати» чи «Вийти» (critique F13, 2026-12-22; account.html обіцяв «товсту рамку» з самого початку) */
+.button--delete:not(.button--link) { border-width: var(--border-2); }
+/* Чип вибору категорії не піднімається й не тисне стос — він плаский (critique №5 F7); наведення — біла плашка, як у сайдбарі */
+.button--option:is(:hover, :active) { box-shadow: none; transform: none; }
+.button--option:not([aria-current]):hover { background: var(--color-active-bg); }

@@ -1,0 +1,38 @@
+/*
+ * Сайдбар · Sidebar — design-system/inventory.md; розмітка — вітрина design-system/docs/.
+ * Колір — лише semantic-ролі (--color-*); геометрія, шрифти, рух і глибина — primitive напряму. Жодного hex, px чи назви шрифту.
+ */
+
+/* Сайдбар · Sidebar — плаский, на столі; одна ліва лінія відступу --space-4 */
+.sidebar {
+  display: flex; flex-direction: column; gap: var(--space-1);
+  padding: var(--space-4) var(--space-3); border-right: var(--border-1) solid var(--color-border);
+}
+.sidebar ul { list-style: none; margin: 0; padding: 0; }
+.sidebar a {
+  display: flex; justify-content: space-between; gap: var(--space-2);
+  padding: var(--space-2) var(--space-4); border: var(--border-1) solid transparent; border-radius: var(--radius-sm);
+  color: var(--color-text); text-decoration: none;
+}
+.sidebar a[aria-current="page"] { background: var(--color-active-bg); border-color: transparent; font-weight: var(--font-weight-600); } /* поточний розділ — біла плашка й вага, без тіні */
+.sidebar footer { margin-top: auto; padding-top: var(--space-2); border-top: var(--border-1) solid var(--color-border); }
+/* «Акаунт» прилипає до низу вікна, поки сайдбар довший за екран: з кожним новим тегом він сповзав під згин, а Шухляду відкривають і на чужому комп'ютері, де треба швидко вийти (critique №4 F7, 2026-12-22). Тло — стіл, щоб теги не просвічували */
+.sidebar footer { position: sticky; bottom: 0; padding-bottom: var(--space-2); background: var(--color-page-bg) var(--image-page-grain) 0 0 / var(--size-220) var(--size-220) repeat; } /* те саме зерно, що на столі (.device) — без пласкої смуги */
+.sidebar footer a { justify-content: flex-start; align-items: center; }
+.sidebar footer a::before { --ico: var(--icon-user-circle); margin-right: 0; }
+.sidebar--phone { background: var(--color-card-bg); }
+.sidebar--phone footer { background: var(--color-card-bg); } /* на білому аркуші меню — тло аркуша */
+.sidebar--phone a[aria-current="page"] { border-color: var(--color-border-strong); } /* на білому аркуші біла плашка не видна — межа 1 px; на столі межі немає (рішення PM 2026-12-20) */
+/* Шухляда завантажується: кількості й теги ще не прийшли — сірі заглушки на їхньому місці. Модифікатор ставить _frame.js за станом */
+.sidebar--loading .sidebar-group .count,
+.sidebar--loading .sidebar-group:last-of-type .tag-pill { color: transparent; background: var(--color-skeleton); min-width: var(--size-20); }
+.sidebar--loading .sidebar-group:last-of-type .tag-pill::before { color: transparent; }
+/* Шухляду не завантажено: кількостей немає, список тегів прибрано */
+.sidebar--no-data .sidebar-group .count { visibility: hidden; }
+.sidebar--no-data .sidebar-group:last-of-type ul { display: none; }
+/* «Тегів ще немає» (no-tags) і «Шухляда порожня» (empty): списку тегів немає, на його місці — підказка з іконкою тегу */
+.sidebar--no-tags .sidebar-group:last-of-type ul,
+.sidebar--empty .sidebar-group:last-of-type ul { display: none; }
+.sidebar--no-tags .sidebar-group__empty[hidden],
+.sidebar--empty .sidebar-group__empty[hidden] { display: flex; }
+.sidebar a:not([aria-current]):hover { background: var(--color-active-bg); }

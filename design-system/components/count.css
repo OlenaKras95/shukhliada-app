@@ -1,0 +1,13 @@
+/*
+ * Кількість · Count — design-system/inventory.md; розмітка — вітрина design-system/docs/.
+ * Колір — лише semantic-ролі (--color-*); геометрія, шрифти, рух і глибина — primitive напряму. Жодного hex, px чи назви шрифту.
+ */
+
+/* Кількість · Count — табличні цифри, тихо */
+.count { font-family: var(--font-golos); font-variant-numeric: var(--font-variant-tabular); color: var(--color-text-muted); }
+.count data { font-size: inherit; font-weight: inherit; color: inherit; }
+.count--table { font-size: var(--font-size-13); font-weight: var(--font-weight-500); }
+/* — доповнено 2026-12-15, переведення решти екранів на кіт — */
+/* Кількість у реченні · Count --inherit — «48 посилань — уся Шухляда» в архіві: табличні цифри, а колір і розмір — як у тексту поруч.
+   Вітрина (docs/index.html, «Кількість») уже ставить цей клас, у кіті правила бракувало */
+.count--inherit { color: inherit; font-size: inherit; }

@@ -130,6 +130,12 @@ document.addEventListener('click', (e) => {
     });
     document.querySelectorAll('.wf-note__variant').forEach(function (n) { n.classList.toggle('is-current', n.getAttribute('data-variant') === active.id); });
     if (nav) syncSidebar(nav, active);
+    // Шар «Посилання» називається за сайтом посилання відкритого варіанта: «Посилання google.com/maps», а не просто «Посилання» (critique F19)
+    var layer = document.querySelector('dialog.wf-layer'); var head = active.querySelector('.sheet-header--link h2');
+    if (layer) { if (!('wfLabel' in layer.dataset)) layer.dataset.wfLabel = layer.getAttribute('aria-label') || ''; layer.setAttribute('aria-label', head ? layer.dataset.wfLabel + ' ' + head.textContent.trim() : layer.dataset.wfLabel); }
+    // Попередження перед незворотною дією: фокус одразу на безпечному виході («Не видаляти», autofocus у розмітці), а не на «Видалити назавжди» (critique F20)
+    var safe = location.hash && active.id === id ? active.querySelector('[autofocus]') : null;
+    if (safe) { var focusSafe = function () { safe.focus({ preventScroll: true }); }; if (document.readyState === 'complete') setTimeout(focusSafe, 0); else window.addEventListener('load', function () { setTimeout(focusSafe, 0); }, { once: true }); } // після завантаження: інакше фокус перехоплює сторінка
     // «До поля вставки» веде в поле вставки відкритого варіанта
     var skip = document.querySelector('.skip-link'); var field = active.querySelector('.paste-field input');
     if (skip && field) skip.setAttribute('href', '#' + field.id);
@@ -138,7 +144,17 @@ document.addEventListener('click', (e) => {
     var device = document.querySelector('.device');
     if (device) {
       device.classList.toggle('wf-chrome-inert', chrome);
-      device.querySelectorAll(':scope > header, :scope > nav').forEach(function (el) { el.inert = chrome; });
+      // Шапка й сайдбар, вимкнені в розмітці (екран під відкритим шаром), лишаються вимкненими: запам'ятовуємо початковий стан, а не скидаємо його (critique F17)
+      device.querySelectorAll(':scope > header, :scope > nav').forEach(function (el) {
+        if (!('wfInert' in el.dataset)) el.dataset.wfInert = el.hasAttribute('inert') ? '1' : '';
+        el.inert = chrome || el.dataset.wfInert === '1';
+      });
+      // Шар, що закривається у варіанті (data-layer="closed", link-success.html → «видалено»): поки шар відкрито, шапка, сайдбар і екран під ним недоступні;
+      // закрили — знову працюють. CSS-властивість interactivity (_frame.css) браузери ще не всі знають, тож inert ставимо тут (critique F17)
+      if (device.querySelector('.wf-variant[data-layer="closed"]')) {
+        var layerOpen = !(active.id === id && active.getAttribute('data-layer') === 'closed'); // без якоря шар відкрито, як і в _frame.css (:target)
+        device.querySelectorAll(':scope > header, :scope > nav, :scope > main').forEach(function (el) { el.inert = chrome || layerOpen; });
+      }
     }
   }
   function syncSidebar(nav, active) {

@@ -1,0 +1,29 @@
+/*
+ * Прапорець і перемикач · Checkbox — design-system/inventory.md; розмітка — вітрина design-system/docs/.
+ * Колір — лише semantic-ролі (--color-*); геометрія, шрифти, рух і глибина — primitive напряму. Жодного hex, px чи назви шрифту.
+ */
+
+/* Прапорець і перемикач · Checkbox — рідний елемент кольору чорнила; перемикач — role="switch" */
+.checkbox { display: inline-flex; align-items: center; gap: var(--space-1-5); }
+.checkbox__hint { color: var(--color-text-muted); font-size: var(--font-size-12); } /* розмір з токена, не браузерне «smaller» (10,8 px; critique F18) */ /* «за останні 30 днів» — період фільтра «Лише нещодавно додане» (рішення PM 2026-12-16) */
+.checkbox input { width: var(--size-16); height: var(--size-16); accent-color: var(--color-control-on); }
+.checkbox--switch { font-size: var(--font-size-15); }
+/* Перемикач · Checkbox --switch — рядок у стовпчику полів: без браузерних відступів абзацу, проміжок дає стовпчик */
+.checkbox--switch { margin: 0; }
+/* Перемикач · Checkbox --switch — доріжка з повзунком, а не квадратик: вигляд відповідає ролі switch (бриф §3.3) */
+.checkbox--switch { display: inline-flex; align-items: center; gap: var(--space-2); }
+.checkbox input[role="switch"] {
+  appearance: none; -webkit-appearance: none; position: relative; flex: none; margin: 0; cursor: pointer;
+  width: var(--size-36); height: var(--size-20); border-radius: var(--radius-pill);
+  background: var(--color-control-off);
+}
+.checkbox input[role="switch"]::before {
+  content: ""; position: absolute; top: calc((var(--size-20) - var(--size-16)) / 2); left: calc((var(--size-20) - var(--size-16)) / 2);
+  width: var(--size-16); height: var(--size-16); border-radius: var(--radius-pill); background: var(--color-card-bg); box-shadow: var(--elevation-flat);
+}
+.checkbox input[role="switch"]:checked { background: var(--color-control-on); }
+.checkbox input[role="switch"]:checked::before { transform: translateX(calc(var(--size-36) - var(--size-20))); }
+@media (prefers-reduced-motion: no-preference) {
+  .checkbox input[role="switch"] { transition: background var(--duration-200) var(--ease-out); }
+  .checkbox input[role="switch"]::before { transition: transform var(--duration-200) var(--ease-out); }
+}

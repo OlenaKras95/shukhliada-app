@@ -1,0 +1,14 @@
+/*
+ * Рамка ілюстрації · Illustration — design-system/inventory.md; розмітка — вітрина design-system/docs/.
+ * Колір — лише semantic-ролі (--color-*); геометрія, шрифти, рух і глибина — primitive напряму. Жодного hex, px чи назви шрифту.
+ */
+
+/* Рамка ілюстрації · Illustration — пунктир «тут буде», підпис сюжету з data-plot; справжня ілюстрація — картинка з visuals/ */
+.illustration {
+  min-height: var(--size-200); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: var(--space-6);
+  background: var(--color-card-bg); border: var(--border-1-5) dashed var(--color-border); border-radius: var(--radius-lg);
+  font-size: var(--font-size-13); color: var(--color-text-muted); text-align: left;
+}
+.illustration[data-plot]::after { content: attr(data-plot); display: block; margin-top: var(--space-3); max-width: var(--size-60ch); }
+.illustration:has(img) { padding: 0; border: var(--border-1) solid var(--color-border); min-height: 0; max-width: var(--size-440); } /* не на всю ширину: широка рамка з малим малюнком читалася як заглушка (рішення PM 2026-12-22, critique F3) */ /* тонка рамка навколо малюнка: на білому аркуші без неї малюнок висить у порожнечі (рішення PM 2026-12-21) */
+.illustration img { display: block; width: 100%; height: var(--size-200); object-fit: contain; border-radius: var(--radius-lg); }

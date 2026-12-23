@@ -1,0 +1,53 @@
+/*
+ * Картка посилання · LinkCard (де знайшлося — MatchNote) — design-system/inventory.md; розмітка — вітрина design-system/docs/.
+ * Колір — лише semantic-ролі (--color-*); геометрія, шрифти, рух і глибина — primitive напряму. Жодного hex, px чи назви шрифту.
+ */
+
+/* Картка посилання · LinkCard — білий аркуш, прапорець категорії стирчить з правого краю */
+.link-card {
+  position: relative; display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-5);
+  background: var(--color-card-bg); border-radius: var(--radius-md); box-shadow: var(--elevation-raised);
+  transition: box-shadow var(--duration-200) var(--ease-out), transform var(--duration-200) var(--ease-out);
+}
+.link-card:has(.category-flag)::after,
+.link-card--skeleton::after {
+  content: ""; position: absolute; right: calc(-1 * var(--space-2) - var(--border-1)); top: var(--space-5);
+  width: var(--size-20); height: var(--size-28); background: var(--cat); border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+}
+.link-card:has([data-cat="films"]) { --cat: var(--color-cat-films); }
+.link-card:has([data-cat="places"]) { --cat: var(--color-cat-places); }
+.link-card:has([data-cat="articles"]) { --cat: var(--color-cat-articles); }
+.link-card:has([data-cat="docs"]) { --cat: var(--color-cat-docs); }
+.link-card:has([data-cat="events"]) { --cat: var(--color-cat-events); }
+.link-card:has([data-cat="courses"]) { --cat: var(--color-cat-courses); }
+.link-card:has([data-cat="shop"]) { --cat: var(--color-cat-shop); }
+.link-card:has([data-cat="other"]) { --cat: var(--color-cat-other); }
+.link-card__text { flex: 1; min-width: 0; }
+.link-card :is(h3, h4) { margin: 0; font-family: var(--font-literata); font-size: var(--font-size-16); font-weight: var(--font-weight-500); line-height: var(--line-height-130); }
+.link-card :is(h3, h4) a { color: var(--color-text); text-decoration: none; }
+.link-card :is(h3, h4) a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-md); } /* аркуш відкривається кліком будь-де */
+.link-card :is(.tag-list a, .button) { position: relative; z-index: var(--z-index-1); }
+/* Де знайшлося · MatchNote — тихий рядок під карткою; у «Схожих» — бейдж */
+.match-note { margin: var(--space-0-5) 0 0; font-size: var(--font-size-13); color: var(--color-text); }
+.match-note--similar { display: inline-block; margin-top: var(--space-1); padding: var(--space-0-5) var(--space-2); border-radius: var(--radius-sm); background: var(--color-badge-bg); color: var(--color-neutral); }
+.link-card mark, .match-note mark { background: var(--color-highlight); color: var(--color-text); font-weight: var(--font-weight-600); text-decoration: none; padding: 0; border-radius: 0; }
+/* Назва картки — без одного короткого слова в останньому рядку («л», «IMDb») */
+.link-card :is(h3, h4) { text-wrap: balance; }
+/* Картка на телефоні — щільніша; метарядок без крапок-роздільників, що повисали в кінці рядка */
+[data-phone] .link-card { padding: var(--space-4); }
+/* Місце під «⋯» — лише біля назви: «⋯» (44 px у куті) перекриває тільки перший рядок, тож метарядок, теги й нотатка беруть усю ширину.
+   Висота назви — не менша за низ «⋯», щоб метарядок не заходив під нього (critique F9, 2026-12-22) */
+[data-phone] .link-card:has(> .button--more) :is(h3, h4) { padding-right: calc(var(--size-44) + var(--space-1) - var(--space-4)); min-height: calc(var(--size-44) + var(--space-1) - var(--space-4)); }
+[data-phone] .link-card > .button--more { position: absolute; top: var(--space-1); right: var(--space-1); } /* «⋯» — у куті картки, а не окремою колонкою: тексту ширше (critique #5, #21) */
+/* Плитка дати події — під назвою, а не третиною ширини картки */
+[data-phone] .link-card:has(> .event-date) { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+[data-phone] .link-card:has(> .event-date) > .event-date { grid-column: 2; grid-row: 2; justify-self: start; flex-direction: row; align-items: baseline; gap: var(--space-2); min-width: 0; margin-top: var(--space-2); padding: 0; border-left: 0; }
+.link-card:hover { box-shadow: var(--elevation-raised-hover); }
+.link-card:hover :is(h3, h4) a { text-decoration: underline; text-underline-offset: var(--size-3); }
+@media (prefers-reduced-motion: no-preference) {
+  .link-card:hover { transform: translateY(calc(-1 * var(--border-1))); }
+}
+/* Тег на картці на телефоні — ціль для пальця 44 px по висоті (пігулка лишається 24 px): промах повз тег не відкриває сайт, бо тег — над розтягнутим посиланням (critique F6, 2026-12-22) */
+[data-phone] .link-card .tag-list a::after { content: ""; position: absolute; inset: calc((var(--size-24) - var(--size-44)) / 2) 0; }
+/* Адреса під доменом · LinkCard — коли назви немає («не вдалося», «вкладається»): очищена адреса одним рядком, щоб розрізнити два посилання з одного сайту (critique F14, 2026-12-22) */
+.link-card__address { margin: var(--space-0-5) 0 0; font-size: var(--font-size-13); color: var(--color-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

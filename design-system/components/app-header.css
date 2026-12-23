@@ -1,0 +1,18 @@
+/*
+ * Шапка · AppHeader — design-system/inventory.md; розмітка — вітрина design-system/docs/.
+ * Колір — лише semantic-ролі (--color-*); геометрія, шрифти, рух і глибина — primitive напряму. Жодного hex, px чи назви шрифту.
+ */
+
+/* Шапка · AppHeader — знак над сайдбаром, поле пошуку над колонкою контенту */
+.app-header {
+  display: grid; grid-template-columns: calc(var(--size-232) - var(--space-6)) minmax(0, var(--size-640)) 1fr; align-items: center;
+  gap: var(--space-6) var(--space-8);
+  padding: var(--space-3) var(--space-6) var(--space-3) var(--space-3);
+  border-bottom: var(--border-1) solid var(--color-border);
+}
+.app-header--compact { grid-template-columns: auto 1fr; } /* «Вхід»: лише знак, без пошуку й сайдбара */
+/* Телефон: «Меню» · знак, під ними — пошук на всю ширину; клавіш немає. Модифікатор ставить _frame.js на вузькому екрані */
+.app-header--phone { grid-template-columns: auto 1fr; gap: var(--space-2) var(--space-8); padding: var(--space-2) var(--space-3); }
+.app-header--phone .search-field { grid-column: 1 / -1; }
+[data-phone] .app-header--compact { padding-left: var(--space-4); } /* на одній вертикалі з полями екрана на телефоні */
+[data-phone] .app-header--compact .logo-mark { padding-left: 0; }

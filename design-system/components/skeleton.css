@@ -1,0 +1,18 @@
+/*
+ * Заглушка · Skeleton — design-system/inventory.md; розмітка — вітрина design-system/docs/.
+ * Колір — лише semantic-ролі (--color-*); геометрія, шрифти, рух і глибина — primitive напряму. Жодного hex, px чи назви шрифту.
+ */
+
+.link-card--skeleton::after { background: var(--color-skeleton); }
+.link-card--skeleton .link-card__text { display: grid; gap: var(--space-1-5); padding-top: var(--space-1); }
+.link-card--skeleton .skeleton:first-child { width: var(--size-55pct); height: var(--size-16); }
+.link-card--skeleton .skeleton:last-child { width: var(--size-35pct); }
+/* — доповнено 2026-12-15, переведення решти екранів на кіт — */
+/* Текстове поле · TextField — підпис-span, поки поле ще підтягується зі сторінки чи завантажується (заглушка замість поля):
+   той самий вигляд, що в підпису-label. У кіті підпис мав лише label і legend */
+.text-field > span:first-child:not(.skeleton) { font-size: var(--font-size-13); font-weight: var(--font-weight-600); }
+/* Заглушка · Skeleton — сіра смуга на місці вмісту, поки завантажується */
+.skeleton { display: block; height: var(--size-12); background: var(--color-skeleton); border: var(--border-1) solid transparent; border-radius: var(--radius-sm); }
+.skeleton--count { display: inline-block; width: var(--size-90); vertical-align: middle; }
+.skeleton--field { height: var(--size-36); }
+.skeleton--pill { display: inline-block; width: var(--size-80); height: var(--size-20); border-radius: var(--radius-pill); }
