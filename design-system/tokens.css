@@ -43,6 +43,38 @@
   --mustard-58: #B58414;  /* запропоноване #D6A21F давало 2,3:1 — затемнено до 3:1 */
   --teal-52: #1F8A87;
   --taupe-56: #8A857C;    /* майже як --grey-56 (аудит Д12): на одиницю в зеленому. Лишено окремо — рішення PM 2026-12-20, Р-11 */
+  /* Темна тема — ТИМЧАСОВО, стрес-тест semantic-рівня (2026-12-23). У продукті одна тема (бриф §6.2); після тесту ці відтінки прибираємо */
+  --ink-92: #ECE8E0;
+  --ink-80: #C9C3B8;
+  --ink-68: #ABA59B;
+  --ink-62: #9C968C;
+  --ink-52: #807A71;
+  --night-7: #161412;
+  --night-10: #1C1A17;
+  --night-16: #2A2723;
+  --night-20: #322F2A;
+  --night-24: #3B3732;
+  --night-28: #46423C;
+  --night-36: #58534C;
+  --night-0-rgb: 8, 7, 6;
+  --green-75: #74C98E;
+  --green-20: #1D3626;
+  --red-68: #F08A7E;
+  --red-20: #3E1E1A;
+  --red-30: #8A2219;
+  --cream-30: #4D4431;
+  --berry-62: #D27BA3;
+  --grass-65: #93B35D;
+  --blue-64: #7EA4DC;
+  --lavender-66: #AC9BE6;
+  --brick-62: #E3804F;
+  --mustard-70: #D4A73D;
+  --teal-62: #45B2AE;
+  --taupe-63: #A39E94;
+  /* Значки тлом поля для темної теми: обведення #ABA59B (= --ink-68), бо data-URI не читає var() */
+  --icon-magnifier-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23ABA59B' stroke-linecap='round' stroke-width='1.5'%3E%3Ccircle cx='11.5' cy='11.5' r='9.5'/%3E%3Cpath d='M18.2168 18.2178L21.9994 22.0004'/%3E%3C/g%3E%3C/svg%3E");
+  --icon-link-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23ABA59B' stroke-linecap='round' stroke-width='1.5'%3E%3Cpath d='M10.0464 14C8.54044 12.4882 8.67609 9.90087 10.3494 8.22108L15.197 3.35462C16.8703 1.67483 19.4476 1.53865 20.9536 3.05046C22.4596 4.56228 22.3239 7.14956 20.6506 8.82935L18.2268 11.2626'/%3E%3Cpath d='M13.9536 10C15.4596 11.5118 15.3239 14.0991 13.6506 15.7789L11.2268 18.2121L8.80299 20.6454C7.12969 22.3252 4.55237 22.4613 3.0464 20.9495C1.54043 19.4377 1.67609 16.8504 3.34939 15.1706L5.77323 12.7373'/%3E%3C/g%3E%3C/svg%3E");
+  --icon-chevron-down-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23ABA59B' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m19 9l-7 6l-7-6'/%3E%3C/svg%3E");
   /* Кольори для rgba(): канали без прозорості */
   --brown-25-rgb: 84, 52, 24;     /* тепла тінь і затемнення: сіра холодить (рішення PM 2026-12-04) */
   --amber-88-rgb: 255, 214, 150;  /* світло лампи */
@@ -266,4 +298,78 @@
   --color-cat-courses: var(--mustard-58);   /* Курси */
   --color-cat-shop: var(--teal-52);         /* Покупки */
   --color-cat-other: var(--taupe-56);       /* Інше */
+}
+
+/* ======================================================================
+   ТЕМНА ТЕМА — ТИМЧАСОВО: стрес-тест semantic-рівня (2026-12-23). У продукті одна, світла тема (бриф §6.2).
+   Перевизначає лише semantic-ролі; компоненти не знають, яка тема. Після тесту блок прибираємо.
+   ====================================================================== */
+[data-theme="dark"] {
+  /* Фон */
+  --color-page-bg: var(--night-10);
+  --color-card-bg: var(--night-16);
+  --color-field-bg: var(--night-16);
+  --color-field-quiet-bg: var(--night-24);
+  --color-active-bg: var(--night-28);
+  --color-muted-bg: var(--night-20);
+  --color-tag-bg: var(--night-24);
+  --color-tag-bg-hover: var(--night-28);
+  --color-skeleton: var(--night-24);
+  --color-tooltip-bg: var(--ink-92);
+  --color-tooltip-text: var(--night-10);
+  --color-scrim: rgba(var(--night-0-rgb), 0.6);
+  --color-lamp-glow: rgba(var(--amber-88-rgb), 0.14);
+  /* Значки тлом поля */
+  --image-field-search: var(--icon-magnifier-light);
+  --image-field-link: var(--icon-link-light);
+  --image-field-select: var(--icon-chevron-down-light);
+  /* Текст */
+  --color-text: var(--ink-92);
+  --color-text-muted: var(--ink-68);
+  --color-icon: var(--ink-68);
+  /* Дія */
+  --color-action: var(--ink-92);
+  --color-on-action: var(--night-10);
+  --color-action-sheet: var(--ink-62);
+  --color-action-edge: var(--ink-52);
+  --color-action-paper: var(--night-20);
+  --color-action-paper-edge: var(--night-36);
+  --color-danger: var(--red-40);
+  --color-on-danger: var(--ink-92);
+  --color-danger-sheet: var(--red-30);
+  --color-danger-edge: var(--red-68);
+  --color-focus: var(--ink-92);
+  --color-control-on: var(--ink-92);
+  --color-control-off: var(--ink-52);
+  /* Посилання */
+  --color-link: var(--ink-92);
+  --color-link-underline: var(--ink-62);
+  /* Межі */
+  --color-border: var(--night-28);
+  --color-border-strong: var(--ink-92);
+  --color-border-input: var(--ink-62);
+  --color-border-field: var(--ink-52);
+  --color-chart-grid: var(--night-36);
+  /* Статуси */
+  --color-progress: var(--ink-80);
+  --color-progress-bg: var(--night-20);
+  --color-success: var(--green-75);
+  --color-success-bg: var(--green-20);
+  --color-error: var(--red-68);
+  --color-error-bg: var(--red-20);
+  --color-error-border: var(--red-68);
+  --color-neutral: var(--ink-68);
+  --color-neutral-bg: var(--night-20);
+  --color-marker: var(--ink-80);
+  --color-marker-bg: var(--cream-30);
+  --color-highlight: var(--cream-30);
+  /* Категорії: світліші тони, щоб прапорець тримав ≥ 3:1 на темному аркуші й столі */
+  --color-cat-films: var(--berry-62);
+  --color-cat-places: var(--grass-65);
+  --color-cat-articles: var(--blue-64);
+  --color-cat-docs: var(--lavender-66);
+  --color-cat-events: var(--brick-62);
+  --color-cat-courses: var(--mustard-70);
+  --color-cat-shop: var(--teal-62);
+  --color-cat-other: var(--taupe-63);
 }
