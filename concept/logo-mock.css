@@ -1,7 +1,9 @@
 /* Шрифти напряму «Закладки» підключено в <head> сторінок (preconnect + stylesheet), а не @import: так вони не чекають на цей файл */
 /*
- * Розкладка екрана «Моя Шухляда» — спільна для базової сторінки й сторінок станів
- * (drawer.html, drawer-empty/-loading/-error/-success.html). «⋯» на картці — посилання .wf-btn
+ * Макет екрана для сторінки варіантів знака concept/logo.html — історичний: до 2026-12-15 це була розкладка «Моєї Шухляди»
+ * (wireframes/drawer.css). Екрани її не вантажать, вони — на design-system/index.css. Перенесено з wireframes/ аудитом 2026-12-23,
+ * щоб у теці екранів не лишалося стилів поза дизайн-системою; числа всередині — частина історичного макета, не правимо.
+ * Далі — давній опис: «⋯» на картці — посилання .wf-btn
  * на шар «Посилання», з тим самим виглядом, що в кнопки. Рамка, шапка, сайдбар,
  * чипи, заглушки й повідомлення — у _frame.css.
  */
@@ -170,7 +172,7 @@
   [data-direction="zakladky"] .wf-status--error::after { grid-column: 1; grid-row: auto; min-height: var(--size-72); margin-top: var(--space-3); }
 }
 [data-direction="zakladky"] .wf-status--error > p:first-child b { color: var(--color-error); }
-[data-direction="zakladky"] .card-state { display: inline-block; padding: var(--space-1) var(--space-3); border-radius: var(--radius-sm); background: var(--color-progress-bg); color: var(--color-progress); font-weight: var(--font-weight-500); }
+[data-direction="zakladky"] .card-state { display: inline-block; padding: var(--space-1) var(--space-3); border-radius: var(--radius-sm); background: var(--color-badge-bg); color: var(--color-progress); font-weight: var(--font-weight-500); }
 [data-direction="zakladky"] .cat-pick [aria-current] { background: var(--color-card-bg); color: var(--color-text); border: var(--border-1-5) solid var(--color-border-strong); font-weight: var(--font-weight-600); } /* активний стан — біла плашка, межа чорнилом і вага шрифту (рішення PM 2026-12-04) */
 [data-direction="zakladky"] .wf-skel { border-radius: var(--radius-sm); }
 [data-direction="zakladky"] .wf-illustration { background: var(--color-card-bg); border-radius: var(--radius-md); }
@@ -400,7 +402,7 @@
 /* Знак замість слова «Шухляда» в шапці: слово лишається в розмітці для екранного читача, видно знак */
 [data-direction="zakladky"] .device > header { column-gap: var(--space-8); } /* поле пошуку починається там, де колонка контенту */
 [data-direction="zakladky"] .wf-brand { display: flex; align-items: center; font-size: 0; line-height: 0; }
-[data-direction="zakladky"] .wf-brand::before { content: ""; width: calc(var(--size-40) * 81 / 57); height: var(--size-40); background: var(--logo-mark) center / contain no-repeat; }
+[data-direction="zakladky"] .wf-brand::before { content: ""; height: var(--size-40); aspect-ratio: var(--aspect-81-57); background: var(--logo-mark) center / contain no-repeat; }
 
 /* «(48 посилань)» — тихий лічильник біля заголовка: у дужках, число й слово одного розміру, сірі, звичайної ваги (рішення PM 2026-12-04). Дужки — стилем, текст у розмітці той самий */
 [data-direction="zakladky"] .drawer-head p { color: var(--color-text-muted); font-weight: var(--font-weight-400); font-size: var(--font-size-15); }

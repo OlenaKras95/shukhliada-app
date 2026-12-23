@@ -31,7 +31,11 @@ button.tag-pill { font: inherit; font-size: var(--font-size-13); line-height: va
 /* Чипи категорій на телефоні (легенда зрізу, «Або гортай категорію») — ціль 44 px по висоті, пігулка лишається 28 px (critique F7, 2026-12-22) */
 [data-phone] .tag-list--categories .tag-pill { position: relative; }
 [data-phone] .tag-list--categories .tag-pill::after { content: ""; position: absolute; inset: calc((var(--size-28) - var(--size-44)) / 2) 0; }
-[data-phone] .tag-list--categories { row-gap: var(--space-4); } /* між рядками чипів — щоб цілі сусідніх рядків не накладалися */
+[data-phone] .tag-list--categories { row-gap: var(--space-4); }
+/* Тег-кнопка на телефоні (шар «Посилання», «Або обери з тих, що вже є») — ціль 44 px по висоті, пігулка лишається 24 px; між рядками — щоб цілі не накладалися (аудит 2026-12-23) */
+[data-phone] button.tag-pill { position: relative; }
+[data-phone] button.tag-pill::after { content: ""; position: absolute; inset: calc((var(--size-24) - var(--size-44)) / 2) 0; }
+[data-phone] .tag-list:has(> li > button.tag-pill) { row-gap: var(--space-5); } /* між рядками чипів — щоб цілі сусідніх рядків не накладалися */
 /* Збіг у тезі — пігулка обведена чорнилом і підсвічена, як збіг у назві: інакше підсвітка mark на тлі пігулки зливалася (≈1,05:1),
    і не було видно, чому посилання знайшлося «лише за тегом» (critique №4 F4, 2026-12-22). Обводка — box-shadow, щоб пігулка не зсувала рядок */
 .tag-pill:has(> mark) { background: var(--color-highlight); box-shadow: inset 0 0 0 var(--border-1-5) var(--color-border-strong); }

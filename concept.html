@@ -17,7 +17,7 @@
 <link rel="icon" href="design-system/logo-square.png" type="image/png">
 <style>
 /* Лише вигляд самої сторінки концепту; значення — з tokens.css */
-body { margin: 0; background: var(--color-page-bg) var(--texture-grain) 0 0 / var(--size-220) var(--size-220) repeat; color: var(--color-text); font-family: var(--font-golos); font-size: var(--font-size-15); line-height: var(--line-height-150); }
+body { margin: 0; background: var(--color-page-bg) var(--image-page-grain) 0 0 / var(--size-220) var(--size-220) repeat; color: var(--color-text); font-family: var(--font-golos); font-size: var(--font-size-15); line-height: var(--line-height-150); }
 .cpt { max-width: calc(var(--size-232) * 5); margin: 0 auto; padding: var(--space-8) var(--space-6) var(--space-10); }
 .cpt h1 { margin: 0 0 var(--space-3); font-family: var(--font-literata); font-size: var(--font-size-26); font-weight: var(--font-weight-600); line-height: var(--line-height-115); }
 .cpt-intro { max-width: calc(var(--size-232) * 3.4); }
@@ -463,7 +463,7 @@ body { margin: 0; background: var(--color-page-bg) var(--texture-grain) 0 0 / va
 <tr><td><a href="design-system/docs/index.html#checkbox">«Відкрити сторінку» — паперова кнопка (з 2026-12-21 — сама адреса з іконкою переходу); «Вже переглянуто» — перемикач з доріжкою</a></td><td>«Посилання»</td><td><code>.button</code>, <code>.checkbox--switch</code></td><td>Ключова дія не відрізнялась від «Закрити»; вигляд не відповідав ролі switch</td></tr>
 <tr><td><a href="design-system/docs/index.html#notice">Підтвердження з «Закрити», зникає саме за 10 с</a></td><td>Усі</td><td><code>.notice--success</code></td><td>Повідомлення висіли без виходу (рішення PM 2026-12-15)</td></tr>
 <tr><td><a href="design-system/docs/index.html#confirm-dialog">Повтор незворотного видалення — червоний</a></td><td>«Пошук», «Посилання», «Акаунт»</td><td><code>.button--danger</code></td><td>Та сама дія «назавжди», що й у попередженні</td></tr>
-<tr><td><a href="design-system/docs/index.html#account-zone">«Архів уже забрано» — позначка «зроблено»</a></td><td>«Акаунт»</td><td><code>--tone-success-fg</code></td><td>Рішення PM 2026-12-15: після архіву пропозиції «спершу забери» вже немає</td></tr>
+<tr><td><a href="design-system/docs/index.html#account-zone">«Архів вже забрано» — позначка «зроблено»</a></td><td>«Акаунт»</td><td><code>--tone-success-fg</code></td><td>Рішення PM 2026-12-15: після архіву пропозиції «спершу забери» вже немає</td></tr>
 <tr><td><a href="design-system/docs/index.html#date-label">Плитка дати події — малий прапорець «Подій» над датою</a></td><td>«Моя Шухляда», «Пошук», «Посилання»</td><td><code>--color-cat-events</code>, <code>--flag-mark-*</code></td><td>Рішення PM 2026-12-16: смуга на заокругленій плитці — шаблонний прийом</td></tr>
 <tr><td><a href="design-system/docs/index.html#empty-state">Ілюстрації на білому; на телефоні менші, під текстом</a></td><td>«не вдалося», порожні стани</td><td><code>--illustration-error-aspect</code></td><td>Сірий квадрат на білому аркуші; ілюстрація займала пів екрана</td></tr>
 </tbody></table></div>
@@ -491,7 +491,7 @@ body { margin: 0; background: var(--color-page-bg) var(--texture-grain) 0 0 / va
 <tr><td>… порожній</td><td><a href="wireframes/account-empty.html">account-empty.html</a></td><td>«назавжди» для порожньої Шухляди</td></tr>
 <tr><td>… завантаження</td><td><a href="wireframes/account-loading.html">account-loading.html</a></td><td>«Готуємо архів…»</td></tr>
 <tr><td>… помилка</td><td><a href="wireframes/account-error.html">account-error.html</a></td><td><code>account-error--bundle-string-undone</code>, <code>account-error-signout--one-book-still-open</code>, <code>account-error-delete--stack-untouched</code></td></tr>
-<tr><td>… успіх</td><td><a href="wireframes/account-success.html">account-success.html</a></td><td>«Архів уже забрано»</td></tr>
+<tr><td>… успіх</td><td><a href="wireframes/account-success.html">account-success.html</a></td><td>«Архів вже забрано»</td></tr>
 <tr><td>Вхід</td><td><a href="wireframes/login.html">login.html</a></td><td>блок входу на столі</td></tr>
 <tr><td>… завантаження</td><td><a href="wireframes/login-loading.html">login-loading.html</a></td><td>годинник</td></tr>
 <tr><td>… помилка</td><td><a href="wireframes/login-error.html">login-error.html</a></td><td><code>login-error--book-held-shut</code></td></tr>
@@ -503,7 +503,7 @@ body { margin: 0; background: var(--color-page-bg) var(--texture-grain) 0 0 / va
 <h2 id="contrast-title">Контраст</h2>
 <p>Таблицю пише скрипт з токенів: <code>node design-system/contrast.mjs --write</code>. Пороги WCAG AA: текст 4,5:1; значуща графіка й межі контролів 3:1. Текст на столі рахуємо для найгіршої точки — над найтемнішим зерном паперу.</p>
 <!-- contrast:start -->
-<p>63 пар, не проходять: 0.</p>
+<p>61 пар, не проходять: 0.</p>
 <div class="cpt-scroll"><table class="cpt-table"><thead><tr><th>Де</th><th>Текст чи позначка</th><th>Тло</th><th>Контраст</th><th>Поріг</th><th>Результат</th></tr></thead><tbody>
 <tr><td>Текст на столі</td><td><code>--color-text</code> #23211D</td><td><code>--color-page-bg</code> #F4F4F1</td><td class="cpt-num">14,58:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
 <tr><td>Текст на картці</td><td><code>--color-text</code> #23211D</td><td><code>--color-card-bg</code> #FFFFFF</td><td class="cpt-num">16,07:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
@@ -516,20 +516,18 @@ body { margin: 0; background: var(--color-page-bg) var(--texture-grain) 0 0 / va
 <tr><td>Дата події на картці, текст клавіші</td><td><code>--color-text</code> #23211D</td><td><code>--color-muted-bg</code> #F4F4F1</td><td class="cpt-num">14,58:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
 <tr><td>Тег — пігулка на картці й у сайдбарі</td><td><code>--color-text</code> #23211D</td><td><code>--color-tag-bg</code> #E2DFD7</td><td class="cpt-num">12,07:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
 <tr><td>Тег під курсором</td><td><code>--color-text</code> #23211D</td><td><code>--color-tag-bg-hover</code> #DAD8D2</td><td class="cpt-num">11,28:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
-<tr><td>Підпис стану на картці: «Зберігаємо…», «Скасовуємо…»</td><td><code>--color-progress</code> #4A4740</td><td><code>--color-progress-bg</code> #F4F4F1</td><td class="cpt-num">8,41:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Підпис стану на картці: «Зберігаємо…», «Скасовуємо…»</td><td><code>--color-progress</code> #4A4740</td><td><code>--color-badge-bg</code> #F4F4F1</td><td class="cpt-num">8,41:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
 <tr><td>Значок «⋯», «×» на картці</td><td><code>--color-icon</code> #5E5B55</td><td><code>--color-card-bg</code> #FFFFFF</td><td class="cpt-num">6,77:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>
 <tr><td>Головна кнопка — чорнило</td><td><code>--color-on-action</code> #FFFFFF</td><td><code>--color-action</code> #23211D</td><td class="cpt-num">16,07:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
 <tr><td>«щойно» на маркері</td><td><code>--color-text</code> #23211D</td><td><code>--color-marker-bg</code> #ECE5D3</td><td class="cpt-num">12,79:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
 <tr><td>Активний стан: вибраний фільтр, поточний розділ — біла плашка</td><td><code>--color-text</code> #23211D</td><td><code>--color-active-bg</code> #FFFFFF</td><td class="cpt-num">16,07:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
 <tr><td>Головна дія й фокус — чорнило на аркуші</td><td><code>--color-action</code> #23211D</td><td><code>--color-card-bg</code> #FFFFFF</td><td class="cpt-num">16,07:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
 <tr><td>Край аркушів під головною кнопкою</td><td><code>--color-action-edge</code> #8A867E</td><td><code>--color-page-bg</code> #F4F4F1</td><td class="cpt-num">3,29:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>
-<tr><td>Триває: «Зберігаємо…», «Беремо назву…», «готується»</td><td><code>--color-progress</code> #4A4740</td><td><code>--color-progress-bg</code> #F4F4F1</td><td class="cpt-num">8,41:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Триває: «Зберігаємо…», «Беремо назву…», «готується»</td><td><code>--color-progress</code> #4A4740</td><td><code>--color-badge-bg</code> #F4F4F1</td><td class="cpt-num">8,41:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
 <tr><td>Триває — на картці</td><td><code>--color-progress</code> #4A4740</td><td><code>--color-card-bg</code> #FFFFFF</td><td class="cpt-num">9,27:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
-<tr><td>Вдалося: «Збережено в Шухляді», «Архів завантажено»</td><td><code>--color-success</code> #1F6A3A</td><td><code>--color-success-bg</code> #E8F3EC</td><td class="cpt-num">5,80:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
 <tr><td>Вдалося — на картці</td><td><code>--color-success</code> #1F6A3A</td><td><code>--color-card-bg</code> #FFFFFF</td><td class="cpt-num">6,60:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
-<tr><td>Не вдалося: бейдж</td><td><code>--color-error</code> #B42318</td><td><code>--color-error-bg</code> #FDECEA</td><td class="cpt-num">5,75:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
 <tr><td>Не вдалося: заголовок повідомлення на картці</td><td><code>--color-error</code> #B42318</td><td><code>--color-card-bg</code> #FFFFFF</td><td class="cpt-num">6,57:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
-<tr><td>Спокійні стани: вгадана, лише домен, порожня</td><td><code>--color-neutral</code> #5E5B55</td><td><code>--color-neutral-bg</code> #F4F4F1</td><td class="cpt-num">6,14:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Спокійні стани: вгадана, лише домен, порожня</td><td><code>--color-neutral</code> #5E5B55</td><td><code>--color-badge-bg</code> #F4F4F1</td><td class="cpt-num">6,14:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
 <tr><td>«Вже переглянуто»</td><td><code>--color-marker</code> #5E5B55</td><td><code>--color-marker-bg</code> #ECE5D3</td><td class="cpt-num">5,39:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
 <tr><td>«Змінено щойно, було «Інше»»</td><td><code>--color-text</code> #23211D</td><td><code>--color-marker-bg</code> #ECE5D3</td><td class="cpt-num">12,79:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
 <tr><td>Підписи під зрізом</td><td><code>--color-text-muted</code> #5E5B55</td><td><code>--color-page-bg</code> #F4F4F1</td><td class="cpt-num">6,14:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
@@ -546,7 +544,7 @@ body { margin: 0; background: var(--color-page-bg) var(--texture-grain) 0 0 / va
 <tr><td>Підпис прапорця зрізу під курсором</td><td><code>--color-tooltip-text</code> #FFFFFF</td><td><code>--color-tooltip-bg</code> #23211D</td><td class="cpt-num">16,07:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
 <tr><td>Фільтр «Пошуку» без вибору — світла пігулка</td><td><code>--color-text</code> #23211D</td><td><code>--color-muted-bg</code> #F4F4F1</td><td class="cpt-num">14,58:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
 <tr><td>Межа фільтра без вибору</td><td><code>--color-border-input</code> #5E5B55</td><td><code>--color-muted-bg</code> #F4F4F1</td><td class="cpt-num">6,14:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>
-<tr><td>Бейдж «що саме схоже» в «Пошуку»</td><td><code>--color-neutral</code> #5E5B55</td><td><code>--color-neutral-bg</code> #F4F4F1</td><td class="cpt-num">6,14:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Бейдж «що саме схоже» в «Пошуку»</td><td><code>--color-neutral</code> #5E5B55</td><td><code>--color-badge-bg</code> #F4F4F1</td><td class="cpt-num">6,14:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
 <tr><td>Рамка фокусу на столі</td><td><code>--color-focus</code> #23211D</td><td><code>--color-page-bg</code> #F4F4F1</td><td class="cpt-num">14,58:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>
 <tr><td>Рамка фокусу на картці</td><td><code>--color-focus</code> #23211D</td><td><code>--color-card-bg</code> #FFFFFF</td><td class="cpt-num">16,07:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>
 <tr><td>Межа повідомлення про помилку</td><td><code>--color-error-border</code> #B42318</td><td><code>--color-card-bg</code> #FFFFFF</td><td class="cpt-num">6,57:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>
@@ -562,7 +560,7 @@ body { margin: 0; background: var(--color-page-bg) var(--texture-grain) 0 0 / va
 <tr><td>Найслабший прапорець — «Курси» на столі</td><td><code>--color-cat-courses</code> #B58414</td><td><code>--color-page-bg</code> #F4F4F1</td><td class="cpt-num">3,04:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>
 <tr><td>Статус процесу на столі: «Готуємо архів…», «Завантажуємо Шухляду…»</td><td><code>--color-progress</code> #4A4740</td><td><code>--color-page-bg</code> #F4F4F1</td><td class="cpt-num">8,41:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
 <tr><td>Статус процесу на аркуші, «Видаляємо…»</td><td><code>--color-progress</code> #4A4740</td><td><code>--color-card-bg</code> #FFFFFF</td><td class="cpt-num">9,27:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
-<tr><td>Позначка «зроблено» на столі: «Архів уже забрано»</td><td><code>--color-success</code> #1F6A3A</td><td><code>--color-page-bg</code> #F4F4F1</td><td class="cpt-num">5,99:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
+<tr><td>Позначка «зроблено» на столі: «Архів вже забрано»</td><td><code>--color-success</code> #1F6A3A</td><td><code>--color-page-bg</code> #F4F4F1</td><td class="cpt-num">5,99:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
 <tr><td>Позначка «зроблено» й «Збережено» на аркуші</td><td><code>--color-success</code> #1F6A3A</td><td><code>--color-card-bg</code> #FFFFFF</td><td class="cpt-num">6,60:1</td><td class="cpt-num">4,5:1 текст</td><td>проходить</td></tr>
 <tr><td>Доріжка вимкненого перемикача «Вже переглянуто»</td><td><code>--color-control-off</code> #8A867E</td><td><code>--color-card-bg</code> #FFFFFF</td><td class="cpt-num">3,63:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>
 <tr><td>Повзунок увімкненого перемикача</td><td><code>--color-card-bg</code> #FFFFFF</td><td><code>--color-control-on</code> #23211D</td><td class="cpt-num">16,07:1</td><td class="cpt-num">3:1 графіка</td><td>проходить</td></tr>

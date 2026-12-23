@@ -17,7 +17,7 @@
 .sidebar a[aria-current="page"] { background: var(--color-active-bg); border-color: transparent; font-weight: var(--font-weight-600); } /* поточний розділ — біла плашка й вага, без тіні */
 .sidebar footer { margin-top: auto; padding-top: var(--space-2); border-top: var(--border-1) solid var(--color-border); }
 /* «Акаунт» прилипає до низу вікна, поки сайдбар довший за екран: з кожним новим тегом він сповзав під згин, а Шухляду відкривають і на чужому комп'ютері, де треба швидко вийти (critique №4 F7, 2026-12-22). Тло — стіл, щоб теги не просвічували */
-.sidebar footer { position: sticky; bottom: 0; padding-bottom: var(--space-2); background: var(--color-page-bg) var(--texture-grain) 0 0 / var(--size-220) var(--size-220) repeat; } /* те саме зерно, що на столі (.device) — без пласкої смуги */
+.sidebar footer { position: sticky; bottom: 0; padding-bottom: var(--space-2); background: var(--color-page-bg) var(--image-page-grain) 0 0 / var(--size-220) var(--size-220) repeat; } /* те саме зерно, що на столі (.device) — без пласкої смуги */
 .sidebar footer a { justify-content: flex-start; align-items: center; }
 .sidebar footer a::before { --ico: var(--icon-user-circle); margin-right: 0; }
 .sidebar--phone { background: var(--color-card-bg); }

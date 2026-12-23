@@ -5,7 +5,7 @@
 
 /* Поле вставки · PasteField (варіант TextField) — головна дія: піднятий аркуш з іконкою посилання, під ним світло лампи */
 .paste-field { position: relative; isolation: isolate; }
-.paste-field::before { content: ""; position: absolute; inset: calc(-1 * var(--space-7)) calc(-1 * var(--space-8)); z-index: -1; pointer-events: none; background: radial-gradient(ellipse 50% 60% at 50% 55%, var(--color-lamp-glow), var(--color-lamp-glow-edge) 70%); }
+.paste-field::before { content: ""; position: absolute; inset: calc(-1 * var(--space-7)) calc(-1 * var(--space-8)); z-index: var(--z-index-minus-1); pointer-events: none; background: radial-gradient(var(--gradient-lamp-shape), var(--color-lamp-glow), var(--color-lamp-glow-edge) var(--gradient-lamp-stop)); }
 .paste-field input {
   width: 100%; font: inherit; color: var(--color-text);
   padding: var(--space-3) var(--space-4) var(--space-3) calc(var(--space-5) + var(--size-20) + var(--space-3));

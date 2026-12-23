@@ -29,11 +29,9 @@
   /* Шум зерна паперу (#241F1A, L* 12) записано всередині --texture-grain: SVG у data-URI не читає var() */
   --cream-91: #ECE5D3;
   --green-39: #1F6A3A;
-  --green-95: #E8F3EC;
   --red-40: #B42318;
   --red-49: #C9473C;
   --red-54: #C0675E;
-  --red-95: #FDECEA;
   /* Категорії: приглушений тон, розведений за світлістю L* 35–58 (рішення PM 2026-12-04); кожен ≥ 3:1 на білому й на столі */
   --berry-35: #8E2F5B;
   --grass-55: #6E8F3E;
@@ -43,38 +41,6 @@
   --mustard-58: #B58414;  /* запропоноване #D6A21F давало 2,3:1 — затемнено до 3:1 */
   --teal-52: #1F8A87;
   --taupe-56: #8A857C;    /* майже як --grey-56 (аудит Д12): на одиницю в зеленому. Лишено окремо — рішення PM 2026-12-20, Р-11 */
-  /* Темна тема — ТИМЧАСОВО, стрес-тест semantic-рівня (2026-12-23). У продукті одна тема (бриф §6.2); після тесту ці відтінки прибираємо */
-  --ink-92: #ECE8E0;
-  --ink-80: #C9C3B8;
-  --ink-68: #ABA59B;
-  --ink-62: #9C968C;
-  --ink-52: #807A71;
-  --night-7: #161412;
-  --night-10: #1C1A17;
-  --night-16: #2A2723;
-  --night-20: #322F2A;
-  --night-24: #3B3732;
-  --night-28: #46423C;
-  --night-36: #58534C;
-  --night-0-rgb: 8, 7, 6;
-  --green-75: #74C98E;
-  --green-20: #1D3626;
-  --red-68: #F08A7E;
-  --red-20: #3E1E1A;
-  --red-30: #8A2219;
-  --cream-30: #4D4431;
-  --berry-62: #D27BA3;
-  --grass-65: #93B35D;
-  --blue-64: #7EA4DC;
-  --lavender-66: #AC9BE6;
-  --brick-62: #E3804F;
-  --mustard-70: #D4A73D;
-  --teal-62: #45B2AE;
-  --taupe-63: #A39E94;
-  /* Значки тлом поля для темної теми: обведення #ABA59B (= --ink-68), бо data-URI не читає var() */
-  --icon-magnifier-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23ABA59B' stroke-linecap='round' stroke-width='1.5'%3E%3Ccircle cx='11.5' cy='11.5' r='9.5'/%3E%3Cpath d='M18.2168 18.2178L21.9994 22.0004'/%3E%3C/g%3E%3C/svg%3E");
-  --icon-link-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23ABA59B' stroke-linecap='round' stroke-width='1.5'%3E%3Cpath d='M10.0464 14C8.54044 12.4882 8.67609 9.90087 10.3494 8.22108L15.197 3.35462C16.8703 1.67483 19.4476 1.53865 20.9536 3.05046C22.4596 4.56228 22.3239 7.14956 20.6506 8.82935L18.2268 11.2626'/%3E%3Cpath d='M13.9536 10C15.4596 11.5118 15.3239 14.0991 13.6506 15.7789L11.2268 18.2121L8.80299 20.6454C7.12969 22.3252 4.55237 22.4613 3.0464 20.9495C1.54043 19.4377 1.67609 16.8504 3.34939 15.1706L5.77323 12.7373'/%3E%3C/g%3E%3C/svg%3E");
-  --icon-chevron-down-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23ABA59B' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m19 9l-7 6l-7-6'/%3E%3C/svg%3E");
   /* Кольори для rgba(): канали без прозорості */
   --brown-25-rgb: 84, 52, 24;     /* тепла тінь і затемнення: сіра холодить (рішення PM 2026-12-04) */
   --amber-88-rgb: 255, 214, 150;  /* світло лампи */
@@ -125,7 +91,6 @@
   --size-80: 80px;      /* з класів кіта: ширина заглушки-пігулки (64 + 16) — аудит З2 */
   --size-88: 88px;
   --size-90: 90px;      /* з класів кіта: заглушка лічильника (64 + 24 + 2) — аудит З2 */
-  --size-96: 96px;
   --size-104: 104px;
   --size-140: 140px;
   --size-176: 176px;
@@ -139,6 +104,7 @@
   --size-35pct: 35%;    /* з класів кіта: ширина другої смуги заглушки картки — аудит З3 */
   --size-55pct: 55%;    /* з класів кіта: ширина першої смуги — аудит З3 */
   --aspect-1-1: 1 / 1;
+  --aspect-81-57: 81 / 57; /* знак design-system/logo.svg (viewBox 81 × 57): .logo-mark::before (аудит 2026-12-23: було calc(* 81 / 57) у класі) */
   --aspect-4-3: 4 / 3;    /* ілюстрація «не вдалося» в стовпчик з текстом, над заголовком (телефон, «Вхід»): квадрат без порожніх полів згори й знизу (рішення PM 2026-12-21) */
   /* Решта чисел у класах кіта (аудит З3) — не розміри, а форма одного правила: z-index 30 у «До поля вставки», повороти −90° і 180° стрілок,
      line-height 1 кнопок меню. Зсуви значків (−2, −3, −4 px) і 26 px «Закрити» складено з --space-* і --border-1: окремих значень вони не мають */
@@ -163,9 +129,23 @@
   --line-height-150: 1.5;
 
   /* ---------- Прозорість ---------- */
+  --opacity-0: 0;
+  --opacity-8: 0.08;
+  --opacity-10: 0.10;
+  --opacity-12: 0.12;
+  --opacity-14: 0.14;
+  --opacity-18: 0.18;
   --opacity-22: 0.22;   /* приглушені прапорці зрізу на «Пошуку», де знайдене підсвічується (було --chart-series-dimmed-opacity; екрани ще не вживають) */
   --opacity-45: 0.45;   /* зведено: --opacity-disabled і --opacity-inert мали те саме значення без зв'язку (аудит Р19) */
+  --opacity-34: 0.34;
+  --opacity-40: 0.4;
   --opacity-60: 0.6;
+
+  /* ---------- Шари (z-index). Окрема шкала, щоб шари не записували числами в класах (аудит 2026-12-23) ---------- */
+  --z-index-minus-1: -1; /* під елементом: світло лампи під полем вставки */
+  --z-index-1: 1;        /* над розтягнутим посиланням картки й над шаром: теги, кнопки, «Закрити» */
+  --z-index-2: 2;        /* підпис прапорця зрізу над сусідами */
+  --z-index-30: 30;      /* «До поля вставки» — над усім */
 
   /* ---------- Рух ---------- */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -174,15 +154,15 @@
   --duration-700: 700ms;
   --duration-10000: 10000ms; /* час життя підтвердження: «Збережено в Шухляді» (рішення PM 2026-12-23), «Тег видалено», «Посилання видалено» (бриф §3.2) — смужка .notice--timed (critique №5 F9) */
 
-  /* ---------- Глибина: три рівні (рішення PM 2026-12-04) — плоский, піднятий, піднятий під курсором ---------- */
-  --elevation-flat: none;
-  --elevation-raised: 0 1px 2px rgba(var(--brown-25-rgb), 0.10), 0 4px 12px rgba(var(--brown-25-rgb), 0.08);
-  --elevation-raised-hover: 0 2px 4px rgba(var(--brown-25-rgb), 0.12), 0 10px 24px rgba(var(--brown-25-rgb), 0.12);
-  /* Тінь під стосом аркушів кнопки (DESIGN.md, «Кнопки»): головна й небезпечна — темніша, паперова — м'якша; натиснута — коротша */
-  --elevation-stack: 0 8px 12px rgba(var(--brown-25-rgb), 0.18);
-  --elevation-stack-soft: 0 8px 12px rgba(var(--brown-25-rgb), 0.14);
-  --elevation-stack-pressed: 0 2px 4px rgba(var(--brown-25-rgb), 0.14);
-  --elevation-stack-pressed-soft: 0 2px 4px rgba(var(--brown-25-rgb), 0.10);
+  /* ---------- Глибина: форма тіні без кольору. Колір і самі рівні --elevation-* — у SEMANTIC, «Глибина» (аудит 2026-12-23) ---------- */
+  --shadow-1: 0 1px 2px;
+  --shadow-2: 0 2px 4px;
+  --shadow-4: 0 4px 12px;
+  --shadow-8: 0 8px 12px;
+  --shadow-10: 0 10px 24px;
+  /* Світло лампи під полем вставки: форма й край кола (аудит 2026-12-23: було числами в .paste-field::before) */
+  --gradient-lamp-shape: ellipse 50% 60% at 50% 55%;
+  --gradient-lamp-stop: 70%;
 
   /* ---------- Зображення ---------- */
   /* Зерно паперу (рішення PM 2026-12-03, як на craft.do): шум #241F1A з прозорістю 0–11,5 %; найтемніша точка — у contrast.mjs */
@@ -224,9 +204,12 @@
   --color-skeleton: var(--grey-86);     /* статус «Завантаження, заглушка», Р5: .skeleton, .link-card--skeleton, .sidebar--loading. Окрема роль: заливка, а не межа */
   --color-tooltip-bg: var(--grey-13);   /* Р3, одне вживання: .spine__flags li[data-label]:hover::after — підпис прапорця зрізу. Окрема роль: темна плашка над графіком, не текст */
   --color-tooltip-text: var(--grey-100);/* Р4, те саме вживання */
-  --color-scrim: rgba(var(--brown-25-rgb), 0.4);      /* одне вживання: .mobile-nav__scrim. Окрема роль: затемнення під меню на телефоні — тепле, як тіні (рішення PM 2026-12-10: чорне холодило) */
-  --color-lamp-glow: rgba(var(--amber-88-rgb), 0.34); /* 0,12 → 0,34 (critique F12, 2026-12-22: світла не було видно, поле вставки й пошук читалися рівними). Аудит З4, одне вживання: .paste-field::before через --glow-lamp. Окрема роль: «коло світла від лампи» під полем вставки — тепло напряму (бриф §6.2) */
-  --color-lamp-glow-edge: rgba(var(--amber-88-rgb), 0);  /* те саме вживання: край кола світла — той самий колір, повністю прозорий */
+  --color-scrim: rgba(var(--color-shadow-rgb), var(--opacity-40));      /* одне вживання: .mobile-nav__scrim. Окрема роль: затемнення під меню на телефоні — тепле, як тіні (рішення PM 2026-12-10: чорне холодило) */
+  --color-lamp-glow: rgba(var(--amber-88-rgb), var(--opacity-34)); /* 0,12 → 0,34 (critique F12, 2026-12-22: світла не було видно, поле вставки й пошук читалися рівними). Аудит З4, одне вживання: .paste-field::before через --glow-lamp. Окрема роль: «коло світла від лампи» під полем вставки — тепло напряму (бриф §6.2) */
+  --color-lamp-glow-edge: rgba(var(--amber-88-rgb), var(--opacity-0));  /* те саме вживання: край кола світла — той самий колір, повністю прозорий */
+
+  /* ---------- Зображення з кольором ---------- */
+  --image-page-grain: var(--texture-grain);  /* зерно паперу на столі: .device (_frame.css), .sidebar footer. Колір шуму зашито в SVG, тож тема міняє сам файл (аудит 2026-12-23: компоненти брали primitive напряму) */
 
   /* ---------- Значки тлом поля ---------- */
   /* Значок, що стоїть тлом поля, а не маскою: колір обведення зашито в SVG, тож тема міняє сам значок. Раніше поля брали primitive --icon-* напряму — тема не могла їх перефарбувати (стрес-тест темою, 2026-12-23) */
@@ -247,7 +230,7 @@
   --color-action-paper: var(--grey-100);/* §3 «Дія — звичайна, паперова»: .button, .sheet-header--link a.button, кнопка «Фільтри» на телефоні. Межа — --color-border-strong */
   --color-action-paper-edge: var(--grey-80); /* Р9, одне вживання: край аркушів паперової кнопки (--shadow-button-sheets → .button). Значення спільне з --color-chart-grid, роль інша */
   --color-danger: var(--red-40);        /* §3 «Дія — небезпечна»: .button--danger, .confirm-dialog .button--primary — «Видалити назавжди» */
-  --color-on-danger: var(--grey-100);
+  --color-on-danger: var(--grey-100);   /* текст небезпечної кнопки: .button--danger, .confirm-dialog .button--primary — «Видалити назавжди» */
   --color-danger-sheet: var(--red-49);  /* одне вживання: аркуші стосу під небезпечною кнопкою (--shadow-button-danger). Окрема роль — та сама причина, що в --color-action-sheet */
   --color-danger-edge: var(--red-54);   /* те саме вживання: край аркушів, 3,57:1 на столі */
   --color-focus: var(--grey-13);        /* §3 «поруч, але не дія», одне вживання: :focus-visible. Окрема роль: фокус має бути видно на будь-якому тлі, хоч би якого кольору стала дія */
@@ -265,16 +248,25 @@
   --color-border-field: var(--grey-56); /* Д1, одне вживання: .paste-field input. Окрема роль: межа поля вставки — тихіша за інші поля, бо його виділяють лампа й тінь (рішення PM 2026-12-10, 2026-12-20) */
   --color-chart-grid: var(--grey-80);   /* одне вживання: поділки місяців .spine__months span. Окрема роль графіка: лінія під даними, а не межа елемента */
 
+  /* ---------- Глибина: три рівні (рішення PM 2026-12-04) — плоский, піднятий, піднятий під курсором ---------- */
+  /* Semantic, бо несе колір: тінь тепла, коричнева (рішення PM 2026-12-04); форма — primitive --shadow-*, прозорість — --opacity-*. Раніше колір був зашитий у primitive, і тема не могла змінити тінь (стрес-тест темою, аудит 2026-12-23) */
+  --color-shadow-rgb: var(--brown-25-rgb);  /* канали кольору тіні й затемнення: --elevation-*, --color-scrim */
+  --elevation-flat: none;                   /* плоский: поле пошуку, текстові поля, повідомлення в картці */
+  --elevation-raised: var(--shadow-1) rgba(var(--color-shadow-rgb), var(--opacity-10)), var(--shadow-4) rgba(var(--color-shadow-rgb), var(--opacity-8));        /* піднятий: картка, поле вставки, аркуш повідомлення */
+  --elevation-raised-hover: var(--shadow-2) rgba(var(--color-shadow-rgb), var(--opacity-12)), var(--shadow-10) rgba(var(--color-shadow-rgb), var(--opacity-12)); /* під курсором і шар: картка під курсором, шар, «До поля вставки» */
+  /* Тінь під стосом аркушів кнопки (DESIGN.md, «Кнопки»): головна й небезпечна — темніша, паперова — м'якша; натиснута — коротша */
+  --elevation-stack: var(--shadow-8) rgba(var(--color-shadow-rgb), var(--opacity-18));                 /* головна й небезпечна кнопка */
+  --elevation-stack-soft: var(--shadow-8) rgba(var(--color-shadow-rgb), var(--opacity-14));            /* паперова кнопка */
+  --elevation-stack-pressed: var(--shadow-2) rgba(var(--color-shadow-rgb), var(--opacity-14));         /* головна й небезпечна, натиснута */
+  --elevation-stack-pressed-soft: var(--shadow-2) rgba(var(--color-shadow-rgb), var(--opacity-10));    /* паперова, натиснута */
+
   /* ---------- Статуси продукту (§3, таблиця «Статуси продукту»; карта «сутність → статус» — нижче) ---------- */
   --color-progress: var(--grey-30);     /* «Триває»: .status-badge, .hint--busy, .text-field__status--busy, .spine--loading .spine__title, .notice--busy (Д3) */
-  --color-progress-bg: var(--grey-96);  /* «Триває», одне вживання: тло .status-badge. Окрема роль: тло бейджа статусу, а не стіл */
+  --color-badge-bg: var(--grey-96);     /* тло бейджа статусу: .status-badge («Зберігаємо…», «Скасовуємо…» — «Триває») і .match-note--similar («лише схожі» — «Спокійний»). Одна роль замість --color-progress-bg і --color-neutral-bg: це було те саме тло під двома назвами (аудит 2026-12-23) */
   --color-success: var(--green-39);     /* «Вдалося»: .notice--success, .text-field__status, .hint--done */
-  --color-success-bg: var(--green-95);  /* «Вдалося»: тло бейджа. На екранах не стоїть (аудит, рядок «Вдалося»), лишено для бейджа й перевірки контрасту */
   --color-error: var(--red-40);         /* «Не вдалося»: .notice--error — знак і заголовок */
-  --color-error-bg: var(--red-95);      /* «Не вдалося»: тло бейджа. На екранах не стоїть (аудит, рядок «Не вдалося») */
   --color-error-border: var(--red-40);  /* «Помилка в полі»: [aria-invalid="true"] у .paste-field і .text-field */
   --color-neutral: var(--grey-39);      /* «Спокійний», одне вживання: бейдж «лише схожі» .match-note--similar. Окрема роль: спокійний статус з тлом; решта спокійних — без тону (Notice без модифікатора) */
-  --color-neutral-bg: var(--grey-96);   /* те саме вживання */
   --color-marker: var(--grey-39);       /* «Позначка людини», одне вживання: «Вже переглянуто» .link-meta [data-status="seen"]. «Змінено щойно» на тому самому тлі — основним текстом */
   --color-marker-bg: var(--cream-91);   /* «Позначка людини», Д4: [data-status="seen"], .text-field__source[data-status="changed"], «додано щойно» [data-when="now"] */
   --color-highlight: var(--cream-91);   /* Р7, «Результат пошуку»: ::selection, mark у .link-card і .match-note. Те саме значення, що в маркера, роль інша: виділення тексту, а не позначка */
@@ -298,78 +290,4 @@
   --color-cat-courses: var(--mustard-58);   /* Курси */
   --color-cat-shop: var(--teal-52);         /* Покупки */
   --color-cat-other: var(--taupe-56);       /* Інше */
-}
-
-/* ======================================================================
-   ТЕМНА ТЕМА — ТИМЧАСОВО: стрес-тест semantic-рівня (2026-12-23). У продукті одна, світла тема (бриф §6.2).
-   Перевизначає лише semantic-ролі; компоненти не знають, яка тема. Після тесту блок прибираємо.
-   ====================================================================== */
-[data-theme="dark"] {
-  /* Фон */
-  --color-page-bg: var(--night-10);
-  --color-card-bg: var(--night-16);
-  --color-field-bg: var(--night-16);
-  --color-field-quiet-bg: var(--night-24);
-  --color-active-bg: var(--night-28);
-  --color-muted-bg: var(--night-20);
-  --color-tag-bg: var(--night-24);
-  --color-tag-bg-hover: var(--night-28);
-  --color-skeleton: var(--night-24);
-  --color-tooltip-bg: var(--ink-92);
-  --color-tooltip-text: var(--night-10);
-  --color-scrim: rgba(var(--night-0-rgb), 0.6);
-  --color-lamp-glow: rgba(var(--amber-88-rgb), 0.14);
-  /* Значки тлом поля */
-  --image-field-search: var(--icon-magnifier-light);
-  --image-field-link: var(--icon-link-light);
-  --image-field-select: var(--icon-chevron-down-light);
-  /* Текст */
-  --color-text: var(--ink-92);
-  --color-text-muted: var(--ink-68);
-  --color-icon: var(--ink-68);
-  /* Дія */
-  --color-action: var(--ink-92);
-  --color-on-action: var(--night-10);
-  --color-action-sheet: var(--ink-62);
-  --color-action-edge: var(--ink-52);
-  --color-action-paper: var(--night-20);
-  --color-action-paper-edge: var(--night-36);
-  --color-danger: var(--red-40);
-  --color-on-danger: var(--ink-92);
-  --color-danger-sheet: var(--red-30);
-  --color-danger-edge: var(--red-68);
-  --color-focus: var(--ink-92);
-  --color-control-on: var(--ink-92);
-  --color-control-off: var(--ink-52);
-  /* Посилання */
-  --color-link: var(--ink-92);
-  --color-link-underline: var(--ink-62);
-  /* Межі */
-  --color-border: var(--night-28);
-  --color-border-strong: var(--ink-92);
-  --color-border-input: var(--ink-62);
-  --color-border-field: var(--ink-52);
-  --color-chart-grid: var(--night-36);
-  /* Статуси */
-  --color-progress: var(--ink-80);
-  --color-progress-bg: var(--night-20);
-  --color-success: var(--green-75);
-  --color-success-bg: var(--green-20);
-  --color-error: var(--red-68);
-  --color-error-bg: var(--red-20);
-  --color-error-border: var(--red-68);
-  --color-neutral: var(--ink-68);
-  --color-neutral-bg: var(--night-20);
-  --color-marker: var(--ink-80);
-  --color-marker-bg: var(--cream-30);
-  --color-highlight: var(--cream-30);
-  /* Категорії: світліші тони, щоб прапорець тримав ≥ 3:1 на темному аркуші й столі */
-  --color-cat-films: var(--berry-62);
-  --color-cat-places: var(--grass-65);
-  --color-cat-articles: var(--blue-64);
-  --color-cat-docs: var(--lavender-66);
-  --color-cat-events: var(--brick-62);
-  --color-cat-courses: var(--mustard-70);
-  --color-cat-shop: var(--teal-62);
-  --color-cat-other: var(--taupe-63);
 }

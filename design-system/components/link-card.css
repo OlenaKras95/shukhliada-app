@@ -26,10 +26,10 @@
 .link-card :is(h3, h4) { margin: 0; font-family: var(--font-literata); font-size: var(--font-size-16); font-weight: var(--font-weight-500); line-height: var(--line-height-130); }
 .link-card :is(h3, h4) a { color: var(--color-text); text-decoration: none; }
 .link-card :is(h3, h4) a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-md); } /* аркуш відкривається кліком будь-де */
-.link-card :is(.tag-list a, .button) { position: relative; z-index: 1; }
+.link-card :is(.tag-list a, .button) { position: relative; z-index: var(--z-index-1); }
 /* Де знайшлося · MatchNote — тихий рядок під карткою; у «Схожих» — бейдж */
 .match-note { margin: var(--space-0-5) 0 0; font-size: var(--font-size-13); color: var(--color-text); }
-.match-note--similar { display: inline-block; margin-top: var(--space-1); padding: var(--space-0-5) var(--space-2); border-radius: var(--radius-sm); background: var(--color-neutral-bg); color: var(--color-neutral); }
+.match-note--similar { display: inline-block; margin-top: var(--space-1); padding: var(--space-0-5) var(--space-2); border-radius: var(--radius-sm); background: var(--color-badge-bg); color: var(--color-neutral); }
 .link-card mark, .match-note mark { background: var(--color-highlight); color: var(--color-text); font-weight: var(--font-weight-600); text-decoration: none; padding: 0; border-radius: 0; }
 /* Назва картки — без одного короткого слова в останньому рядку («л», «IMDb») */
 .link-card :is(h3, h4) { text-wrap: balance; }

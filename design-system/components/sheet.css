@@ -11,7 +11,7 @@
 }
 /* «Закрити» шару — значок × (.button--icon.button--close з простим ×, --icon-close): у заголовку «Посилання» лишається одне текстове посилання — адреса,
    і вона більше не схожа на «Закрити» (рішення PM 2026-12-22, critique F1). Назву для читалки дає aria-label */
-.sheet__close { position: absolute; top: var(--space-3); right: var(--space-4); margin: 0; z-index: 1; }
+.sheet__close { position: absolute; top: var(--space-3); right: var(--space-4); margin: 0; z-index: var(--z-index-1); }
 .button--close.sheet__close { --ico: var(--icon-close); } /* простий ×, не обведений: інакше той самий значок, що й «очистити запит» просто під ним (рішення PM 2026-12-22, critique F1) */
 .sheet [inert] { opacity: var(--opacity-45); }
 /* Шар на телефоні — на весь екран, без внутрішніх полів аркуша: більше місця під результати; «Закрити» — ціль для пальця */

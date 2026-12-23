@@ -29,7 +29,7 @@
 /* — рішення PM за critique, 2026-12-15 — */
 /* Перехід для клавіатури · SkipLink — «До поля вставки»: захований, з'являється під фокусом над рамкою */
 .skip-link {
-  position: absolute; left: var(--space-3); top: var(--space-3); z-index: 30; padding: var(--space-2) var(--space-4);
+  position: absolute; left: var(--space-3); top: var(--space-3); z-index: var(--z-index-30); padding: var(--space-2) var(--space-4);
   background: var(--color-card-bg); color: var(--color-link); border-radius: var(--radius-sm); box-shadow: var(--elevation-raised-hover);
   font-size: var(--font-size-13); font-weight: var(--font-weight-600); text-decoration: underline; text-underline-offset: var(--size-3);
 }
