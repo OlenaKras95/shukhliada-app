@@ -1,0 +1,16 @@
+/*
+ * Метарядок · LinkMeta — design-system/inventory.md; розмітка — вітрина design-system/docs/.
+ * Колір — лише semantic-ролі (--color-*); геометрія, шрифти, рух і глибина — primitive напряму. Жодного hex, px чи назви шрифту.
+ */
+
+/* Метарядок · LinkMeta — категорія першою, далі сайт і дата через крапку, теги в кінці */
+.link-meta { margin: var(--space-1) 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); font-size: var(--font-size-13); color: var(--color-text-muted); }
+.link-meta > span:not(:last-of-type):not([data-status])::after { content: "·"; margin-left: var(--space-2); color: var(--color-text-muted); }
+.link-meta [data-status="seen"] {
+  display: inline-flex; align-items: center; gap: var(--space-1); padding: 0 var(--space-2); border-radius: var(--radius-sm);
+  background: var(--color-marker-bg); color: var(--color-marker);
+}
+.link-meta [data-status="seen"]::before { content: ""; order: -1; width: var(--size-14); height: var(--size-14); background-color: currentColor; -webkit-mask: var(--icon-eye) center / contain no-repeat; mask: var(--icon-eye) center / contain no-repeat; }
+.link-meta .tag-list { margin-left: var(--space-3); }
+[data-phone] .link-meta { column-gap: var(--space-3); }
+[data-phone] .link-meta > span:not(:last-of-type):not([data-status])::after { content: none; }

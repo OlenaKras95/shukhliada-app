@@ -1,0 +1,21 @@
+/*
+ * Вибір категорії · CategoryPicker — design-system/inventory.md; розмітка — вітрина design-system/docs/.
+ * Колір — лише semantic-ролі (--color-*); геометрія, шрифти, рух і глибина — primitive напряму. Жодного hex, px чи назви шрифту.
+ */
+
+/* Вибір категорії · CategoryPicker — 8 категорій кнопками; у полі — розкривний з «Змінити» */
+.category-picker fieldset { margin: var(--space-2) 0 0; padding: 0; border: 0; min-width: 0; } /* форма вибору: набір кнопок і «Закрити» під ним */
+.category-picker legend { padding: 0; font-size: var(--font-size-14); font-weight: var(--font-weight-600); }
+.category-picker ul { list-style: none; margin: var(--space-1-5) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1-5); }
+.category-picker .button--link { padding-inline: 0; font-weight: var(--font-weight-600); min-height: var(--size-40); } /* «Закрити» — урівень з кнопками */
+.category-picker summary {
+  display: inline-flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); cursor: pointer; list-style: none;
+  background: var(--color-field-bg); border: var(--border-1) solid var(--color-border); border-radius: var(--radius-sm);
+}
+.category-picker summary::-webkit-details-marker { display: none; }
+.category-picker__change { font-size: var(--font-size-13); text-decoration: underline; text-decoration-color: var(--color-link-underline); text-underline-offset: var(--size-3); }
+.category-picker__hint { margin: var(--space-2) 0 0; font-size: var(--font-size-13); color: var(--color-text-muted); }
+[data-phone] .category-picker .button--link { min-height: var(--size-44); }
+/* Вибір категорії — дві рівні колонки, а не рваний ряд */
+[data-phone] .category-picker ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+[data-phone] .category-picker .button--option { justify-content: flex-start; width: 100%; text-align: left; border-radius: var(--radius-sm); } /* у дві колонки назва переноситься — пігулка на два рядки стає краплею, тож звичайний кут (critique №5 F7) */

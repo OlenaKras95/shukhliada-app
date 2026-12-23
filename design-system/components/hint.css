@@ -1,0 +1,20 @@
+/*
+ * Підказка · Hint (порядок — SortHint) — design-system/inventory.md; розмітка — вітрина design-system/docs/.
+ * Колір — лише semantic-ролі (--color-*); геометрія, шрифти, рух і глибина — primitive напряму. Жодного hex, px чи назви шрифту.
+ */
+
+/* Підказка · Hint; порядок · SortHint */
+.hint { margin: var(--space-1-5) 0 0; font-size: var(--font-size-13); color: var(--color-text-muted); }
+.sort-hint { margin: calc(-1 * var(--space-2)) 0 var(--space-4); }
+/* — після critique, 2026-12-15 — */
+/* Статус процесу в підказці («Готуємо архів…», «Виходимо…», «Входимо через Google…») — годинник і колір процесу, як «Зберігаємо…» */
+.hint--busy { color: var(--color-progress); font-weight: var(--font-weight-500); }
+.hint--busy:has(+ .link-list) { margin: 0 0 var(--space-3); } /* «Шукаємо…» над заглушками — з повітрям до списку, як заголовок групи (рішення PM 2026-12-21) */
+.hint--busy::before {
+  content: ""; display: inline-block; width: var(--size-16); height: var(--size-16); margin-right: var(--space-2); vertical-align: calc(var(--space-1) / -1 + var(--border-1));
+  background-color: currentColor; -webkit-mask: var(--icon-clock-circle) center / contain no-repeat; mask: var(--icon-clock-circle) center / contain no-repeat;
+}
+/* — рішення PM за critique, 2026-12-15 — */
+/* Позначка «зроблено» в підказці («Архів уже забрано») — галочка й колір збереженого */
+.hint--done { color: var(--color-success); font-weight: var(--font-weight-500); }
+.hint--done::before { content: ""; display: inline-block; width: var(--size-16); height: var(--size-16); margin-right: var(--space-2); vertical-align: calc(var(--space-1) / -1 + var(--border-1)); background-color: currentColor; -webkit-mask: var(--icon-check-circle) center / contain no-repeat; mask: var(--icon-check-circle) center / contain no-repeat; }

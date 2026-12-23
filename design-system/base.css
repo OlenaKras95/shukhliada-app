@@ -1,0 +1,37 @@
+/*
+ * Основа кіта — те, що не є компонентом: box-sizing, утиліта .vh, перехід для клавіатури SkipLink (утиліта, inventory.md),
+ * колір категорії з data-cat, спільна іконка-маска, фокус. Підключає design-system/index.css першим після tokens.css.
+ * Колір — лише semantic-ролі (--color-*); геометрія, шрифти, рух і глибина — primitive напряму. Жодного hex, px чи назви шрифту.
+ */
+
+*, *::before, *::after { box-sizing: border-box; } /* кіт самодостатній: без цього поле вставки вилазило за аркуш поза каркасом вайрфрейму (вітрина, концепт) */
+.vh { position: absolute; width: var(--border-1); height: var(--border-1); overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:where(p, li, dd, small, label) { text-wrap: pretty; } /* без одного слова в останньому рядку (audit 2026-12-16) */
+::selection { background: var(--color-highlight); color: var(--color-text); }
+:where(a) { color: var(--color-link); } /* посилання в тексті — чорнилом, а не синім браузера; компоненти задають своє (audit 2026-12-16) */
+/* Колір категорії — з даних: будь-який елемент з data-cat задає --cat для себе й нащадків */
+[data-cat="films"] { --cat: var(--color-cat-films); }
+[data-cat="places"] { --cat: var(--color-cat-places); }
+[data-cat="articles"] { --cat: var(--color-cat-articles); }
+[data-cat="docs"] { --cat: var(--color-cat-docs); }
+[data-cat="events"] { --cat: var(--color-cat-events); }
+[data-cat="courses"] { --cat: var(--color-cat-courses); }
+[data-cat="shop"] { --cat: var(--color-cat-shop); }
+[data-cat="other"] { --cat: var(--color-cat-other); }
+/* Іконка маскою: колір — від тексту поруч; яка саме — змінна --ico */
+.notice > :first-child::before,
+.status-badge::before,
+.sidebar footer a::before {
+  content: ""; display: inline-block; width: var(--size-18); height: var(--size-18); flex: none;
+  vertical-align: calc(-1 * var(--space-1)); margin-right: var(--space-3);
+  background-color: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat;
+}
+/* — рішення PM за critique, 2026-12-15 — */
+/* Перехід для клавіатури · SkipLink — «До поля вставки»: захований, з'являється під фокусом над рамкою */
+.skip-link {
+  position: absolute; left: var(--space-3); top: var(--space-3); z-index: 30; padding: var(--space-2) var(--space-4);
+  background: var(--color-card-bg); color: var(--color-link); border-radius: var(--radius-sm); box-shadow: var(--elevation-raised-hover);
+  font-size: var(--font-size-13); font-weight: var(--font-weight-600); text-decoration: underline; text-underline-offset: var(--size-3);
+}
+.skip-link:not(:focus) { width: var(--border-1); height: var(--border-1); padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; box-shadow: none; } /* захований, поки на ньому немає фокуса */
+:focus-visible { outline: var(--border-2) solid var(--color-focus); outline-offset: var(--space-0-5); }

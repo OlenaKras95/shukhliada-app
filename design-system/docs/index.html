@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   Вітрина кіта Шухляди (урок 7, /impeccable extract, 2026-12-14).
-  Підключає лише design-system/tokens.css і design-system/kit.css — без стилів вайрфреймів.
+  Підключає лише design-system/index.css (токени, основа, компоненти з design-system/components/) — без стилів вайрфреймів.
   Склад — design-system/inventory.md: компоненти, що стоять на двох і більше екранах. Тексти — microcopy.md (ключ біля прикладу).
   Розмітку під кожним прикладом показує скрипт унизу: це той самий код, що й приклад.
   Стани взаємодії (hover, focus-visible, disabled) — урок 9; рівні токенів — урок 8; брейкпоінти — урок 10.
@@ -14,38 +14,39 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap">
-<link rel="stylesheet" href="../tokens.css">
-<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="../index.css">
 <link rel="icon" href="../logo-square.png" type="image/png">
 <style>
 /* Лише вигляд самої вітрини; значення — з tokens.css */
-body { margin: 0; background: var(--color-bg) var(--texture-desk) 0 0 / var(--texture-desk-size) repeat; color: var(--color-text); font-family: var(--font-ui); font-size: var(--text-base); line-height: var(--leading-body); }
-.docs { max-width: calc(var(--sidebar-width) * 5); margin: 0 auto; padding: var(--space-8) var(--space-6) var(--space-10); }
-.docs h1 { margin: 0 0 var(--space-3); font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--weight-semibold); }
+body { margin: 0; background: var(--color-page-bg) var(--texture-grain) 0 0 / var(--size-220) var(--size-220) repeat; color: var(--color-text); font-family: var(--font-golos); font-size: var(--font-size-15); line-height: var(--line-height-150); }
+.docs { max-width: calc(var(--size-232) * 5); margin: 0 auto; padding: var(--space-8) var(--space-6) var(--space-10); }
+.docs h1 { margin: 0 0 var(--space-3); font-family: var(--font-literata); font-size: var(--font-size-26); font-weight: var(--font-weight-600); }
 .docs-intro { display: grid; gap: var(--space-2); margin-bottom: var(--space-6); }
 .docs-intro p, .docs-intro ul { margin: 0; }
 .docs-intro ul { padding-left: var(--space-5); }
-.docs-toc { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: 0 0 var(--space-8); padding: 0; list-style: none; font-size: var(--text-sm); }
+.docs-toc { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: 0 0 var(--space-8); padding: 0; list-style: none; font-size: var(--font-size-13); }
 .docs-group { margin-top: var(--space-10); }
-.docs-group > h2 { margin: 0 0 var(--space-2); font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--weight-semibold); }
-.docs-item { margin-top: var(--space-8); padding-top: var(--space-6); border-top: var(--border-width-hairline) solid var(--color-border); }
-.docs-item > h3 { margin: 0; font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--weight-semibold); }
-.docs-item > h3 code { font-family: var(--font-ui); font-size: var(--text-sm); font-weight: var(--weight-regular); color: var(--color-text-muted); }
-.docs-facts { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-1) var(--space-4); margin: var(--space-3) 0 var(--space-4); font-size: var(--text-sm); }
+.docs-group > h2 { margin: 0 0 var(--space-2); font-family: var(--font-literata); font-size: var(--font-size-26); font-weight: var(--font-weight-600); }
+.docs-item { margin-top: var(--space-8); padding-top: var(--space-6); border-top: var(--border-1) solid var(--color-border); }
+.docs-item > h3 { margin: 0; font-family: var(--font-literata); font-size: var(--font-size-18); font-weight: var(--font-weight-600); }
+.docs-item > h3 code { font-family: var(--font-golos); font-size: var(--font-size-13); font-weight: var(--font-weight-400); color: var(--color-text-muted); }
+.docs-facts { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-1) var(--space-4); margin: var(--space-3) 0 var(--space-4); font-size: var(--font-size-13); }
 .docs-facts dt { color: var(--color-text-muted); }
 .docs-facts dd { margin: 0; }
 .docs-demo { margin: var(--space-4) 0 0; }
-.docs-demo > figcaption { margin-bottom: var(--space-2); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
-.docs-demo > figcaption span { font-weight: var(--weight-regular); color: var(--color-text-muted); }
-.docs-stage { padding: var(--space-6); border: var(--border-width-hairline) dashed var(--color-border); border-radius: var(--radius-md); }
-.docs-stage--narrow > * { max-width: calc(var(--sidebar-width) * 3); }
-.docs-stage--phone { width: calc(var(--sidebar-width) + var(--space-10) + var(--space-10) * 2); }
+.docs-demo > figcaption { margin-bottom: var(--space-2); font-size: var(--font-size-13); font-weight: var(--font-weight-600); }
+.docs-demo > figcaption span { font-weight: var(--font-weight-400); color: var(--color-text-muted); }
+.docs-stage { padding: var(--space-6); border: var(--border-1) dashed var(--color-border); border-radius: var(--radius-md); }
+.docs-stage > .sheet { position: relative; } /* на екрані шар — діалог; тут — звичайний блок, тож × шару кріпиться до нього, а не до сторінки */
+.docs-stage--narrow > * { max-width: calc(var(--size-232) * 3); }
+.docs-item code, .docs-demo figcaption { overflow-wrap: anywhere; } /* довгі назви класів переносяться на вузькому екрані */
+.docs-stage--phone { width: calc(var(--size-232) + var(--space-10) + var(--space-10) * 2); max-width: 100%; } /* на вузькому екрані вітрини — не ширше за сторінку */
 .docs-stage--row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-4); }
-.docs-stage--scrim { position: relative; min-height: var(--illustration-min-height); overflow: hidden; padding: 0; }
+.docs-stage--scrim { position: relative; min-height: var(--size-200); overflow: hidden; padding: 0; }
 .docs-stage--scrim .sidebar { position: relative; z-index: 1; }
-.docs-code { margin-top: var(--space-2); font-size: var(--text-xs); }
+.docs-code { margin-top: var(--space-2); font-size: var(--font-size-12); }
 .docs-code summary { cursor: pointer; color: var(--color-text-muted); }
-.docs-code pre { margin: var(--space-2) 0 0; padding: var(--space-3) var(--space-4); overflow-x: auto; background: var(--color-surface); border-radius: var(--radius-sm); white-space: pre-wrap; }
+.docs-code pre { margin: var(--space-2) 0 0; padding: var(--space-3) var(--space-4); overflow-x: auto; background: var(--color-card-bg); border-radius: var(--radius-sm); white-space: pre-wrap; }
 .docs-stage--relative { position: relative; min-height: var(--space-10); }
 </style>
 </head>
@@ -55,9 +56,9 @@ body { margin: 0; background: var(--color-bg) var(--texture-desk) 0 0 / var(--te
   <div class="docs-intro">
     <p>Компоненти напряму «Закладки», витягнуті з головного й контрастного екранів зі станами («Моя Шухляда», «Пошук»), DESIGN.md, <code>inventory.md</code> і <code>microcopy.md</code>. Склад — <code>design-system/inventory.md</code>: компонент, що стоїть на двох і більше екранах; «Разове» сюди не входить.</p>
     <ul>
-      <li>Стилі — <code>design-system/kit.css</code>, один файл, класи компонентів; значення — лише змінні з <code>design-system/tokens.css</code>.</li>
+      <li>Стилі — <code>design-system/index.css</code>: токени <code>tokens.css</code>, основа <code>base.css</code> і файл на кожен компонент у <code>design-system/components/</code>; «Разове» — <code>components/one-off.css</code>. Колір компонент бере лише з semantic-ролей, геометрію — з primitive.</li>
       <li>Усі п'ять екранів беруть вигляд лише з кіта; частини, що стоять на одному екрані чи в одному стані, — у розділі <a href="#one-off">«Разове й рідкісні варіанти»</a>. Напрям цілком — <a href="../../concept.html">концепт «Закладки»</a>.</li>
-      <li>Не тут: стани взаємодії — наведення, фокус, вимкнений (урок 9); два рівні токенів (урок 8); брейкпоінти (урок 10). Телефонні варіанти показано модифікатором.</li>
+      <li>Не тут: стани взаємодії — наведення, фокус, вимкнений (урок 9); брейкпоінти (урок 10). Телефонні варіанти показано модифікатором.</li>
       <li>Під кожним прикладом — «Розмітка»: той самий код, що в прикладі. Біля прикладу — ключ тексту з <code>microcopy.md</code>.</li>
     </ul>
   </div>
@@ -123,6 +124,15 @@ body { margin: 0; background: var(--color-bg) var(--texture-desk) 0 0 / var(--te
   <input id="q-3" type="search" autocomplete="off" placeholder="Шукай — знайдемо й з одруківкою">
   <kbd class="kbd">Ctrl+K</kbd>
 </form>
+      </div></figure>
+      <figure class="docs-demo"><figcaption>У шапці на телефоні — тихе: залите, без рамки, 44 px; біле поле з рамкою лишається одне — поле вставки (critique F1) <span>· common.header.search-* · --color-field-quiet-bg</span></figcaption><div class="docs-stage docs-stage--narrow" data-phone>
+<header class="app-header app-header--phone">
+<form role="search" class="search-field">
+  <label for="q-5" class="vh">Шукати в Шухляді</label>
+  <input id="q-5" type="search" autocomplete="off" placeholder="Шукай — знайдемо й з одруківкою">
+  <kbd class="kbd">Ctrl+K</kbd>
+</form>
+</header>
       </div></figure>
       <figure class="docs-demo"><figcaption>З запитом, у шарі «Пошук» — «×» очистити й підказка клавіш <span>· search.query.value, search.query.clear, search.keys.hint · .search-field__clear</span></figcaption><div class="docs-stage docs-stage--narrow">
 <form role="search" class="search-field">
@@ -269,7 +279,7 @@ body { margin: 0; background: var(--color-bg) var(--texture-desk) 0 0 / var(--te
       <dl class="docs-facts"><dt>Екрани</dt><dd>«Пошук», «Посилання»</dd><dt>Стани екрана</dt><dd>усі</dd><dt>Ілюстрація</dt><dd>ні</dd></dl>
       <figure class="docs-demo"><figcaption>«Пошук» з фільтром категорії <span>· search.head.*, search.layer.close</span></figcaption><div class="docs-stage">
 <div class="sheet" role="dialog" aria-label="Пошук">
-  <a class="sheet__close" href="#sheet">Закрити</a>
+  <a class="button button--icon button--close sheet__close" href="#sheet" aria-label="Закрити">×</a>
   <header class="sheet-header">
     <h2>Фільми й серіали <span class="count">· 12</span></h2>
     <a class="button button--link" href="#sheet">Скинути фільтр</a>
@@ -278,7 +288,7 @@ body { margin: 0; background: var(--color-bg) var(--texture-desk) 0 0 / var(--te
       </div></figure>
       <figure class="docs-demo"><figcaption>«Пошук» з фільтром тегу — і видалення тегу <span>· search.head.delete-tag</span></figcaption><div class="docs-stage">
 <div class="sheet" role="dialog" aria-label="Пошук">
-  <a class="sheet__close" href="#sheet">Закрити</a>
+  <a class="button button--icon button--close sheet__close" href="#sheet" aria-label="Закрити">×</a>
   <header class="sheet-header">
     <h2>карпати <span class="count">· 6</span></h2>
     <a class="button button--link" href="#sheet">Скинути фільтр</a>
@@ -286,15 +296,15 @@ body { margin: 0; background: var(--color-bg) var(--texture-desk) 0 0 / var(--te
   </header>
 </div>
       </div></figure>
-      <figure class="docs-demo"><figcaption>«Посилання» — іконка, назва, адреса, «Відкрити сторінку» <span>· link.head.*</span></figcaption><div class="docs-stage">
-<div class="sheet" role="dialog" aria-label="Посилання">
-  <a class="sheet__close" href="#sheet">Закрити</a>
+      <figure class="docs-demo"><figcaption>«Посилання» — іконка, назва й адреса, що відкриває сторінку; під шапкою — «Зміни зберігаються самі» <span>· link.head.*, link.autosave.hint · .sheet-autosave</span></figcaption><div class="docs-stage">
+<div class="sheet" role="dialog" aria-label="Посилання google.com/maps">
+  <a class="button button--icon button--close sheet__close" href="#sheet" aria-label="Закрити">×</a>
   <header class="sheet-header sheet-header--link">
     <span class="site-icon site-icon--none" aria-hidden="true"></span>
     <h2>google.com/maps</h2>
-    <p class="sheet-header__address"><span class="vh">Адреса:</span> https://www.google.com/maps/place/khanenko-museum</p>
-    <a class="button" href="#sheet">Відкрити сторінку</a>
+    <p class="sheet-header__address"><a href="#sheet" target="_blank" rel="noopener"><span class="vh">Відкрити сторінку в новій вкладці: </span>https://www.google.com/maps/place/khanenko-museum</a></p> <!-- link.head.open: адреса й є посилання на сторінку, з іконкою переходу (рішення PM 2026-12-21) -->
   </header>
+  <p class="hint sheet-autosave">Зміни зберігаються самі</p>
 </div>
       </div></figure>
     </section>
@@ -344,7 +354,7 @@ body { margin: 0; background: var(--color-bg) var(--texture-desk) 0 0 / var(--te
       <dl class="docs-facts"><dt>Екрани</dt><dd>«Моя Шухляда», «Пошук»</dd><dt>Стани екрана</dt><dd>«Моя Шухляда» — усі, крім порожнього; «Пошук» — усі</dd><dt>Ілюстрація</dt><dd>ні</dd></dl>
       <figure class="docs-demo"><figcaption>«Нещодавно додане» <span>· drawer.recent.*</span></figcaption><div class="docs-stage docs-stage--narrow">
 <section aria-labelledby="recent-1">
-  <h2 id="recent-1" class="link-list__title">Нещодавно додане</h2>
+  <h2 id="recent-1" class="link-list__title">Усі посилання</h2>
   <p class="hint sort-hint">новіше першим</p>
   <ol class="link-list">
     <li>
@@ -377,6 +387,12 @@ body { margin: 0; background: var(--color-bg) var(--texture-desk) 0 0 / var(--te
     </li>
   </ol>
 </section>
+      </div></figure>
+      <figure class="docs-demo"><figcaption>Під «Нещодавно доданим» — «Показати ще»: далі старіші, тут же <span>· drawer.recent.more, drawer.recent.shown · .list-more (ActionRow)</span></figcaption><div class="docs-stage docs-stage--narrow">
+<div class="action-row list-more">
+  <button type="button" class="button">Показати ще</button>
+  <p class="hint">Показано 9 з 48</p>
+</div>
       </div></figure>
       <figure class="docs-demo"><figcaption>Група результатів «Пошуку» <span>· search.exact.title</span></figcaption><div class="docs-stage docs-stage--narrow">
 <section class="result-group" aria-label="Точні збіги">
@@ -449,19 +465,6 @@ body { margin: 0; background: var(--color-bg) var(--texture-desk) 0 0 / var(--te
       <span class="date-label" data-when="now">додано щойно</span>
     </div>
     <p class="status-badge" role="status">Беремо назву й опис зі сторінки…</p>
-  </div>
-</article>
-      </div></figure>
-      <figure class="docs-demo"><figcaption>«Вже в Шухляді» — обведена <span>· data-duplicate</span></figcaption><div class="docs-stage docs-stage--narrow">
-<article class="link-card" data-duplicate>
-  <img class="site-icon" src="../../wireframes/favicons/imdb.com.png" alt="">
-  <div class="link-card__text">
-    <h3><a href="#link-card">Interstellar (2014) — IMDb</a></h3>
-    <div class="link-meta">
-      <span>imdb.com</span>
-      <span class="category-flag" data-cat="films"><span class="vh">Категорія: </span>Фільми й серіали</span>
-      <span class="date-label">додано сьогодні</span>
-    </div>
   </div>
 </article>
       </div></figure>
@@ -604,7 +607,8 @@ body { margin: 0; background: var(--color-bg) var(--texture-desk) 0 0 / var(--te
   <h2 id="save-1" class="vh">Зберегти посилання</h2>
   <form>
     <label for="paste-1">Встав посилання — і воно вже в Шухляді</label>
-    <input id="paste-1" name="link" type="text" inputmode="url" autocomplete="off" placeholder="наприклад, youtube.com/watch?v=…">
+    <input id="paste-1" name="link" type="text" inputmode="url" autocomplete="off" placeholder="як-от youtu.be/…">
+    <button type="button" class="button paste-field__paste" aria-controls="paste-1">Вставити</button> <!-- drawer.paste.button: лише на телефоні — вставка без довгого дотику й клавіатури (Clipboard API; на iPhone система ще раз питає «Вставити») [?] critique №4 F5 -->
     <p class="hint">Або натисни <kbd class="kbd">Ctrl+V</kbd> будь-де в Шухляді</p>
   </form>
 </section>
@@ -615,6 +619,7 @@ body { margin: 0; background: var(--color-bg) var(--texture-desk) 0 0 / var(--te
   <form>
     <label for="paste-2">Встав посилання — і воно вже в Шухляді</label>
     <input id="paste-2" name="link" type="text" inputmode="url" autocomplete="off" value="купити квитки на суботу" aria-invalid="true">
+    <button type="button" class="button paste-field__paste" aria-controls="paste-2">Вставити</button> <!-- drawer.paste.button: лише на телефоні — вставка без довгого дотику й клавіатури (Clipboard API; на iPhone система ще раз питає «Вставити») [?] critique №4 F5 -->
   </form>
 </section>
       </div></figure>
@@ -719,6 +724,15 @@ body { margin: 0; background: var(--color-bg) var(--texture-desk) 0 0 / var(--te
   <small class="text-field__source">Сайт незнайомий — тому «Інше»</small>
 </fieldset>
       </div></figure>
+      <figure class="docs-demo"><figcaption>Категорію змінено людиною — позначка, як «Вже переглянуто» <span>· link.category.changed · .text-field__source[data-status="changed"]</span></figcaption><div class="docs-stage">
+<fieldset class="text-field">
+  <legend>Категорія</legend>
+  <details class="category-picker">
+    <summary><span class="category-flag category-flag--mark" data-cat="articles">Статті й ресурси</span> <span class="category-picker__change">Змінити</span></summary>
+  </details>
+  <small class="text-field__source" data-status="changed">Змінено щойно, було «Інше»</small>
+</fieldset>
+      </div></figure>
     </section>
 
     <section class="docs-item" id="kbd">
@@ -739,7 +753,7 @@ body { margin: 0; background: var(--color-bg) var(--texture-desk) 0 0 / var(--te
       <h3>Підтвердження й повідомлення <code>Notice · .notice</code></h3>
       <dl class="docs-facts"><dt>Екрани</dt><dd>усі п'ять</dd><dt>Стани екрана</dt><dd>«Моя Шухляда» — базовий, успіх; «Пошук» — базовий, порожній, завантаження, успіх; «Посилання» — завантаження, успіх; «Акаунт» — порожній, успіх; «Вхід» — базовий, успіх</dd><dt>Ілюстрація</dt><dd>ні</dd></dl>
       <figure class="docs-demo"><figcaption>Успіх — «Збережено в Шухляді» <span>· drawer.saved.* · .notice--success</span></figcaption><div class="docs-stage docs-stage--narrow">
-<aside class="notice notice--success" role="status" aria-label="Збережено в Шухляді">
+<aside class="notice notice--success notice--timed" role="status" aria-label="Збережено в Шухляді">
   <p><b>Збережено в Шухляді</b></p>
   <p>meetup.com · Категорія: <b class="category-flag category-flag--mark" data-cat="events">Події</b></p>
   <div class="action-row">
@@ -756,8 +770,8 @@ body { margin: 0; background: var(--color-bg) var(--texture-desk) 0 0 / var(--te
   <div class="action-row"><a class="button" href="#notice">Перейти до нього</a></div>
 </aside>
       </div></figure>
-      <figure class="docs-demo"><figcaption>Інформація — «Акаунт»; вихід завершено — «Вхід», з галочкою <span>· login.signed-out.*, account.export-empty.*</span></figcaption><div class="docs-stage docs-stage--narrow">
-<aside class="notice notice--success" role="status">
+      <figure class="docs-demo"><figcaption>Спокійний — без тону, з сірим значком «і»: кінцеві статуси й «Забирати поки нічого» <span>· login.signed-out.*, account.export-empty.* · .notice</span></figcaption><div class="docs-stage docs-stage--narrow">
+<aside class="notice" role="status">
   <p><b>На цьому пристрої вхід закрито</b></p>
   <p>Усе збережене на місці — увійди, щоб побачити.</p>
 </aside>
@@ -767,12 +781,12 @@ body { margin: 0; background: var(--color-bg) var(--texture-desk) 0 0 / var(--te
   <div class="action-row"><a class="button button--primary" href="#notice">Зберегти перше посилання</a></div>
 </aside>
       </div></figure>
-      <figure class="docs-demo"><figcaption>Успіх — «Архів завантажено», «Тег видалено» <span>· account.export-done.*, search.tag-deleted.*</span></figcaption><div class="docs-stage docs-stage--narrow">
+      <figure class="docs-demo"><figcaption>Успіх — «Архів завантажено»; спокійний — «Тег видалено»: видалення — факт, а не успіх <span>· account.export-done.*, search.tag-deleted.*</span></figcaption><div class="docs-stage docs-stage--narrow">
 <aside class="notice notice--success" role="status">
   <p><b>Архів завантажено</b></p>
   <p>shukhliada-2026-11-25.csv — у завантаженнях браузера.</p>
 </aside>
-<aside class="notice notice--success" role="status">
+<aside class="notice notice--timed" role="status">
   <p><b>Тег «карпати» видалено</b></p>
   <p>Знято з 6 посилань — самі посилання на місці. Фільтр скинуто: нижче — нещодавно додане з усієї Шухляди.</p>
   <div class="action-row"><a class="button button--link" href="#notice">Закрити</a></div>
@@ -782,6 +796,16 @@ body { margin: 0; background: var(--color-bg) var(--texture-desk) 0 0 / var(--te
 <aside class="notice notice--busy" role="status" aria-busy="true">
   <p><b>Видаляємо…</b></p>
   <p>«Музей Ханенків — Google Карти» зникне з Шухляди назавжди.</p>
+</aside>
+      </div></figure>
+      <figure class="docs-demo"><figcaption>Підказка «на головний екран» — лише на телефоні, після збереження в браузері; на Android — кнопка встановлення, на iPhone — два кроки словами <span>· drawer.install.* · .notice--install</span></figcaption><div class="docs-stage docs-stage--narrow" data-phone>
+<aside class="notice notice--install" role="status" aria-labelledby="install-title-d">
+  <p><b id="install-title-d">Додай Шухляду на головний екран</b></p>
+  <p>Відкриватимеш її, як застосунок, а посилання з Telegram надсилатимеш через «Поділитися → Шухляда».</p>
+  <div class="action-row">
+    <button type="button" class="button button--primary">Додати на головний екран</button>
+    <button type="button" class="button button--link">Закрити</button>
+  </div>
 </aside>
       </div></figure>
     </section>
@@ -849,7 +873,7 @@ body { margin: 0; background: var(--color-bg) var(--texture-desk) 0 0 / var(--te
   <p id="warn-1-text">Тег зніметься з усіх 6 посилань. Самі посилання лишаться в Шухляді. Відновити тег не вийде.</p>
   <div class="action-row">
     <a class="button button--danger" href="#confirm-dialog">Видалити назавжди</a>
-    <a class="button" href="#confirm-dialog">Не видаляти</a>
+    <a class="button" href="#confirm-dialog" autofocus>Не видаляти</a>
   </div>
 </section>
       </div></figure>
@@ -864,7 +888,7 @@ body { margin: 0; background: var(--color-bg) var(--texture-desk) 0 0 / var(--te
   </ul>
   <div class="action-row">
     <a class="button button--danger" href="#confirm-dialog">Видалити назавжди</a>
-    <a class="button" href="#confirm-dialog">Не видаляти</a>
+    <a class="button" href="#confirm-dialog" autofocus>Не видаляти</a>
   </div>
 </section>
       </div></figure>
@@ -949,15 +973,15 @@ body { margin: 0; background: var(--color-bg) var(--texture-desk) 0 0 / var(--te
   </div>
 </div>
       </div></figure>
-      <figure class="docs-demo"><figcaption>Тегів ще немає — іконка <span>· search.no-tags.* · .empty-state--icon .empty-state--tag</span></figcaption><div class="docs-stage docs-stage--narrow">
+      <figure class="docs-demo"><figcaption>Тегів ще немає — мала іконка перед заголовком <span>· search.no-tags.* · .empty-state--icon .empty-state--tag</span></figcaption><div class="docs-stage docs-stage--narrow">
 <div class="empty-state empty-state--icon empty-state--tag" role="status">
   <h3>Тегів ще немає</h3>
   <p>Тег додають на картці — натисни на ній «⋯». А поки гортай нещодавно додане.</p>
 </div>
       </div></figure>
-      <figure class="docs-demo"><figcaption>Нічого не знайшлося — іконка й чипи категорій <span>· search.nothing.*, search.browse.title</span></figcaption><div class="docs-stage docs-stage--narrow">
+      <figure class="docs-demo"><figcaption>Нічого не знайшлося — мала іконка перед заголовком і чипи категорій <span>· search.nothing.*, search.browse.title</span></figcaption><div class="docs-stage docs-stage--narrow">
 <div class="empty-state empty-state--icon empty-state--search" role="status">
-  <h3>Нічого не знайшлося — спробуй інше слово</h3>
+  <h3>Нічого не знайшлося&nbsp;— спробуй інше слово</h3>
   <p>Шукали в назві, описі, адресі, нотатці й тегах.</p>
   <ul class="tag-list" aria-label="Категорії">
     <li><a class="tag-pill tag-pill--category" data-cat="films" href="#empty-state">Фільми й серіали · 12</a></li>
@@ -1018,8 +1042,8 @@ body { margin: 0; background: var(--color-bg) var(--texture-desk) 0 0 / var(--te
   <img class="notice__illustration" loading="lazy" src="../../visuals/error--sheet-slipped-from-stack.png" alt="">
 </div>
       </div></figure>
-      <figure class="docs-demo"><figcaption>«Тег видалено» — з «Закрити», зникає саме за 10 с <span>· search.tag-deleted.* · .notice--success.notice--layer</span></figcaption><div class="docs-stage docs-stage--narrow">
-<div class="notice notice--success notice--layer" role="status">
+      <figure class="docs-demo"><figcaption>«Тег видалено» — з «Закрити», зникає саме за 10 с <span>· search.tag-deleted.* · .notice.notice--layer</span></figcaption><div class="docs-stage docs-stage--narrow">
+<div class="notice notice--layer notice--timed" role="status">
   <p><b>Тег «карпати» видалено</b></p>
   <p>Знято з 6 посилань — самі посилання на місці. Фільтр скинуто: нижче — нещодавно додане з усієї Шухляди.</p>
   <div class="action-row"><a class="button button--link" href="#one-off">Закрити</a></div>
@@ -1045,7 +1069,7 @@ body { margin: 0; background: var(--color-bg) var(--texture-desk) 0 0 / var(--te
   <div class="action-row">
     <a class="button button--primary" href="#one-off">Забрати архів</a>
     <a class="button button--delete" href="#one-off">Видалити без архіву</a>
-    <a class="button" href="#one-off">Не видаляти</a>
+    <a class="button" href="#one-off" autofocus>Не видаляти</a>
   </div>
 </section>
       </div></figure>
@@ -1070,7 +1094,7 @@ body { margin: 0; background: var(--color-bg) var(--texture-desk) 0 0 / var(--te
 
     <section class="docs-item" id="skip-link">
       <h3>Перехід для клавіатури <code>SkipLink · .skip-link</code></h3>
-      <dl class="docs-facts"><dt>Екрани</dt><dd>«Моя Шухляда»</dd><dt>Стани екрана</dt><dd>усі</dd><dt>Ілюстрація</dt><dd>ні</dd></dl>
+      <dl class="docs-facts"><dt>Екрани</dt><dd>«Моя Шухляда»; «Пошук» — <code>--categories</code></dd><dt>Стани екрана</dt><dd>усі</dd><dt>Ілюстрація</dt><dd>ні</dd></dl>
       <figure class="docs-demo"><figcaption>Захований; натисни Tab у цьому блоці — з'явиться в куті <span>· drawer.skip.paste</span></figcaption><div class="docs-stage docs-stage--narrow docs-stage--relative">
 <a class="skip-link" href="#one-off">До поля вставки</a>
       </div></figure>
@@ -1087,7 +1111,7 @@ body { margin: 0; background: var(--color-bg) var(--texture-desk) 0 0 / var(--te
         <button type="reset" class="search-field__clear" aria-label="Очистити запит">×</button>
       </form>
 <p class="hint"><kbd class="kbd">↑</kbd> <kbd class="kbd">↓</kbd> — вибрати · <kbd class="kbd">Enter</kbd> — відкрити · <kbd class="kbd">Esc</kbd> — закрити</p>
-<p class="search-scope">Шукаємо в назві, описі, адресі, нотатці й тегах · знайшлося <b>6 точних</b> і <b>1 схожий</b></p>
+<p class="search-scope">Шукали в назві, описі, адресі, нотатці й тегах · знайшлося <b>6 точних</b> і <b>1 схожий</b></p>
 <details class="search-filters-toggle" open><summary>Фільтри</summary>
       <fieldset class="search-filters">
         <legend class="vh">Фільтри</legend>
@@ -1122,8 +1146,27 @@ body { margin: 0; background: var(--color-bg) var(--texture-desk) 0 0 / var(--te
       <figure class="docs-demo"><figcaption>«Усі 48 за часом» <span>· drawer.edge.*</span></figcaption><div class="docs-stage">
 <figure class="spine" role="img" tabindex="0" aria-label="Усі 48 посилань за датою додавання, новіше ліворуч: листопад — 18, жовтень — 16, вересень — 14. За категоріями: Фільми й серіали — 12, Місця — 7, Статті й ресурси — 13, Документи — 4, Події — 3, Курси — 5, Покупки — 2, Інше — 2">
   <p class="spine__title" aria-hidden="true">Усі 48 за часом</p>
-  <ol class="spine__flags"><li data-cat="films" data-label="Фільми й серіали · додано сьогодні"></li><li data-cat="shop" data-label="Покупки · додано сьогодні"></li><li data-cat="articles" data-label="Статті й ресурси · додано сьогодні"></li><li data-cat="docs" data-label="Документи · додано вчора"></li><li data-cat="places" data-label="Місця · додано вчора"></li><li data-cat="events" data-label="Події · додано 23 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 22 листопада"></li><li data-cat="other" data-label="Інше · додано 20 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 18 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 16 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 14 листопада"></li><li data-cat="places" data-label="Місця · додано 12 листопада"></li><li data-cat="courses" data-label="Курси · додано 11 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 9 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 7 листопада"></li><li data-cat="docs" data-label="Документи · додано 5 листопада"></li><li data-cat="places" data-label="Місця · додано 3 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 1 листопада"></li><li data-cat="events" data-label="Події · додано 31 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 29 жовтня"></li><li data-cat="courses" data-label="Курси · додано 27 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 25 жовтня"></li><li data-cat="shop" data-label="Покупки · додано 23 жовтня"></li><li data-cat="places" data-label="Місця · додано 21 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 19 жовтня"></li><li data-cat="other" data-label="Інше · додано 17 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 15 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 13 жовтня"></li><li data-cat="places" data-label="Місця · додано 11 жовтня"></li><li data-cat="courses" data-label="Курси · додано 9 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 7 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 5 жовтня"></li><li data-cat="docs" data-label="Документи · додано 3 жовтня"></li><li data-cat="places" data-label="Місця · додано 1 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 30 вересня"></li><li data-cat="events" data-label="Події · додано 28 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 26 вересня"></li><li data-cat="courses" data-label="Курси · додано 23 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 21 вересня"></li><li data-cat="places" data-label="Місця · додано 19 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 17 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 14 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 12 вересня"></li><li data-cat="courses" data-label="Курси · додано 10 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 8 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 5 вересня"></li><li data-cat="docs" data-label="Документи · додано 3 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 1 вересня"></li></ol>
+  <ol class="spine__flags" aria-hidden="true"><li data-cat="films" data-label="Фільми й серіали · додано сьогодні"><a href="#spine" tabindex="-1"></a></li><li data-cat="shop" data-label="Покупки · додано сьогодні"><a href="#spine" tabindex="-1"></a></li><li data-cat="articles" data-label="Статті й ресурси · додано сьогодні"><a href="#spine" tabindex="-1"></a></li><li data-cat="docs" data-label="Документи · додано вчора"><a href="#spine" tabindex="-1"></a></li><li data-cat="places" data-label="Місця · додано вчора"><a href="#spine" tabindex="-1"></a></li><li data-cat="events" data-label="Події · додано 23 листопада"><a href="#spine" tabindex="-1"></a></li><li data-cat="articles" data-label="Статті й ресурси · додано 22 листопада"><a href="#spine" tabindex="-1"></a></li><li data-cat="other" data-label="Інше · додано 20 листопада"><a href="#spine" tabindex="-1"></a></li><li data-cat="films" data-label="Фільми й серіали · додано 18 листопада"><a href="#spine" tabindex="-1"></a></li><li data-cat="articles" data-label="Статті й ресурси · додано 16 листопада"><a href="#spine" tabindex="-1"></a></li><li data-cat="films" data-label="Фільми й серіали · додано 14 листопада"><a href="#spine" tabindex="-1"></a></li><li data-cat="places" data-label="Місця · додано 12 листопада"><a href="#spine" tabindex="-1"></a></li><li data-cat="courses" data-label="Курси · додано 11 листопада"><a href="#spine" tabindex="-1"></a></li><li data-cat="films" data-label="Фільми й серіали · додано 9 листопада"><a href="#spine" tabindex="-1"></a></li><li data-cat="articles" data-label="Статті й ресурси · додано 7 листопада"><a href="#spine" tabindex="-1"></a></li><li data-cat="docs" data-label="Документи · додано 5 листопада"><a href="#spine" tabindex="-1"></a></li><li data-cat="places" data-label="Місця · додано 3 листопада"><a href="#spine" tabindex="-1"></a></li><li data-cat="articles" data-label="Статті й ресурси · додано 1 листопада"><a href="#spine" tabindex="-1"></a></li><li data-cat="events" data-label="Події · додано 31 жовтня"><a href="#spine" tabindex="-1"></a></li><li data-cat="films" data-label="Фільми й серіали · додано 29 жовтня"><a href="#spine" tabindex="-1"></a></li><li data-cat="courses" data-label="Курси · додано 27 жовтня"><a href="#spine" tabindex="-1"></a></li><li data-cat="articles" data-label="Статті й ресурси · додано 25 жовтня"><a href="#spine" tabindex="-1"></a></li><li data-cat="shop" data-label="Покупки · додано 23 жовтня"><a href="#spine" tabindex="-1"></a></li><li data-cat="places" data-label="Місця · додано 21 жовтня"><a href="#spine" tabindex="-1"></a></li><li data-cat="films" data-label="Фільми й серіали · додано 19 жовтня"><a href="#spine" tabindex="-1"></a></li><li data-cat="other" data-label="Інше · додано 17 жовтня"><a href="#spine" tabindex="-1"></a></li><li data-cat="articles" data-label="Статті й ресурси · додано 15 жовтня"><a href="#spine" tabindex="-1"></a></li><li data-cat="films" data-label="Фільми й серіали · додано 13 жовтня"><a href="#spine" tabindex="-1"></a></li><li data-cat="places" data-label="Місця · додано 11 жовтня"><a href="#spine" tabindex="-1"></a></li><li data-cat="courses" data-label="Курси · додано 9 жовтня"><a href="#spine" tabindex="-1"></a></li><li data-cat="films" data-label="Фільми й серіали · додано 7 жовтня"><a href="#spine" tabindex="-1"></a></li><li data-cat="articles" data-label="Статті й ресурси · додано 5 жовтня"><a href="#spine" tabindex="-1"></a></li><li data-cat="docs" data-label="Документи · додано 3 жовтня"><a href="#spine" tabindex="-1"></a></li><li data-cat="places" data-label="Місця · додано 1 жовтня"><a href="#spine" tabindex="-1"></a></li><li data-cat="articles" data-label="Статті й ресурси · додано 30 вересня"><a href="#spine" tabindex="-1"></a></li><li data-cat="events" data-label="Події · додано 28 вересня"><a href="#spine" tabindex="-1"></a></li><li data-cat="films" data-label="Фільми й серіали · додано 26 вересня"><a href="#spine" tabindex="-1"></a></li><li data-cat="courses" data-label="Курси · додано 23 вересня"><a href="#spine" tabindex="-1"></a></li><li data-cat="articles" data-label="Статті й ресурси · додано 21 вересня"><a href="#spine" tabindex="-1"></a></li><li data-cat="places" data-label="Місця · додано 19 вересня"><a href="#spine" tabindex="-1"></a></li><li data-cat="films" data-label="Фільми й серіали · додано 17 вересня"><a href="#spine" tabindex="-1"></a></li><li data-cat="articles" data-label="Статті й ресурси · додано 14 вересня"><a href="#spine" tabindex="-1"></a></li><li data-cat="films" data-label="Фільми й серіали · додано 12 вересня"><a href="#spine" tabindex="-1"></a></li><li data-cat="courses" data-label="Курси · додано 10 вересня"><a href="#spine" tabindex="-1"></a></li><li data-cat="films" data-label="Фільми й серіали · додано 8 вересня"><a href="#spine" tabindex="-1"></a></li><li data-cat="articles" data-label="Статті й ресурси · додано 5 вересня"><a href="#spine" tabindex="-1"></a></li><li data-cat="docs" data-label="Документи · додано 3 вересня"><a href="#spine" tabindex="-1"></a></li><li data-cat="articles" data-label="Статті й ресурси · додано 1 вересня"><a href="#spine" tabindex="-1"></a></li></ol>
   <p class="spine__months" aria-hidden="true"><span data-count="18">листопад</span><span data-count="16">жовтень</span><span data-count="14">вересень</span></p>
+</figure>
+<details class="spine-legend"> <!-- на телефоні курсора немає: кольори зрізу розшифровують чипи категорій, кожен відкриває свою категорію (рішення PM 2026-12-22, critique F3) -->
+  <summary>Що означають кольори</summary> <!-- drawer.edge.legend -->
+  <ul class="tag-list tag-list--categories" aria-label="Категорії">
+    <li><a class="tag-pill tag-pill--category" href="#spine" data-cat="films">Фільми й серіали · 12</a></li>
+    <li><a class="tag-pill tag-pill--category" href="#spine" data-cat="places">Місця · 7</a></li>
+    <li><a class="tag-pill tag-pill--category" href="#spine" data-cat="articles">Статті й ресурси · 13</a></li>
+    <li><a class="tag-pill tag-pill--category" href="#spine" data-cat="docs">Документи · 4</a></li>
+    <li><a class="tag-pill tag-pill--category" href="#spine" data-cat="events">Події · 3</a></li>
+    <li><a class="tag-pill tag-pill--category" href="#spine" data-cat="courses">Курси · 5</a></li>
+    <li><a class="tag-pill tag-pill--category" href="#spine" data-cat="shop">Покупки · 2</a></li>
+    <li><a class="tag-pill tag-pill--category" href="#spine" data-cat="other">Інше · 2</a></li>
+  </ul>
+</details>
+      </div></figure>
+      <figure class="docs-demo"><figcaption>«Усі 48 за категоріями» на «Пошуку» · <code>--categories</code> <span>· search.edge.*</span></figcaption><div class="docs-stage">
+<figure class="spine spine--categories" role="img" tabindex="0" aria-label="Усі 48 посилань за категоріями, знайдене підсвічено — 7: Місця — 1, Статті й ресурси — 3, Документи — 1, Покупки — 1, Інше — 1">
+<p class="spine__title" aria-hidden="true">Усі 48 за категоріями</p> <!-- search.edge.title -->
+<ol class="spine__flags" aria-hidden="true"><li data-cat="films" data-label="Фільми й серіали"></li><li data-cat="films" data-label="Фільми й серіали"></li><li data-cat="films" data-label="Фільми й серіали"></li><li data-cat="films" data-label="Фільми й серіали"></li><li data-cat="films" data-label="Фільми й серіали"></li><li data-cat="films" data-label="Фільми й серіали"></li><li data-cat="films" data-label="Фільми й серіали"></li><li data-cat="films" data-label="Фільми й серіали"></li><li data-cat="films" data-label="Фільми й серіали"></li><li data-cat="films" data-label="Фільми й серіали"></li><li data-cat="films" data-label="Фільми й серіали"></li><li data-cat="films" data-label="Фільми й серіали"></li><li data-cat="places" data-found data-label="Місця · знайдено"></li><li data-cat="places" data-label="Місця"></li><li data-cat="places" data-label="Місця"></li><li data-cat="places" data-label="Місця"></li><li data-cat="places" data-label="Місця"></li><li data-cat="places" data-label="Місця"></li><li data-cat="places" data-label="Місця"></li><li data-cat="articles" data-found data-label="Статті й ресурси · знайдено"></li><li data-cat="articles" data-found data-label="Статті й ресурси · знайдено"></li><li data-cat="articles" data-found data-label="Статті й ресурси · знайдено"></li><li data-cat="articles" data-label="Статті й ресурси"></li><li data-cat="articles" data-label="Статті й ресурси"></li><li data-cat="articles" data-label="Статті й ресурси"></li><li data-cat="articles" data-label="Статті й ресурси"></li><li data-cat="articles" data-label="Статті й ресурси"></li><li data-cat="articles" data-label="Статті й ресурси"></li><li data-cat="articles" data-label="Статті й ресурси"></li><li data-cat="articles" data-label="Статті й ресурси"></li><li data-cat="articles" data-label="Статті й ресурси"></li><li data-cat="articles" data-label="Статті й ресурси"></li><li data-cat="docs" data-found data-label="Документи · знайдено"></li><li data-cat="docs" data-label="Документи"></li><li data-cat="docs" data-label="Документи"></li><li data-cat="docs" data-label="Документи"></li><li data-cat="events" data-label="Події"></li><li data-cat="events" data-label="Події"></li><li data-cat="events" data-label="Події"></li><li data-cat="courses" data-label="Курси"></li><li data-cat="courses" data-label="Курси"></li><li data-cat="courses" data-label="Курси"></li><li data-cat="courses" data-label="Курси"></li><li data-cat="courses" data-label="Курси"></li><li data-cat="shop" data-found data-label="Покупки · знайдено"></li><li data-cat="shop" data-label="Покупки"></li><li data-cat="other" data-found data-label="Інше · знайдено"></li><li data-cat="other" data-label="Інше"></li></ol>
 </figure>
       </div></figure>
     </section>

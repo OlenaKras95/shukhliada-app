@@ -1,0 +1,28 @@
+/*
+ * Попередження небезпечної дії · ConfirmDialog — design-system/inventory.md; розмітка — вітрина design-system/docs/.
+ * Колір — лише semantic-ролі (--color-*); геометрія, шрифти, рух і глибина — primitive напряму. Жодного hex, px чи назви шрифту.
+ */
+
+/* Без тону — без кольору (значок «і» — нижче): спокійні кінцеві статуси («Скасовано», «Посилання видалено», «Тег … видалено», «Акаунт видалено», «… вхід закрито»)
+   і «Забирати поки нічого». Видалення й скасування — факт, а не успіх (рішення PM 2026-12-20). Попередження має кошик */
+/* Спокійне повідомлення («Скасовано», «… видалено», «вхід закрито») — темно-сіра іконка «і», як знак у решти повідомлень (рішення PM 2026-12-21; до того — без іконки, Р-1) */
+.notice:not(.notice--link, .notice--success, .notice--search, .notice--busy, .notice--error, .confirm-dialog) { --ico: var(--icon-info-circle); }
+.notice:not(.notice--link, .notice--success, .notice--search, .notice--busy, .notice--error, .confirm-dialog) > :first-child::before { color: var(--color-icon); }
+/* Попередження небезпечної дії · ConfirmDialog — питання з кошиком, пояснення, «Видалити назавжди» кольором помилки */
+.confirm-dialog { --ico: var(--icon-trash); margin-top: var(--space-3); }
+.confirm-dialog > :first-child { margin: 0; font-family: var(--font-literata); font-size: var(--font-size-18); font-weight: var(--font-weight-600); }
+.confirm-dialog > :first-child + p { margin-top: var(--space-1); font-size: var(--font-size-14); }
+.confirm-dialog ul { margin: var(--space-1) 0 0; padding-left: var(--space-5); font-size: var(--font-size-14); }
+.confirm-dialog.notice--busy { --ico: var(--icon-clock-circle); }
+.confirm-dialog .button--primary { background: var(--color-danger); color: var(--color-on-danger); border-color: var(--color-danger); box-shadow: var(--stack-danger); }
+/* «Видаляємо тег…» · ConfirmDialog у процесі — уже не питання, а статус: заголовок шрифтом інтерфейсу, як «Видаляємо…» в Notice--busy,
+   другий рядок — впритул (як у зразку search-loading.html) */
+.confirm-dialog.notice--busy > :first-child { font-family: inherit; font-size: inherit; font-weight: inherit; }
+.confirm-dialog.notice--busy > :first-child + p { margin-top: var(--space-0-5); }
+/* Пропозиція перед небезпечною дією · ConfirmDialog --offer — «Спершу забери архів?»: головна дія тут безпечна («Забрати архів»),
+   тож кнопка — чорнилом, як будь-яка головна дія. Кіт фарбує .button--primary у попередженні кольором помилки (.confirm-dialog .button--primary);
+   червоне лишається тільки в попередженні «назавжди» — «Видалити назавжди» (DESIGN.md, «Небезпечна дія») */
+.confirm-dialog--offer .button--primary { background: var(--color-action); color: var(--color-on-action); border-color: var(--color-action); box-shadow: var(--stack-action); }
+.confirm-dialog .button--primary:active { box-shadow: var(--stack-danger-pressed); }
+/* — доповнено 2026-12-15, переведення решти екранів на кіт — */
+.confirm-dialog--offer .button--primary:active { box-shadow: var(--stack-action-pressed); }

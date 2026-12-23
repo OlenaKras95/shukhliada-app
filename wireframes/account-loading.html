@@ -16,12 +16,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap"> <!-- шрифти напряму «Закладки» -->
-  <link rel="stylesheet" href="../design-system/tokens.css"> <!-- значення напряму «Закладки»: лише звідси -->
   <link rel="icon" href="../design-system/logo-square.png" type="image/png"> <!-- квадратна версія знака для вкладки (DESIGN.md, рядок «Знак у шапці») -->
   <link rel="stylesheet" href="_frame.css">
-  <link rel="stylesheet" href="../design-system/kit.css"> <!-- вигляд компонентів — кіт; каркас і рамка — _frame.css -->
+  <link rel="stylesheet" href="../design-system/index.css"> <!-- дизайн-система: токени, основа й компоненти (design-system/components/); каркас і рамка — _frame.css -->
 </head>
-<body data-direction="zakladky" data-kit> <!-- напрям «Закладки» (DESIGN.md); data-kit — сторінка на кіті design-system/kit.css: сірий вигляд каркаса (_frame.css) її не чіпає -->
+<body data-direction="zakladky" data-kit> <!-- напрям «Закладки» (DESIGN.md); data-kit — сторінка на дизайн-системі design-system/index.css: сірий вигляд каркаса (_frame.css) її не чіпає -->
 
 <!-- Стани екрана — інструмент перегляду вайрфрейму, поза рамкою (_conventions.md, розділ 7) -->
 <nav class="wf-states" aria-label="Стани екрана «Акаунт»">
@@ -190,6 +189,16 @@
       </ul>
     </section>
 
+    <!-- Шухляда на телефоні — постійна довідка: підказка після першого збереження з'являється раз, а тут знання лишається (critique №4 F17, 2026-12-22) [?]. Тексти — account.phone.* -->
+    <section class="wf-zone account-zone" aria-labelledby="phone-title-wireframesaccountloadinghtml-1">
+      <h2 id="phone-title-wireframesaccountloadinghtml-1">Шухляда на телефоні</h2> <!-- account.phone.title -->
+      <dl class="export-facts">
+        <dt>Android</dt><dd>У меню браузера — «Додати на головний екран». Тоді посилання з Telegram можна надсилати через «Поділитися → Шухляда».</dd> <!-- account.phone.android -->
+        <dt>iPhone</dt><dd>У Safari — «Поділитися» внизу, а тоді «На Початковий екран». Посилання вставляй кнопкою «Вставити» біля поля.</dd> <!-- account.phone.iphone -->
+      </dl>
+      <p class="hint wf-desktop-only">На комп'ютері: <kbd class="kbd">Ctrl+V</kbd> будь-де — зберегти посилання, <kbd class="kbd">Ctrl+K</kbd> або <kbd class="kbd">/</kbd> — шукати.</p> <!-- account.keys.hint: клавіші — окремим рядком поза переліком про телефон (critique №5 F15, 2026-12-23) -->
+    </section>
+
     <!-- Зона 3. Видалити акаунт — окремо внизу, відділено: небезпечна й остаточна дія. Видно кошиком на кнопці й лінією над зоною -->
     <section class="wf-zone account-zone--danger account-zone" aria-labelledby="del-title-1">
       <h2 id="del-title-1">Видалити акаунт</h2>
@@ -251,6 +260,16 @@
           <p class="hint hint--busy" role="status">Виходимо на всіх пристроях… <!-- flows.md, E2: loggingAll --></p>
         </li>
       </ul>
+    </section>
+
+    <!-- Шухляда на телефоні — постійна довідка: підказка після першого збереження з'являється раз, а тут знання лишається (critique №4 F17, 2026-12-22) [?]. Тексти — account.phone.* -->
+    <section class="wf-zone account-zone" aria-labelledby="phone-title-wireframesaccountloadinghtml-2">
+      <h2 id="phone-title-wireframesaccountloadinghtml-2">Шухляда на телефоні</h2> <!-- account.phone.title -->
+      <dl class="export-facts">
+        <dt>Android</dt><dd>У меню браузера — «Додати на головний екран». Тоді посилання з Telegram можна надсилати через «Поділитися → Шухляда».</dd> <!-- account.phone.android -->
+        <dt>iPhone</dt><dd>У Safari — «Поділитися» внизу, а тоді «На Початковий екран». Посилання вставляй кнопкою «Вставити» біля поля.</dd> <!-- account.phone.iphone -->
+      </dl>
+      <p class="hint wf-desktop-only">На комп'ютері: <kbd class="kbd">Ctrl+V</kbd> будь-де — зберегти посилання, <kbd class="kbd">Ctrl+K</kbd> або <kbd class="kbd">/</kbd> — шукати.</p> <!-- account.keys.hint: клавіші — окремим рядком поза переліком про телефон (critique №5 F15, 2026-12-23) -->
     </section>
 
     <!-- Зона 3. Видалити акаунт — окремо внизу, відділено: небезпечна й остаточна дія. Видно кошиком на кнопці й лінією над зоною -->
@@ -316,12 +335,22 @@
       </ul>
     </section>
 
+    <!-- Шухляда на телефоні — постійна довідка: підказка після першого збереження з'являється раз, а тут знання лишається (critique №4 F17, 2026-12-22) [?]. Тексти — account.phone.* -->
+    <section class="wf-zone account-zone" inert aria-labelledby="phone-title-wireframesaccountloadinghtml-3">
+      <h2 id="phone-title-wireframesaccountloadinghtml-3">Шухляда на телефоні</h2> <!-- account.phone.title -->
+      <dl class="export-facts">
+        <dt>Android</dt><dd>У меню браузера — «Додати на головний екран». Тоді посилання з Telegram можна надсилати через «Поділитися → Шухляда».</dd> <!-- account.phone.android -->
+        <dt>iPhone</dt><dd>У Safari — «Поділитися» внизу, а тоді «На Початковий екран». Посилання вставляй кнопкою «Вставити» біля поля.</dd> <!-- account.phone.iphone -->
+      </dl>
+      <p class="hint wf-desktop-only">На комп'ютері: <kbd class="kbd">Ctrl+V</kbd> будь-де — зберегти посилання, <kbd class="kbd">Ctrl+K</kbd> або <kbd class="kbd">/</kbd> — шукати.</p> <!-- account.keys.hint: клавіші — окремим рядком поза переліком про телефон (critique №5 F15, 2026-12-23) -->
+    </section>
+
     <!-- Зона 3. Видалити акаунт — окремо внизу, відділено: небезпечна й остаточна дія. Видно кошиком на кнопці й лінією над зоною -->
     <section class="wf-zone account-zone--danger account-zone" aria-labelledby="del-title-3" aria-busy="true">
       <h2 id="del-title-3">Видалити акаунт</h2>
       <section class="notice confirm-dialog notice--busy" role="status" aria-busy="true"> <!-- у процесі — статус, як «Видаляємо тег…» на «Пошуку» -->
         <h3>Видаляємо акаунт…</h3> <!-- flows.md, E2: deleting -->
-        <p>Посилання, теги й запам'ятовані категорії сайтів зникнуть назавжди. Це займе кілька секунд.</p>
+        <p>Посилання, теги й запам'ятовані категорії сайтів зникнуть назавжди.</p> <!-- account.deleting.text; строк — у підказці нижче, без повтору (рішення PM 2026-12-22) -->
         <p>Це кілька секунд — скажемо, коли все видалимо.</p> <!-- account.deleting.hint -->
       </section>
     </section>

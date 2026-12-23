@@ -1,0 +1,22 @@
+/*
+ * Порожній стан · EmptyState — design-system/inventory.md; розмітка — вітрина design-system/docs/.
+ * Колір — лише semantic-ролі (--color-*); геометрія, шрифти, рух і глибина — primitive напряму. Жодного hex, px чи назви шрифту.
+ */
+
+.notice--search { --ico: var(--icon-magnifier); margin-top: var(--space-5); } /* «нічого не знайшлося. Шукати всюди?» — на місці результатів */
+/* Порожній стан · EmptyState — ілюстрація чи іконка, речення, підказка, одна дія */
+.empty-state { margin-top: var(--space-5); }
+.empty-state p, .empty-state__text { margin: var(--space-3) 0 0; }
+.empty-state p + p, .empty-state__text + .empty-state__text { margin-top: var(--space-0-5); font-size: var(--font-size-14); color: var(--color-text-muted); }
+/* Іконка — перед заголовком, того ж розміру й кольору, що в повідомлень і сайдбара, а не окремий великий значок над текстом (рішення PM 2026-12-21) */
+.empty-state--icon > :first-child::before { content: ""; display: inline-block; width: var(--size-18); height: var(--size-18); margin-right: var(--space-3); vertical-align: calc(-1 * var(--border-2)); background-color: var(--color-icon); -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+.empty-state--tag { --ico: var(--icon-tag); }
+.empty-state--search { --ico: var(--icon-magnifier); }
+/* Порожній стан · EmptyState — ілюстрація з відступом до тексту (на «Пошуку»; «Моя Шухляда» ставить рамку без обгортки .empty-state) */
+.empty-state > .illustration { margin-bottom: var(--space-3); }
+/* У шарі «Пошук» місце результатів завжди відділено від фільтрів лінією — як групу результатів (.result-group), і коли замість них порожньо (critique F12) */
+.sheet :is(.empty-state, .notice--search) { margin-top: var(--space-6); padding-top: var(--space-4); border-top: var(--border-1) solid var(--color-border); }
+/* Заголовок порожнього стану — справжній заголовок антиквою, як заголовки груп у шарі; пояснення під ним — тихо */
+.empty-state h3 { text-wrap: balance; margin: var(--space-3) 0 0; font-family: var(--font-literata); font-size: var(--font-size-18); font-weight: var(--font-weight-600); line-height: var(--line-height-130); }
+.empty-state--icon h3 { margin-top: 0; }
+.empty-state h3 + p, .empty-state h3 + .empty-state__text { margin-top: var(--space-1); font-size: var(--font-size-14); color: var(--color-text-muted); }

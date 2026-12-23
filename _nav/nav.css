@@ -15,7 +15,7 @@ body.has-repo-nav.repo-nav-collapsed { margin-left: 56px; }
   --nav-fg: #1d1d1d;
   --nav-text: #3d3d3d;
   --nav-text-3: #5c5c5c;
-  --nav-muted: #8a8a8a;
+  --nav-muted: #6b6b6b; /* було #8a8a8a — 3,5:1 на білому, тепер 5,3:1 (critique F21, 2026-12-22) */
   --nav-line: #ececec;
   --nav-hover: #f4f4f4;
   --nav-active: #0f766e;

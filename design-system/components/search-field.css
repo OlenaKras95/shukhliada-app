@@ -1,0 +1,39 @@
+/*
+ * Поле пошуку · SearchField — design-system/inventory.md; розмітка — вітрина design-system/docs/.
+ * Колір — лише semantic-ролі (--color-*); геометрія, шрифти, рух і глибина — primitive напряму. Жодного hex, px чи назви шрифту.
+ */
+
+[data-phone] .search-field input { padding-right: var(--space-3); } /* клавіатурних скорочень на телефоні немає — і місця під них */
+[data-phone] .search-field .kbd { display: none; }
+/* Поле пошуку · SearchField — білий плаский аркуш, лупа ліворуч, клавіша праворуч */
+.search-field { position: relative; }
+.search-field input {
+  width: 100%; font: inherit; color: var(--color-text);
+  padding: var(--space-2) var(--space-10) var(--space-2) calc(var(--space-5) + var(--size-20) + var(--space-3));
+  background: var(--color-field-bg) var(--image-field-search) var(--space-5) 50% / var(--size-20) var(--size-20) no-repeat;
+  border: var(--border-1) solid var(--color-border-input); border-radius: var(--radius-sm); box-shadow: var(--elevation-flat);
+}
+.search-field:not(:has(.kbd)) input { padding-right: var(--space-3); } /* поле запиту в шарі «Пошук» — без підказки клавіші, тож і без місця під неї */
+.search-field input::placeholder { color: var(--color-text-muted); opacity: 1; }
+.search-field .kbd { position: absolute; right: var(--space-2); top: 50%; transform: translateY(-50%); }
+.sheet .search-field { margin-top: var(--space-3); } /* у шарі — під заголовком */
+[data-phone] .sheet .search-field { margin-top: var(--space-6); } /* на телефоні × шару стоїть просто над полем: між ним і «очистити запит» — не менше 24 px, щоб палець не схибив (critique F1) */
+/* — рішення PM за critique, 2026-12-15 — */
+/* Очистити запит · SearchField — «×» у полі запиту шару, коли є що очищати */
+.search-field__clear {
+  position: absolute; right: var(--space-2); top: 50%; transform: translateY(-50%); display: grid; place-items: center;
+  width: var(--size-36); height: var(--size-36); padding: 0; border: 0; background: transparent; color: var(--color-icon); font-size: 0; cursor: pointer;
+}
+/* Значок — точно в центрі кнопки: знак «×» у розмітці (для читалки) з нульовим кеглем інакше займає другий рядок сітки й підіймає значок (рішення PM 2026-12-21) */
+.search-field__clear::before { content: ""; position: absolute; inset: 0; margin: auto; width: var(--size-20); height: var(--size-20); background-color: currentColor; -webkit-mask: var(--icon-close-circle) center / contain no-repeat; mask: var(--icon-close-circle) center / contain no-repeat; }
+.search-field:has(.search-field__clear) input { padding-right: calc(var(--space-2) + var(--size-36)); }
+/* — рішення PM за critique, 2026-12-15 — */
+[data-phone] .search-field__clear { width: var(--size-44); height: var(--size-44); right: 0; }
+[data-phone] .search-field:has(.search-field__clear) input { padding-right: var(--size-44); }
+.search-field input:focus:not([aria-invalid="true"]) { border-color: var(--color-border-strong); }
+/* Поле пошуку в шапці на телефоні — тихе: залите, без рамки й тіні. Біле поле з рамкою лишається одне — поле вставки, тож посилання з Telegram не вставляють у пошук.
+   Якщо все ж вставили — «Пошук» пропонує зберегти (search.html#posylannia). Висота — ціль для пальця (critique F1, F8; рішення PM 2026-12-22) */
+[data-phone] .app-header .search-field input { min-height: var(--size-44); background-color: var(--color-field-quiet-bg); border-color: transparent; box-shadow: none; }
+[data-phone] .app-header .search-field input:focus { border-color: var(--color-border-strong); }
+/* Будь-яке поле пошуку на телефоні — не нижче за 44 px: ціль для пальця (critique F8, 2026-12-22) */
+[data-phone] .search-field input { min-height: var(--size-44); }

@@ -1,0 +1,19 @@
+/*
+ * Дата · DateLabel (дата події — EventDate) — design-system/inventory.md; розмітка — вітрина design-system/docs/.
+ * Колір — лише semantic-ролі (--color-*); геометрія, шрифти, рух і глибина — primitive напряму. Жодного hex, px чи назви шрифту.
+ */
+
+/* Дата події · EventDate — дата антиквою під малим прапорцем «Подій», день тижня тихо. Без плашки й рамки: аркуш у картці читався як картка в картці; від тексту картки відділяє тонка лінія ліворуч (critique №5 F17) */
+.event-date {
+  flex: none; margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center;
+  min-width: var(--size-76); padding: var(--space-2) var(--space-3); line-height: var(--line-height-130); font-size: var(--font-size-13);
+  background: transparent; border: 0; border-left: var(--border-1) solid var(--color-border);
+  font-variant-numeric: var(--font-variant-tabular);
+}
+.event-date::before { content: ""; width: var(--size-10); height: var(--size-14); margin-bottom: var(--space-1); background: var(--cat, var(--color-cat-events)); border-radius: 0 var(--radius-2xs) var(--radius-2xs) 0; } /* малий прапорець «Подій», як біля категорії: колір — лише прапорцем (рішення PM 2026-12-16 замість смуги згори) */
+.event-date b { font-family: var(--font-literata); font-size: var(--font-size-18); font-weight: var(--font-weight-600); line-height: var(--line-height-115); color: var(--color-text); }
+.event-date span { font-size: var(--font-size-13); color: var(--color-text-muted); }
+/* Дата · DateLabel — тихо в метарядку; «додано щойно» — маркер під словами; «Додано вчора» — поле лише для читання */
+.date-label { color: var(--color-text-muted); }
+.link-meta [data-when="now"] { padding: 0 var(--space-2); border-radius: var(--radius-sm); background: var(--color-marker-bg); color: var(--color-text); } /* «додано щойно» — тихий ярлик, а не маркер під словами: маркер читався як підкреслене посилання (рішення PM 2026-12-15) */
+.date-label--field { display: block; margin: 0; font-size: var(--font-size-13); }

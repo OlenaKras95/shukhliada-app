@@ -1,0 +1,14 @@
+/*
+ * Меню на телефоні · MobileNav — design-system/inventory.md; розмітка — вітрина design-system/docs/.
+ * Колір — лише semantic-ролі (--color-*); геометрія, шрифти, рух і глибина — primitive напряму. Жодного hex, px чи назви шрифту.
+ */
+
+/* Меню на телефоні · MobileNav — «Меню» в шапці, «Закрити» в сайдбарі, тепле затемнення під ним */
+.mobile-nav__open, .mobile-nav__close {
+  display: none; font: inherit; font-size: var(--font-size-13); font-weight: var(--font-weight-600); line-height: var(--line-height-100); color: var(--color-text);
+  padding: var(--space-2) var(--space-5); background: var(--color-card-bg); border: var(--border-1-5) solid transparent; border-radius: var(--radius-sm); cursor: pointer;
+}
+.app-header--phone .mobile-nav__open { display: inline-flex; align-items: center; }
+.sidebar--phone .mobile-nav__close { display: inline-flex; align-items: center; justify-content: center; align-self: flex-end; line-height: var(--line-height-150); font-size: var(--font-size-18); }
+.mobile-nav__scrim { background: var(--color-scrim); }
+[data-phone] :is(.mobile-nav__open, .mobile-nav__close) { min-height: var(--size-44); min-width: var(--size-44); }

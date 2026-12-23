@@ -12,6 +12,7 @@
   - `точні збіги` — «карпати»: точні вгорі, схожі (інша форма слова) нижче;
   - `лише схожі` — «музй» → «Музей Ханенків» (одруківка);
   - `з фільтром` і нічого — «У категорії «Фільми й серіали» нічого не знайшлося. Шукати всюди?» (flows.md, everywhere);
+  - у полі — посилання: вставили не в те поле — «Це посилання. Зберегти в Шухляді?», а якщо воно вже є — «Вже в Шухляді» (flows.md, R4, 11а–11б; critique F1);
   - фільтр категорії без запиту — уся категорія, новіше першим; заголовок «Фільми й серіали · 12» і «Скинути фільтр» (рішення PM 2026-11-24);
   - фільтр тегу без запиту — усі посилання з тегом; біля тегу «Видалити тег»;
   - попередження перед видаленням тегу (flow «R3, далі», tagWarn) — тег зніметься з усіх 6 посилань, посилання лишаються, відновити не можна;
@@ -27,12 +28,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap"> <!-- шрифти напряму «Закладки» -->
-  <link rel="stylesheet" href="../design-system/tokens.css"> <!-- значення напряму «Закладки»: лише звідси -->
   <link rel="icon" href="../design-system/logo-square.png" type="image/png"> <!-- квадратна версія знака для вкладки (DESIGN.md, рядок «Знак у шапці») -->
   <link rel="stylesheet" href="_frame.css">
-  <link rel="stylesheet" href="../design-system/kit.css"> <!-- вигляд компонентів — кіт; каркас і рамка — _frame.css -->
+  <link rel="stylesheet" href="../design-system/index.css"> <!-- дизайн-система: токени, основа й компоненти (design-system/components/); каркас і рамка — _frame.css -->
 </head>
-<body data-direction="zakladky" data-kit> <!-- напрям «Закладки» (DESIGN.md); data-kit — сторінка на кіті design-system/kit.css: сірий вигляд каркаса (_frame.css) її не чіпає -->
+<body data-direction="zakladky" data-kit> <!-- напрям «Закладки» (DESIGN.md); data-kit — сторінка на дизайн-системі design-system/index.css: сірий вигляд каркаса (_frame.css) її не чіпає -->
 
 <!-- Стани екрана — інструмент перегляду вайрфрейму, поза рамкою (_conventions.md, розділ 7). Успіх — лише для видалення тегу (flow «R3, далі») -->
 <nav class="wf-states" aria-label="Стани шару «Пошук»">
@@ -53,6 +53,8 @@
     <li><a href="#tochni">точні збіги — схожі нижче</a></li>
     <li><a href="#lyshe-skhozhi">лише схожі</a></li>
     <li><a href="#z-filtrom-nichoho">з фільтром і нічого</a></li>
+    <li><a href="#posylannia">у полі — посилання</a></li>
+    <li><a href="#posylannia-vzhe">у полі — посилання, вже в Шухляді</a></li>
     <li><a href="#katehoriia">фільтр категорії</a></li>
     <li><a href="#teh">фільтр тегу</a></li>
     <li><a href="#vydalyty-teh">попередження перед видаленням тегу</a></li>
@@ -77,6 +79,12 @@
   </div>
   <div class="wf-note__variant" data-variant="z-filtrom-nichoho">
     <p class="wf-flow"><b>Далі за flow</b> (R4) · шукає всюди? так → «Шукати всюди» → <a href="search-loading.html#shukaiemo">шукаємо</a> без фільтра · ні → <a href="search-empty.html#nichoho">«Нічого не знайшлося»</a></p>
+  </div>
+  <div class="wf-note__variant" data-variant="posylannia">
+    <p class="wf-flow"><b>Далі за flow</b> (R4, 11а) · у полі посилання, якого ще немає → «Зберегти в Шухляді» → <a href="drawer-loading.html#vkladaietsia">вкладається</a>, далі як після вставки · очищає поле → <a href="search.html">запит порожній</a></p>
+  </div>
+  <div class="wf-note__variant" data-variant="posylannia-vzhe">
+    <p class="wf-flow"><b>Далі за flow</b> (R4, 11б) · посилання вже в Шухляді → «Перейти до нього» → <a href="link-loading.html#vidkryvaiemo">шар «Посилання»</a> · очищає поле → <a href="search.html">запит порожній</a></p>
   </div>
   <div class="wf-note__variant" data-variant="katehoriia">
     <p class="wf-flow"><b>Далі за flow</b> (R4) · річ видно в категорії? так → картка, сторінка сайту · ні → запит у полі → <a href="search-loading.html#shukaiemo">шукаємо</a></p>
@@ -159,7 +167,8 @@
       <h2 id="save-title" class="vh">Зберегти посилання</h2>
       <form action="drawer-loading.html#vkladaietsia"> <!-- вставка → «вкладається»; Ctrl+V будь-де — етап 3 -->
         <label for="paste">Встав посилання — і воно вже в Шухляді</label>
-        <input id="paste" name="link" type="text" inputmode="url" autocomplete="off" placeholder="наприклад, youtube.com/watch?v=…"> <!-- без кнопки «Зберегти»: вставка і є збереження -->
+        <input id="paste" name="link" type="text" inputmode="url" autocomplete="off" placeholder="як-от youtu.be/…"> <!-- без кнопки «Зберегти»: вставка і є збереження -->
+        <button type="button" class="button paste-field__paste" aria-controls="paste">Вставити</button> <!-- drawer.paste.button: лише на телефоні — вставка без довгого дотику й клавіатури (Clipboard API; на iPhone система ще раз питає «Вставити») [?] critique №4 F5 -->
         <p class="hint wf-desktop-only">Або натисни <kbd class="kbd">Ctrl+V</kbd> будь-де в Шухляді</p>
       </form>
     </section>
@@ -168,14 +177,27 @@
          Тексти — microcopy.md, drawer.edge.* -->
     <figure class="spine" role="img" tabindex="0" aria-label="Усі 48 посилань за датою додавання, новіше ліворуч: листопад — 18, жовтень — 16, вересень — 14. За категоріями: Фільми й серіали — 12, Місця — 7, Статті й ресурси — 13, Документи — 4, Події — 3, Курси — 5, Покупки — 2, Інше — 2">
       <p class="spine__title" aria-hidden="true">Усі 48 за часом</p> <!-- drawer.edge.title -->
-      <ol class="spine__flags"><li data-cat="films" data-label="Фільми й серіали · додано сьогодні"></li><li data-cat="shop" data-label="Покупки · додано сьогодні"></li><li data-cat="articles" data-label="Статті й ресурси · додано сьогодні"></li><li data-cat="docs" data-label="Документи · додано вчора"></li><li data-cat="places" data-label="Місця · додано вчора"></li><li data-cat="events" data-label="Події · додано 23 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 22 листопада"></li><li data-cat="other" data-label="Інше · додано 20 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 18 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 16 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 14 листопада"></li><li data-cat="places" data-label="Місця · додано 12 листопада"></li><li data-cat="courses" data-label="Курси · додано 11 листопада"></li><li data-cat="films" data-label="Фільми й серіали · додано 9 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 7 листопада"></li><li data-cat="docs" data-label="Документи · додано 5 листопада"></li><li data-cat="places" data-label="Місця · додано 3 листопада"></li><li data-cat="articles" data-label="Статті й ресурси · додано 1 листопада"></li><li data-cat="events" data-label="Події · додано 31 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 29 жовтня"></li><li data-cat="courses" data-label="Курси · додано 27 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 25 жовтня"></li><li data-cat="shop" data-label="Покупки · додано 23 жовтня"></li><li data-cat="places" data-label="Місця · додано 21 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 19 жовтня"></li><li data-cat="other" data-label="Інше · додано 17 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 15 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 13 жовтня"></li><li data-cat="places" data-label="Місця · додано 11 жовтня"></li><li data-cat="courses" data-label="Курси · додано 9 жовтня"></li><li data-cat="films" data-label="Фільми й серіали · додано 7 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 5 жовтня"></li><li data-cat="docs" data-label="Документи · додано 3 жовтня"></li><li data-cat="places" data-label="Місця · додано 1 жовтня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 30 вересня"></li><li data-cat="events" data-label="Події · додано 28 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 26 вересня"></li><li data-cat="courses" data-label="Курси · додано 23 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 21 вересня"></li><li data-cat="places" data-label="Місця · додано 19 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 17 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 14 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 12 вересня"></li><li data-cat="courses" data-label="Курси · додано 10 вересня"></li><li data-cat="films" data-label="Фільми й серіали · додано 8 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 5 вересня"></li><li data-cat="docs" data-label="Документи · додано 3 вересня"></li><li data-cat="articles" data-label="Статті й ресурси · додано 1 вересня"></li></ol>
+      <ol class="spine__flags" aria-hidden="true"><li data-cat="films" data-label="Фільми й серіали · додано сьогодні"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="shop" data-label="Покупки · додано сьогодні"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="articles" data-label="Статті й ресурси · додано сьогодні"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="docs" data-label="Документи · додано вчора"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="places" data-label="Місця · додано вчора"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="events" data-label="Події · додано 23 листопада"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="articles" data-label="Статті й ресурси · додано 22 листопада"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="other" data-label="Інше · додано 20 листопада"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="films" data-label="Фільми й серіали · додано 18 листопада"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="articles" data-label="Статті й ресурси · додано 16 листопада"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="films" data-label="Фільми й серіали · додано 14 листопада"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="places" data-label="Місця · додано 12 листопада"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="courses" data-label="Курси · додано 11 листопада"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="films" data-label="Фільми й серіали · додано 9 листопада"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="articles" data-label="Статті й ресурси · додано 7 листопада"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="docs" data-label="Документи · додано 5 листопада"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="places" data-label="Місця · додано 3 листопада"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="articles" data-label="Статті й ресурси · додано 1 листопада"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="events" data-label="Події · додано 31 жовтня"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="films" data-label="Фільми й серіали · додано 29 жовтня"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="courses" data-label="Курси · додано 27 жовтня"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="articles" data-label="Статті й ресурси · додано 25 жовтня"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="shop" data-label="Покупки · додано 23 жовтня"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="places" data-label="Місця · додано 21 жовтня"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="films" data-label="Фільми й серіали · додано 19 жовтня"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="other" data-label="Інше · додано 17 жовтня"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="articles" data-label="Статті й ресурси · додано 15 жовтня"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="films" data-label="Фільми й серіали · додано 13 жовтня"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="places" data-label="Місця · додано 11 жовтня"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="courses" data-label="Курси · додано 9 жовтня"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="films" data-label="Фільми й серіали · додано 7 жовтня"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="articles" data-label="Статті й ресурси · додано 5 жовтня"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="docs" data-label="Документи · додано 3 жовтня"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="places" data-label="Місця · додано 1 жовтня"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="articles" data-label="Статті й ресурси · додано 30 вересня"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="events" data-label="Події · додано 28 вересня"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="films" data-label="Фільми й серіали · додано 26 вересня"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="courses" data-label="Курси · додано 23 вересня"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="articles" data-label="Статті й ресурси · додано 21 вересня"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="places" data-label="Місця · додано 19 вересня"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="films" data-label="Фільми й серіали · додано 17 вересня"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="articles" data-label="Статті й ресурси · додано 14 вересня"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="films" data-label="Фільми й серіали · додано 12 вересня"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="courses" data-label="Курси · додано 10 вересня"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="films" data-label="Фільми й серіали · додано 8 вересня"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="articles" data-label="Статті й ресурси · додано 5 вересня"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="docs" data-label="Документи · додано 3 вересня"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li><li data-cat="articles" data-label="Статті й ресурси · додано 1 вересня"><a href="search-loading.html#katehoriia" tabindex="-1"></a></li></ol>
       <p class="spine__months" aria-hidden="true"><span data-count="18">листопад</span><span data-count="16">жовтень</span><span data-count="14">вересень</span></p>
     </figure>
+    <details class="spine-legend"> <!-- на телефоні курсора немає: кольори зрізу розшифровують чипи категорій, кожен відкриває свою категорію (рішення PM 2026-12-22, critique F3) -->
+      <summary>Що означають кольори</summary> <!-- drawer.edge.legend -->
+      <ul class="tag-list tag-list--categories" aria-label="Категорії">
+        <li><a class="tag-pill tag-pill--category" href="search-loading.html#katehoriia" data-cat="films">Фільми й серіали · 12</a></li>
+        <li><a class="tag-pill tag-pill--category" href="search-loading.html#katehoriia" data-cat="places">Місця · 7</a></li>
+        <li><a class="tag-pill tag-pill--category" href="search-loading.html#katehoriia" data-cat="articles">Статті й ресурси · 13</a></li>
+        <li><a class="tag-pill tag-pill--category" href="search-loading.html#katehoriia" data-cat="docs">Документи · 4</a></li>
+        <li><a class="tag-pill tag-pill--category" href="search-loading.html#katehoriia" data-cat="events">Події · 3</a></li>
+        <li><a class="tag-pill tag-pill--category" href="search-loading.html#katehoriia" data-cat="courses">Курси · 5</a></li>
+        <li><a class="tag-pill tag-pill--category" href="search-loading.html#katehoriia" data-cat="shop">Покупки · 2</a></li>
+        <li><a class="tag-pill tag-pill--category" href="search-loading.html#katehoriia" data-cat="other">Інше · 2</a></li>
+      </ul>
+    </details>
 
-    <!-- Зона 2. «Нещодавно додане» — новіше першим, на всю ширину. Дотик до назви відкриває сторінку сайту,
+    <!-- Зона 2. «Усі посилання» — новіше першим, на всю ширину. Дотик до назви відкриває сторінку сайту,
          чип тегу — шар «Пошук» з фільтром тегу, «⋯» — шар «Посилання» (рішення PM 2026-11-22) -->
     <section class="wf-zone" aria-labelledby="recent-title">
-      <h2 class="link-list__title" id="recent-title">Нещодавно додане</h2>
+      <h2 class="link-list__title" id="recent-title">Усі посилання</h2>
       <p class="hint sort-hint">новіше першим</p> <!-- drawer.recent.order; порядок, а не назва (voice.md, «нещодавно додане») -->
       <ol class="link-list">
         <li>
@@ -340,7 +362,7 @@
   <!-- Шар «Пошук» (sitemap.md, «Екрани»: search.html, група «Пошук»; job R4 — research/notes/11-jtbd.md).
        Відкривається полем пошуку в шапці, Ctrl+K чи /, категорією чи тегом у сайдбарі, чипом тегу на картці -->
   <dialog class="wf-layer sheet" open aria-label="Пошук">
-    <a class="sheet__close" href="drawer.html">Закрити</a> <!-- повертає на екран під шаром; Esc — етап 3 -->
+    <a class="button button--icon button--close sheet__close" href="drawer.html" aria-label="Закрити">×</a> <!-- повертає на екран під шаром; Esc і «Назад» телефона — так само, закривають лише верхній шар (рішення PM 2026-12-23; flows.md, «Екрани у flows») -->
 
     <!-- Варіант «запит порожній» -->
     <div class="wf-variant" id="porozhnii-zapyt">
@@ -351,7 +373,7 @@
                placeholder="Шукай — знайдемо й з одруківкою">
       </form>
       <p class="hint wf-desktop-only"><kbd class="kbd">↑</kbd> <kbd class="kbd">↓</kbd> — вибрати · <kbd class="kbd">Enter</kbd> — відкрити · <kbd class="kbd">Esc</kbd> — закрити</p> <!-- search.keys.hint -->
-      <p class="search-scope">Шукаємо в назві, описі, адресі, нотатці й тегах</p> <!-- бриф §3.4: де шукаємо — щоб звірити запит -->
+      <p class="search-scope">Знайдемо за назвою, описом, адресою, нотаткою й тегами</p> <!-- бриф §3.4: де шукаємо — щоб звірити запит -->
       <!-- Фільтри застосовуються одразу при виборі — етап 3; у вайрфреймі без JS -->
       <details class="search-filters-toggle" open><summary>Фільтри</summary>
       <fieldset class="search-filters">
@@ -470,6 +492,7 @@
             </article>
           </li>
         </ol>
+        <div class="action-row"><a class="button button--link" href="drawer.html">Гортати всі посилання</a></div> <!-- search.recent.all: тут лише найновіші; решта — «Усі посилання» на «Моїй Шухляді», новіше першим (critique №5 F12) -->
       </section>
     </div>
 
@@ -483,7 +506,7 @@
         <button type="reset" class="search-field__clear" aria-label="Очистити запит">×</button>
       </form>
       <p class="hint wf-desktop-only"><kbd class="kbd">↑</kbd> <kbd class="kbd">↓</kbd> — вибрати · <kbd class="kbd">Enter</kbd> — відкрити · <kbd class="kbd">Esc</kbd> — закрити</p> <!-- search.keys.hint -->
-      <p class="search-scope">Шукаємо в назві, описі, адресі, нотатці й тегах · знайшлося <b>6 точних</b> і <b>1 схожий</b></p> <!-- бриф §3.4: де шукаємо — щоб звірити запит -->
+      <p class="search-scope">Шукали в назві, описі, адресі, нотатці й тегах · знайшлося <b>6 точних</b> і <b>1 схожий</b></p> <!-- бриф §3.4: де шукаємо — щоб звірити запит -->
       <!-- Фільтри застосовуються одразу при виборі — етап 3; у вайрфреймі без JS -->
       <details class="search-filters-toggle" open><summary>Фільтри</summary>
       <fieldset class="search-filters">
@@ -510,6 +533,12 @@
         <label class="checkbox"><input type="checkbox" name="recent"> Лише нещодавно додане <small class="checkbox__hint">за останні 30 днів</small></label> <!-- що саме «нещодавно» — тиждень? -->
       </fieldset>
       </details>
+      <!-- Зріз за категоріями (напрям «Закладки», DESIGN.md: «Зріз на «Пошуку» — за категоріями»; critique F11, рішення PM 2026-12-22): усі посилання прапорцями, згруподані за категоріями;
+           знайдене — яскраве, решта тьмяніє: видно, скільки знайшлося і де воно лежить. Карта, не навігація: фільтр — у «Категорія» вище. Тексти — search.edge.* -->
+      <figure class="spine spine--categories" role="img" tabindex="0" aria-label="Усі 48 посилань за категоріями, знайдене підсвічено — 7: Місця — 1, Статті й ресурси — 3, Документи — 1, Покупки — 1, Інше — 1">
+        <p class="spine__title" aria-hidden="true">Усі 48 за категоріями</p> <!-- search.edge.title -->
+        <ol class="spine__flags" aria-hidden="true"><li data-cat="films" data-label="Фільми й серіали"></li><li data-cat="films" data-label="Фільми й серіали"></li><li data-cat="films" data-label="Фільми й серіали"></li><li data-cat="films" data-label="Фільми й серіали"></li><li data-cat="films" data-label="Фільми й серіали"></li><li data-cat="films" data-label="Фільми й серіали"></li><li data-cat="films" data-label="Фільми й серіали"></li><li data-cat="films" data-label="Фільми й серіали"></li><li data-cat="films" data-label="Фільми й серіали"></li><li data-cat="films" data-label="Фільми й серіали"></li><li data-cat="films" data-label="Фільми й серіали"></li><li data-cat="films" data-label="Фільми й серіали"></li><li data-cat="places" data-found data-label="Місця · знайдено"></li><li data-cat="places" data-label="Місця"></li><li data-cat="places" data-label="Місця"></li><li data-cat="places" data-label="Місця"></li><li data-cat="places" data-label="Місця"></li><li data-cat="places" data-label="Місця"></li><li data-cat="places" data-label="Місця"></li><li data-cat="articles" data-found data-label="Статті й ресурси · знайдено"></li><li data-cat="articles" data-found data-label="Статті й ресурси · знайдено"></li><li data-cat="articles" data-found data-label="Статті й ресурси · знайдено"></li><li data-cat="articles" data-label="Статті й ресурси"></li><li data-cat="articles" data-label="Статті й ресурси"></li><li data-cat="articles" data-label="Статті й ресурси"></li><li data-cat="articles" data-label="Статті й ресурси"></li><li data-cat="articles" data-label="Статті й ресурси"></li><li data-cat="articles" data-label="Статті й ресурси"></li><li data-cat="articles" data-label="Статті й ресурси"></li><li data-cat="articles" data-label="Статті й ресурси"></li><li data-cat="articles" data-label="Статті й ресурси"></li><li data-cat="articles" data-label="Статті й ресурси"></li><li data-cat="docs" data-found data-label="Документи · знайдено"></li><li data-cat="docs" data-label="Документи"></li><li data-cat="docs" data-label="Документи"></li><li data-cat="docs" data-label="Документи"></li><li data-cat="events" data-label="Події"></li><li data-cat="events" data-label="Події"></li><li data-cat="events" data-label="Події"></li><li data-cat="courses" data-label="Курси"></li><li data-cat="courses" data-label="Курси"></li><li data-cat="courses" data-label="Курси"></li><li data-cat="courses" data-label="Курси"></li><li data-cat="courses" data-label="Курси"></li><li data-cat="shop" data-found data-label="Покупки · знайдено"></li><li data-cat="shop" data-label="Покупки"></li><li data-cat="other" data-found data-label="Інше · знайдено"></li><li data-cat="other" data-label="Інше"></li></ol>
+      </figure>
       <section class="result-group" aria-label="Точні збіги">
         <h3>Точні збіги <span class="count">· 6</span></h3>
         <ol class="link-list">
@@ -589,7 +618,7 @@
                 <h4><a href="https://booking.uz.gov.ua/train/kyiv-vorokhta" target="_blank" rel="noopener">Київ — Ворохта: квитки на потяг</a></h4>
                 <div class="link-meta">
                   <span>booking.uz.gov.ua</span>
-                  <span class="category-flag" data-cat="articles"><span class="vh">Категорія: </span>Статті й ресурси</span>
+                  <span class="category-flag" data-cat="other"><span class="vh">Категорія: </span>Інше</span> <!-- невідомий домен → «Інше» (бриф §3.2; critique №5 F13) -->
                   <span class="date-label">додано 14 листопада</span>
                   <ul class="tag-list" aria-label="Теги">
                     <li><a class="tag-pill" href="search-loading.html#teh"><mark>карпати</mark></a></li>
@@ -650,7 +679,7 @@
         <button type="reset" class="search-field__clear" aria-label="Очистити запит">×</button>
       </form>
       <p class="hint wf-desktop-only"><kbd class="kbd">↑</kbd> <kbd class="kbd">↓</kbd> — вибрати · <kbd class="kbd">Enter</kbd> — відкрити · <kbd class="kbd">Esc</kbd> — закрити</p> <!-- search.keys.hint -->
-      <p class="search-scope">Шукаємо в назві, описі, адресі, нотатці й тегах · точних збігів немає, <b>1 схожий</b></p> <!-- бриф §3.4: де шукаємо — щоб звірити запит -->
+      <p class="search-scope">Шукали в назві, описі, адресі, нотатці й тегах · точних збігів немає, <b>1 схожий</b></p> <!-- бриф §3.4: де шукаємо — щоб звірити запит -->
       <!-- Фільтри застосовуються одразу при виборі — етап 3; у вайрфреймі без JS -->
       <details class="search-filters-toggle" open><summary>Фільтри</summary>
       <fieldset class="search-filters">
@@ -716,7 +745,7 @@
         <button type="reset" class="search-field__clear" aria-label="Очистити запит">×</button>
       </form>
       <p class="hint wf-desktop-only"><kbd class="kbd">↑</kbd> <kbd class="kbd">↓</kbd> — вибрати · <kbd class="kbd">Enter</kbd> — відкрити · <kbd class="kbd">Esc</kbd> — закрити</p> <!-- search.keys.hint -->
-      <p class="search-scope">Шукаємо в назві, описі, адресі, нотатці й тегах</p> <!-- бриф §3.4: де шукаємо — щоб звірити запит -->
+      <!-- search.where.text тут немає: де шукали, сказано під повідомленням (search.nothing.where) — як у «Нічого не знайшлося» (рішення PM 2026-12-22, critique F13) -->
       <!-- Фільтри застосовуються одразу при виборі — етап 3; у вайрфреймі без JS -->
       <details class="search-filters-toggle" open><summary>Фільтри</summary>
       <fieldset class="search-filters">
@@ -745,10 +774,49 @@
       </details>
       <div class="notice notice--search" role="status">
         <p><b>У категорії «Фільми й серіали» нічого не знайшлося. Шукати всюди?</b></p> <!-- flows.md, R4: everywhere; _conventions.md, «Тексти інтерфейсу» -->
+        <p>Шукали в назві, описі, адресі, нотатці й тегах.</p> <!-- search.nothing.where — бриф §3.4 -->
         <div class="action-row">
           <a class="button button--primary" href="search-loading.html#shukaiemo">Шукати всюди</a> <!-- той самий запит без фільтра: 6 точних, 1 схожий -->
         </div>
       </div>
+    </div>
+
+    <!-- Варіант «у полі — посилання»: вставили не в те поле. Шукати адресу немає сенсу — пропонуємо зберегти (flows.md, R4, розвилки 11а–11б; рішення PM 2026-12-22, critique F1) -->
+    <div class="wf-variant" id="posylannia">
+      <header class="sheet-header"><h2 class="vh">Пошук</h2></header>
+      <form role="search" action="search-loading.html#shukaiemo" class="search-field">
+        <label for="lq-link" class="vh">Шукати в Шухляді</label>
+        <input id="lq-link" name="q" type="search" autocomplete="off" value="https://www.meetup.com/kyiv-ux/events/december/?utm_source=telegram"
+               placeholder="Шукай — знайдемо й з одруківкою">
+        <button type="reset" class="search-field__clear" aria-label="Очистити запит">×</button>
+      </form>
+      <!-- Посилання не шукаємо, тож ні «Знайдемо за…», ні фільтрів, ні підказки клавіш: їм тут нічого звужувати (critique F1) -->
+      <aside class="notice notice--link notice--layer" role="status" aria-label="Це посилання">
+        <p><b>Це посилання. Зберегти в Шухляді?</b></p> <!-- search.link.title -->
+        <p>meetup.com/kyiv-ux/events/december — у Шухляді його ще немає.</p> <!-- search.link.text: очищена адреса (бриф §3.1) -->
+        <div class="action-row">
+          <a class="button button--primary" href="drawer-loading.html#vkladaietsia">Зберегти в Шухляді</a> <!-- search.link.save; шар закривається, далі як після вставки — flows.md, Main -->
+        </div>
+      </aside>
+    </div>
+
+    <!-- Варіант «у полі — посилання, вже в Шухляді»: та сама підказка, що й у полі вставки (бриф §3.1, дублікати) -->
+    <div class="wf-variant" id="posylannia-vzhe">
+      <header class="sheet-header"><h2 class="vh">Пошук</h2></header>
+      <form role="search" action="search-loading.html#shukaiemo" class="search-field">
+        <label for="lq-link-dup" class="vh">Шукати в Шухляді</label>
+        <input id="lq-link-dup" name="q" type="search" autocomplete="off" value="https://m.imdb.com/title/tt0816692/?ref_=tg"
+               placeholder="Шукай — знайдемо й з одруківкою">
+        <button type="reset" class="search-field__clear" aria-label="Очистити запит">×</button>
+      </form>
+      <!-- Посилання не шукаємо, тож ні «Знайдемо за…», ні фільтрів, ні підказки клавіш: їм тут нічого звужувати (critique F1) -->
+      <aside class="notice notice--link notice--layer" role="status" aria-label="Вже в Шухляді">
+        <p><b>Вже в Шухляді</b></p> <!-- drawer.duplicate.title -->
+        <p>Interstellar (2014) — IMDb · Категорія: <b data-cat="films">Фільми й серіали</b> · додано сьогодні</p> <!-- drawer.duplicate.item; відрізнялося лише m. і хвостом з Telegram -->
+        <div class="action-row">
+          <a class="button button--primary" href="link-loading.html#vidkryvaiemo">Перейти до нього</a> <!-- drawer.duplicate.go; шар «Посилання» -->
+        </div>
+      </aside>
     </div>
 
     <!-- Варіант «фільтр категорії» -->
@@ -763,7 +831,7 @@
                placeholder="Шукай — знайдемо й з одруківкою">
       </form>
       <p class="hint wf-desktop-only"><kbd class="kbd">↑</kbd> <kbd class="kbd">↓</kbd> — вибрати · <kbd class="kbd">Enter</kbd> — відкрити · <kbd class="kbd">Esc</kbd> — закрити</p> <!-- search.keys.hint -->
-      <p class="search-scope">Шукаємо в назві, описі, адресі, нотатці й тегах</p> <!-- бриф §3.4: де шукаємо — щоб звірити запит -->
+      <p class="search-scope">Знайдемо за назвою, описом, адресою, нотаткою й тегами</p> <!-- бриф §3.4: де шукаємо — щоб звірити запит -->
       <!-- Фільтри застосовуються одразу при виборі — етап 3; у вайрфреймі без JS -->
       <details class="search-filters-toggle" open><summary>Фільтри</summary>
       <fieldset class="search-filters">
@@ -992,7 +1060,7 @@
                placeholder="Шукай — знайдемо й з одруківкою">
       </form>
       <p class="hint wf-desktop-only"><kbd class="kbd">↑</kbd> <kbd class="kbd">↓</kbd> — вибрати · <kbd class="kbd">Enter</kbd> — відкрити · <kbd class="kbd">Esc</kbd> — закрити</p> <!-- search.keys.hint -->
-      <p class="search-scope">Шукаємо в назві, описі, адресі, нотатці й тегах</p> <!-- бриф §3.4: де шукаємо — щоб звірити запит -->
+      <p class="search-scope">Знайдемо за назвою, описом, адресою, нотаткою й тегами</p> <!-- бриф §3.4: де шукаємо — щоб звірити запит -->
       <!-- Фільтри застосовуються одразу при виборі — етап 3; у вайрфреймі без JS -->
       <details class="search-filters-toggle" open><summary>Фільтри</summary>
       <fieldset class="search-filters">
@@ -1099,7 +1167,7 @@
                 <h4><a href="https://booking.uz.gov.ua/train/kyiv-vorokhta" target="_blank" rel="noopener">Київ — Ворохта: квитки на потяг</a></h4>
                 <div class="link-meta">
                   <span>booking.uz.gov.ua</span>
-                  <span class="category-flag" data-cat="articles"><span class="vh">Категорія: </span>Статті й ресурси</span>
+                  <span class="category-flag" data-cat="other"><span class="vh">Категорія: </span>Інше</span> <!-- невідомий домен → «Інше» (бриф §3.2; critique №5 F13) -->
                   <span class="date-label">додано 14 листопада</span>
                   <ul class="tag-list" aria-label="Теги">
                     <li><a class="tag-pill" href="search-loading.html#teh"><mark>карпати</mark></a></li>
@@ -1141,7 +1209,7 @@
         <p id="tag-warn-text">Тег зніметься з усіх 6 посилань. Самі посилання лишаться в Шухляді. Відновити тег не вийде. <!-- бриф §3.2; sitemap.md, «Інші вигляди» --></p>
         <div class="action-row">
           <a class="button button--danger" href="search-loading.html#vydaliaiemo-teh">Видалити назавжди</a>
-          <a class="button" href="search.html#teh">Не видаляти</a> <!-- кінець «передумали, тег на місці» — назад у фільтр тегу -->
+          <a class="button" href="search.html#teh" autofocus>Не видаляти</a> <!-- кінець «передумали, тег на місці» — назад у фільтр тегу -->
         </div>
       </section>
       <form role="search" action="search-loading.html#shukaiemo" class="search-field" inert>
@@ -1149,7 +1217,7 @@
         <input id="lq-7" name="q" type="search" autocomplete="off"
                placeholder="Шукай — знайдемо й з одруківкою">
       </form>
-      <p class="search-scope">Шукаємо в назві, описі, адресі, нотатці й тегах</p>
+      <p class="search-scope">Знайдемо за назвою, описом, адресою, нотаткою й тегами</p>
       <!-- Фільтри застосовуються одразу при виборі — етап 3; у вайрфреймі без JS -->
       <fieldset class="search-filters" inert>
         <legend class="vh">Фільтри</legend>
@@ -1254,7 +1322,7 @@
                 <h4><a href="https://booking.uz.gov.ua/train/kyiv-vorokhta" target="_blank" rel="noopener">Київ — Ворохта: квитки на потяг</a></h4>
                 <div class="link-meta">
                   <span>booking.uz.gov.ua</span>
-                  <span class="category-flag" data-cat="articles"><span class="vh">Категорія: </span>Статті й ресурси</span>
+                  <span class="category-flag" data-cat="other"><span class="vh">Категорія: </span>Інше</span> <!-- невідомий домен → «Інше» (бриф §3.2; critique №5 F13) -->
                   <span class="date-label">додано 14 листопада</span>
                   <ul class="tag-list" aria-label="Теги">
                     <li><a class="tag-pill" href="search-loading.html#teh"><mark>карпати</mark></a></li>

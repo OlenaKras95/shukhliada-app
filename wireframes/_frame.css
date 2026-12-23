@@ -32,7 +32,7 @@ body {
   background: var(--wf-surface);
   border: 1px solid var(--wf-line);
   display: grid;
-  grid-template-columns: 232px 1fr;
+  grid-template-columns: var(--size-232, 232px) 1fr; /* ширина сайдбара — з tokens.css */
   grid-template-rows: auto minmax(0, 1fr);
   /* Каркас застосунку: рамка — на висоту вікна, шапка й сайдбар стоять, гортається лише main.
      Так навігація з «Акаунтом» завжди на видноті. Смуга станів і вкладки — над рамкою: з ними сторінка
@@ -48,7 +48,7 @@ body {
 /* Сірий вигляд шапки, сайдбара й заголовків — лише на сторінках без data-kit: сторінки на кіті беруть вигляд з design-system/kit.css */
 :where(body:not([data-kit])) .device > header {
   display: grid;
-  grid-template-columns: 208px minmax(0, 640px) 1fr; /* назва — над сайдбаром, пошук — над main */
+  grid-template-columns: calc(var(--size-232, 232px) - var(--space-6, 24px)) minmax(0, 640px) 1fr; /* назва — над сайдбаром, пошук — над main */
   align-items: center;
   gap: 24px;
   padding: 10px 24px 10px 12px;
@@ -64,6 +64,8 @@ body {
   grid-area: 2 / 1 / 3 / 2;
   overflow-y: auto;
 }
+/* На комп'ютері сайдбар не скролиться сам — сторінка скролиться цілком; інакше «Акаунт» (.sidebar footer, sticky) не прилипає до низу вікна (critique №4 F7) */
+body:not([data-phone]) .device > nav { overflow-y: visible; }
 :where(body:not([data-kit])) .device > nav {
   border-right: 1px solid var(--wf-line);
   padding: 16px 12px;
@@ -95,7 +97,7 @@ body {
 .device > nav .wf-group a span:last-child { color: var(--wf-text-2); }
 
 /* ---------- основна частина ---------- */
-.device > main { grid-area: 2 / -2 / 3 / -1; position: relative; padding: 16px 28px 28px; min-width: 0; overflow-y: auto; overflow-x: hidden; } /* relative — щоб приховані .vh не розтягували сторінку; overflow-x — світло під полем вставки (.paste-field::before) навмисно ширше за поле, без цього під main з’являлась смуга прокрутки вбік */
+.device > main { grid-area: 2 / -2 / 3 / -1; position: relative; padding: var(--space-4, 16px) var(--space-7, 32px) var(--space-7, 32px); /* поля екрана — зі шкали відступів (рішення PM 2026-12-20: було 28 px) */ min-width: 0; overflow-y: auto; overflow-x: hidden; } /* relative — щоб приховані .vh не розтягували сторінку; overflow-x — світло під полем вставки (.paste-field::before) навмисно ширше за поле, без цього під main з’являлась смуга прокрутки вбік */
 :where(body:not([data-kit])) main h1 { margin: 0; font-size: 22px; }
 :where(body:not([data-kit])) main h2 { margin: 0 0 8px; font-size: 16px; }
 :where(body:not([data-kit])) main h3 { margin: 0; font-size: 15px; font-weight: 600; }
@@ -212,7 +214,7 @@ body:not(:has(.wf-variant:target)) .wf-tabs li:first-child a { border-color: var
   color: inherit;
   overflow-y: auto;
 }
-.device:has(> .wf-layer[open]) > :not(.wf-layer) { opacity: var(--opacity-inert); } /* екран під шаром — та сама приглушеність, що й решта шару під попередженням */
+.device:has(> .wf-layer[open]) > :not(.wf-layer) { opacity: var(--opacity-45); } /* екран під шаром — та сама приглушеність, що й решта шару під попередженням */
 .wf-layer-close { display: block; width: max-content; margin: 0 0 6px auto; font-size: 14px; } /* «Закрити» — першим рядком шару, праворуч */
 .wf-layer h4 { margin: 0; font-size: 15px; font-weight: 600; }
 mark { background: none; color: inherit; font-weight: 700; text-decoration: underline; } /* збіг — формою, не кольором */
@@ -258,7 +260,7 @@ mark { background: none; color: inherit; font-weight: 700; text-decoration: unde
   .device.wf-menu-open > .mobile-nav__scrim { display: block; position: fixed; inset: 0; z-index: 19; } /* сторінки на кіті: колір затемнення — з кіта */
   .device.wf-menu-open > .wf-scrim { display: block; position: fixed; inset: 0; z-index: 19; background: rgb(0 0 0 / .4); }
 
-  .device > main { padding: 12px 14px 20px; }
+  .device > main { padding: var(--space-3, 12px) var(--space-4, 16px) var(--space-5, 20px); } /* було 14 px з боків — поза кроком 4 px (рішення PM 2026-12-20) */
   .wf-layer { width: 100%; height: 100%; margin: 0; padding: 12px 14px 16px; max-height: 100%; align-self: stretch; } /* шар на телефоні — на весь екран: одна прокрутка, без «провалювання» в список під ним (critique 2026-12-15) */
 }
 
@@ -266,17 +268,17 @@ mark { background: none; color: inherit; font-weight: 700; text-decoration: unde
    Лише під [data-direction="zakladky"]. Стіл із зерном паперу, шрифт і колір тексту рамки; змінні каркаса --wf-* беруть значення
    з design-system/tokens.css, тож сірі правила, що ще діють на сторінках без кіта, теж у кольорі. Компоненти — design-system/kit.css. */
 [data-direction="zakladky"] .device {
-  --wf-surface: var(--color-surface);
-  --wf-fill: var(--color-surface-muted);
+  --wf-surface: var(--color-card-bg);
+  --wf-fill: var(--color-muted-bg);
   --wf-line: var(--color-border);
   --wf-line-soft: var(--color-border);
   --wf-text: var(--color-text);
   --wf-text-2: var(--color-text-muted);
-  background: var(--color-bg) var(--texture-desk) 0 0 / var(--texture-desk-size) repeat;
+  background: var(--color-page-bg) var(--texture-grain) 0 0 / var(--size-220) var(--size-220) repeat;
   color: var(--color-text);
-  font-family: var(--font-ui);
-  font-size: var(--text-base);
-  line-height: var(--leading-body);
+  font-family: var(--font-golos);
+  font-size: var(--font-size-15);
+  line-height: var(--line-height-150);
   border-radius: var(--radius-lg);
   caret-color: var(--color-text);
 }
@@ -290,7 +292,7 @@ mark { background: none; color: inherit; font-weight: 700; text-decoration: unde
 
 /* ---------- варіанти, що змінюють рамку ----------
    Поки йде незворотна дія (data-inert-chrome на варіанті, ставить _frame.js): шапка й сайдбар недоступні й приглушені, як решта екрана під шаром */
-.device.wf-chrome-inert > :is(header, nav) { opacity: var(--opacity-inert); }
+.device.wf-chrome-inert > :is(header, nav) { opacity: var(--opacity-45); }
 
    «Шухляда порожня» (data-sidebar="empty", ставить _frame.js): під шаром порожній екран, а не список «Моєї Шухляди» */
 .device > .sidebar--empty ~ main { visibility: hidden; }
@@ -303,7 +305,7 @@ mark { background: none; color: inherit; font-weight: 700; text-decoration: unde
 .device:has(.wf-variant[data-layer="closed"]):not(:has(.wf-variant[data-layer="closed"]:target)) > :is(header, nav) { interactivity: inert; pointer-events: none; }
 /* Кількість після видалення — з даних (data-after-delete), без чисел у стилях */
 .device:has(.wf-variant[data-layer="closed"]:target) > nav .count[data-after-delete] { font-size: 0; }
-.device:has(.wf-variant[data-layer="closed"]:target) > nav .count[data-after-delete]::after { content: attr(data-after-delete); font-size: var(--number-table-size); }
+.device:has(.wf-variant[data-layer="closed"]:target) > nav .count[data-after-delete]::after { content: attr(data-after-delete); font-size: var(--font-size-13); }
 
 /* ---------- службове ---------- */
 .vh {

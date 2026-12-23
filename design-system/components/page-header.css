@@ -1,0 +1,13 @@
+/*
+ * Заголовок екрана · PageHeader — design-system/inventory.md; розмітка — вітрина design-system/docs/.
+ * Колір — лише semantic-ролі (--color-*); геометрія, шрифти, рух і глибина — primitive напряму. Жодного hex, px чи назви шрифту.
+ */
+
+/* Заголовок екрана · PageHeader — назва антиквою й тихий рядок: лічильник, акаунт чи підзаголовок */
+.page-header { display: flex; align-items: baseline; gap: var(--space-3); }
+.page-header h1 { margin: 0; font-family: var(--font-literata); font-size: var(--font-size-26); font-weight: var(--font-weight-600); line-height: var(--line-height-115); }
+.page-header p { margin: 0; color: var(--color-text-muted); font-size: var(--font-size-15); font-weight: var(--font-weight-400); }
+.page-header--stacked { display: block; } /* «Вхід»: підзаголовок під назвою */
+.page-header--stacked p { margin-top: var(--space-1-5); }
+/* Підзаголовок з іменем і поштою — переноситься рівно, без одного слова в рядку */
+.page-header p { text-wrap: pretty; }

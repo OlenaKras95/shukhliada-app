@@ -1,0 +1,12 @@
+/*
+ * Бейдж стану · StatusBadge — design-system/inventory.md; розмітка — вітрина design-system/docs/.
+ * Колір — лише semantic-ролі (--color-*); геометрія, шрифти, рух і глибина — primitive напряму. Жодного hex, px чи назви шрифту.
+ */
+
+/* Бейдж стану · StatusBadge — годинник і текст процесу */
+.status-badge {
+  display: inline-block; margin: var(--space-1) 0 0; padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm); background: var(--color-progress-bg); color: var(--color-progress);
+  font-size: var(--font-size-13); font-weight: var(--font-weight-500);
+}
+.status-badge::before { --ico: var(--icon-clock-circle); margin-right: var(--space-2); }

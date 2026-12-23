@@ -1,0 +1,10 @@
+/*
+ * Знак · LogoMark — design-system/inventory.md; розмітка — вітрина design-system/docs/.
+ * Колір — лише semantic-ролі (--color-*); геометрія, шрифти, рух і глибина — primitive напряму. Жодного hex, px чи назви шрифту.
+ */
+
+/* Знак · LogoMark — слово лишається для екранного читача, видно знак */
+.logo-mark { display: flex; align-items: center; margin: 0; padding-left: var(--space-4); font-family: var(--font-literata); font-size: 0; font-weight: var(--font-weight-600); line-height: 0; }
+.logo-mark::before { content: ""; width: calc(var(--size-40) * 81 / 57); height: var(--size-40); background: url("../logo.svg") center / contain no-repeat; }
+/* Шлях до файла знака — тут, а не через var(--logo-mark): url() у змінній браузер достроює від файла, де змінну вжито,
+   тож із components/ шлях токена «../design-system/logo.svg» вів би в design-system/design-system/. Знак — design-system/logo.svg (рішення PM 2026-12-10) */
