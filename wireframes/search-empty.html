@@ -354,7 +354,7 @@
     <div class="wf-variant" id="porozhnia-katehoriia" data-sidebar-zero="categories:7">
       <header class="sheet-header">
         <h2>Покупки <span class="count">· 0</span></h2>
-        <a href="search.html#porozhnii-zapyt">Скинути фільтр</a>
+        <!-- «Скинути фільтр» у заголовку сховано: ту саму дію вже пропонує тіло вигляду — дві однакові кнопки поруч (critique №7 F7, 2027-01-01) -->
       </header>
       <form role="search" action="search-loading.html#shukaiemo" class="search-field">
         <label for="lq-1" class="vh">Шукати в Шухляді</label>
@@ -375,16 +375,16 @@
             <option>Документи · 4</option>
             <option>Події · 3</option>
             <option>Курси · 5</option>
-            <option selected>Покупки · 0</option>
+            <option selected>Покупки</option>
             <option>Інше · 2</option>
           </select></label>
         <label>Тег <select name="tag">
             <option value="" selected>Усі теги</option>
-            <option>дизайн · 8</option>
-            <option>карпати · 6</option>
-            <option>київ · 5</option>
-            <option>на вихідні · 4</option>
-            <option>робота · 3</option>
+            <option>#дизайн · 8</option>
+            <option>#карпати · 6</option>
+            <option>#київ · 5</option>
+            <option>#на вихідні · 4</option>
+            <option>#робота · 3</option>
           </select></label>
         <label class="checkbox"><input type="checkbox" name="recent"> Лише нещодавно додане <small class="checkbox__hint">за останні 30 днів</small></label> <!-- що саме «нещодавно» — тиждень? -->
       </fieldset>
@@ -486,7 +486,7 @@
     <div class="wf-variant" id="teh-bez-posylan" data-sidebar-zero="tags:4">
       <header class="sheet-header">
         <h2>#на вихідні <span class="count">· 0</span></h2>
-        <a href="search.html#porozhnii-zapyt">Скинути фільтр</a>
+        <!-- «Скинути фільтр» у заголовку сховано: ту саму дію вже пропонує тіло вигляду — дві однакові кнопки поруч (critique №7 F7, 2027-01-01) -->
         <a class="button button--link button--delete" href="search-empty.html#vydalyty-teh">Видалити тег</a> <!-- біля тегу у фільтрі (sitemap.md, «Що на кожному екрані»); далі — попередження (flow «R3, далі») -->
       </header>
       <form role="search" action="search-loading.html#shukaiemo" class="search-field">
@@ -513,11 +513,11 @@
           </select></label>
         <label>Тег <select name="tag">
             <option value="">Усі теги</option>
-            <option>дизайн · 8</option>
-            <option>карпати · 6</option>
-            <option>київ · 5</option>
-            <option selected>на вихідні · 0</option>
-            <option>робота · 3</option>
+            <option>#дизайн · 8</option>
+            <option>#карпати · 6</option>
+            <option>#київ · 5</option>
+            <option selected>#на вихідні</option>
+            <option>#робота · 3</option>
           </select></label>
         <label class="checkbox"><input type="checkbox" name="recent"> Лише нещодавно додане <small class="checkbox__hint">за останні 30 днів</small></label> <!-- що саме «нещодавно» — тиждень? -->
       </fieldset>
@@ -568,34 +568,14 @@
     </div>
 
     <!-- Варіант «Шухляда порожня» -->
-    <div class="wf-variant" id="porozhnia-shukhliada" data-sidebar="empty" data-sidebar-zero="all">
+    <div class="wf-variant" id="porozhnia-shukhliada" data-sidebar="empty" data-sidebar-zero="all" data-backdrop="empty"> <!-- data-backdrop: під шаром теж порожня Шухляда (critique №7 F2) -->
       <header class="sheet-header"><h2 class="vh">Пошук</h2></header>
       <form role="search" action="search-loading.html#shukaiemo" class="search-field">
         <label for="lq-4" class="vh">Шукати в Шухляді</label>
         <input id="lq-4" name="q" type="search" autocomplete="off"
                placeholder="Шукай — знайдемо й з одруківкою">
       </form>
-      <p class="hint wf-desktop-only"><kbd class="kbd">↑</kbd> <kbd class="kbd">↓</kbd> — вибрати · <kbd class="kbd">Enter</kbd> — відкрити · <kbd class="kbd">Esc</kbd> — закрити</p> <!-- search.keys.hint -->
-      <p class="search-scope">Знайдемо за назвою, описом, адресою, нотаткою й тегами</p> <!-- бриф §3.4: де шукаємо — щоб звірити запит -->
-      <!-- Фільтри застосовуються одразу при виборі — етап 3; у вайрфреймі без JS -->
-      <details class="search-filters-toggle" open><summary>Фільтри</summary>
-      <fieldset class="search-filters">
-        <legend class="vh">Фільтри</legend>
-        <label>Категорія <select name="cat">
-            <option value="" selected>Усі категорії</option>
-            <option>Фільми й серіали · 0</option>
-            <option>Місця · 0</option>
-            <option>Статті й ресурси · 0</option>
-            <option>Документи · 0</option>
-            <option>Події · 0</option>
-            <option>Курси · 0</option>
-            <option>Покупки · 0</option>
-            <option>Інше · 0</option>
-          </select></label>
-        <label>Тег <select name="tag" disabled><option selected>Тегів ще немає</option></select></label> <!-- flows.md, R4: noTags -->
-        <label class="checkbox"><input type="checkbox" name="recent"> Лише нещодавно додане <small class="checkbox__hint">за останні 30 днів</small></label> <!-- що саме «нещодавно» — тиждень? -->
-      </fieldset>
-      </details>
+      <!-- Без підказки клавіш, «Знайдемо за…» і фільтрів: у порожній Шухляді їм нічого звужувати — як у #posylannia (critique №7 F3, 2027-01-01) -->
       <div class="empty-state">
         <div class="illustration"><img loading="lazy" src="../visuals/search-empty-drawer--unflagged-stack.png" alt=""></div> <!-- ілюстрація порожнього стану — visuals/README.md -->
         <h3>Шукати поки нічого</h3>
@@ -634,11 +614,11 @@
           </select></label>
         <label>Тег <select name="tag">
             <option value="" selected>Усі теги</option>
-            <option>дизайн · 8</option>
-            <option>карпати · 6</option>
-            <option>київ · 5</option>
-            <option>на вихідні · 4</option>
-            <option>робота · 3</option>
+            <option>#дизайн · 8</option>
+            <option>#карпати · 6</option>
+            <option>#київ · 5</option>
+            <option>#на вихідні · 4</option>
+            <option>#робота · 3</option>
           </select></label>
         <label class="checkbox"><input type="checkbox" name="recent"> Лише нещодавно додане <small class="checkbox__hint">за останні 30 днів</small></label> <!-- що саме «нещодавно» — тиждень? -->
       </fieldset>

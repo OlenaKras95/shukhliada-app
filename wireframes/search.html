@@ -391,11 +391,11 @@
           </select></label>
         <label>Тег <select name="tag">
             <option value="" selected>Усі теги</option>
-            <option>дизайн · 8</option>
-            <option>карпати · 6</option>
-            <option>київ · 5</option>
-            <option>на вихідні · 4</option>
-            <option>робота · 3</option>
+            <option>#дизайн · 8</option>
+            <option>#карпати · 6</option>
+            <option>#київ · 5</option>
+            <option>#на вихідні · 4</option>
+            <option>#робота · 3</option>
           </select></label>
         <label class="checkbox"><input type="checkbox" name="recent"> Лише нещодавно додане <small class="checkbox__hint">за останні 30 днів</small></label> <!-- що саме «нещодавно» — тиждень? -->
       </fieldset>
@@ -524,11 +524,11 @@
           </select></label>
         <label>Тег <select name="tag">
             <option value="" selected>Усі теги</option>
-            <option>дизайн · 8</option>
-            <option>карпати · 6</option>
-            <option>київ · 5</option>
-            <option>на вихідні · 4</option>
-            <option>робота · 3</option>
+            <option>#дизайн · 8</option>
+            <option>#карпати · 6</option>
+            <option>#київ · 5</option>
+            <option>#на вихідні · 4</option>
+            <option>#робота · 3</option>
           </select></label>
         <label class="checkbox"><input type="checkbox" name="recent"> Лише нещодавно додане <small class="checkbox__hint">за останні 30 днів</small></label> <!-- що саме «нещодавно» — тиждень? -->
       </fieldset>
@@ -697,11 +697,11 @@
           </select></label>
         <label>Тег <select name="tag">
             <option value="" selected>Усі теги</option>
-            <option>дизайн · 8</option>
-            <option>карпати · 6</option>
-            <option>київ · 5</option>
-            <option>на вихідні · 4</option>
-            <option>робота · 3</option>
+            <option>#дизайн · 8</option>
+            <option>#карпати · 6</option>
+            <option>#київ · 5</option>
+            <option>#на вихідні · 4</option>
+            <option>#робота · 3</option>
           </select></label>
         <label class="checkbox"><input type="checkbox" name="recent"> Лише нещодавно додане <small class="checkbox__hint">за останні 30 днів</small></label> <!-- що саме «нещодавно» — тиждень? -->
       </fieldset>
@@ -736,7 +736,7 @@
     <div class="wf-variant" id="z-filtrom-nichoho">
       <header class="sheet-header">
         <h2>Фільми й серіали <span class="count">· 12</span></h2>
-        <a href="search.html#tochni">Скинути фільтр</a>
+        <!-- «Скинути фільтр» у заголовку сховано: ту саму дію вже пропонує тіло вигляду — дві однакові кнопки поруч (critique №7 F7, 2027-01-01) -->
       </header>
       <form role="search" action="search-loading.html#shukaiemo" class="search-field">
         <label for="lq-4" class="vh">Шукати в Шухляді</label>
@@ -752,7 +752,7 @@
         <legend class="vh">Фільтри</legend>
         <label>Категорія <select name="cat">
             <option value="">Усі категорії</option>
-            <option selected>Фільми й серіали · 12</option>
+            <option selected>Фільми й серіали</option>
             <option>Місця · 7</option>
             <option>Статті й ресурси · 13</option>
             <option>Документи · 4</option>
@@ -763,11 +763,11 @@
           </select></label>
         <label>Тег <select name="tag">
             <option value="" selected>Усі теги</option>
-            <option>дизайн · 8</option>
-            <option>карпати · 6</option>
-            <option>київ · 5</option>
-            <option>на вихідні · 4</option>
-            <option>робота · 3</option>
+            <option>#дизайн · 8</option>
+            <option>#карпати · 6</option>
+            <option>#київ · 5</option>
+            <option>#на вихідні · 4</option>
+            <option>#робота · 3</option>
           </select></label>
         <label class="checkbox"><input type="checkbox" name="recent"> Лише нещодавно додане <small class="checkbox__hint">за останні 30 днів</small></label> <!-- що саме «нещодавно» — тиждень? -->
       </fieldset>
@@ -812,7 +812,8 @@
       <!-- Посилання не шукаємо, тож ні «Знайдемо за…», ні фільтрів, ні підказки клавіш: їм тут нічого звужувати (critique F1) -->
       <aside class="notice notice--link notice--layer" role="status" aria-label="Вже в Шухляді">
         <p><b>Вже в Шухляді</b></p> <!-- drawer.duplicate.title -->
-        <p>Interstellar (2014) — IMDb · Категорія: <b data-cat="films">Фільми й серіали</b> · додано сьогодні</p> <!-- drawer.duplicate.item; відрізнялося лише m. і хвостом з Telegram -->
+        <p>Interstellar (2014) — IMDb · Категорія: <b data-cat="films">Фільми й серіали</b> · додано сьогодні</p> <!-- drawer.duplicate.item -->
+        <p>Це те саме посилання — удруге не зберігаємо.</p> <!-- drawer.duplicate.text: відрізнялося лише m. і хвостом з Telegram — пояснюємо, чому «те саме»; та сама розмітка, що на «Моїй Шухляді» (critique №7 F4, 2027-01-01) -->
         <div class="action-row">
           <a class="button button--primary" href="link-loading.html#vidkryvaiemo">Перейти до нього</a> <!-- drawer.duplicate.go; шар «Посилання» -->
         </div>
@@ -838,7 +839,7 @@
         <legend class="vh">Фільтри</legend>
         <label>Категорія <select name="cat">
             <option value="">Усі категорії</option>
-            <option selected>Фільми й серіали · 12</option>
+            <option selected>Фільми й серіали</option>
             <option>Місця · 7</option>
             <option>Статті й ресурси · 13</option>
             <option>Документи · 4</option>
@@ -849,11 +850,11 @@
           </select></label>
         <label>Тег <select name="tag">
             <option value="" selected>Усі теги</option>
-            <option>дизайн · 8</option>
-            <option>карпати · 6</option>
-            <option>київ · 5</option>
-            <option>на вихідні · 4</option>
-            <option>робота · 3</option>
+            <option>#дизайн · 8</option>
+            <option>#карпати · 6</option>
+            <option>#київ · 5</option>
+            <option>#на вихідні · 4</option>
+            <option>#робота · 3</option>
           </select></label>
         <label class="checkbox"><input type="checkbox" name="recent"> Лише нещодавно додане <small class="checkbox__hint">за останні 30 днів</small></label> <!-- що саме «нещодавно» — тиждень? -->
       </fieldset>
@@ -1078,11 +1079,11 @@
           </select></label>
         <label>Тег <select name="tag">
             <option value="">Усі теги</option>
-            <option>дизайн · 8</option>
-            <option selected>карпати · 6</option>
-            <option>київ · 5</option>
-            <option>на вихідні · 4</option>
-            <option>робота · 3</option>
+            <option>#дизайн · 8</option>
+            <option selected>#карпати</option>
+            <option>#київ · 5</option>
+            <option>#на вихідні · 4</option>
+            <option>#робота · 3</option>
           </select></label>
         <label class="checkbox"><input type="checkbox" name="recent"> Лише нещодавно додане <small class="checkbox__hint">за останні 30 днів</small></label> <!-- що саме «нещодавно» — тиждень? -->
       </fieldset>
@@ -1234,11 +1235,11 @@
           </select></label>
         <label>Тег <select name="tag">
             <option value="">Усі теги</option>
-            <option>дизайн · 8</option>
-            <option selected>карпати · 6</option>
-            <option>київ · 5</option>
-            <option>на вихідні · 4</option>
-            <option>робота · 3</option>
+            <option>#дизайн · 8</option>
+            <option selected>#карпати</option>
+            <option>#київ · 5</option>
+            <option>#на вихідні · 4</option>
+            <option>#робота · 3</option>
           </select></label>
         <label class="checkbox"><input type="checkbox" name="recent"> Лише нещодавно додане <small class="checkbox__hint">за останні 30 днів</small></label> <!-- що саме «нещодавно» — тиждень? -->
       </fieldset>
