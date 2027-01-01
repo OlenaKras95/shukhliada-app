@@ -64,3 +64,8 @@
   .notice--timed:is(:hover, :focus-within)::after { animation-play-state: paused; }
 }
 @keyframes notice-time { to { transform: scaleX(0); } }
+/* Невдача на картці на телефоні — на всю ширину картки: під іконкою сайту й під «×», а не в колонці тексту (175 px із 299). Ілюстрацію прибрано:
+   заголовок, текст і «Спробувати ще» мають влазити в перший екран — у момент, коли людина боїться, чи збереглося (critique №7 F1, рішення PM 2027-01-01).
+   Ілюстрації лишаються на великих невдачах і на комп'ютері */
+[data-phone] .link-card__text > .notice--inline { margin-left: calc(-1 * (var(--size-24) + var(--space-3))); margin-right: calc(-1 * (var(--size-44) + var(--space-3))); }
+[data-phone] .link-card .notice--inline > .notice__illustration { display: none; }

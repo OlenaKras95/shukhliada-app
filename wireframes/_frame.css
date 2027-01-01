@@ -293,6 +293,8 @@ mark { background: none; color: inherit; font-weight: 700; text-decoration: unde
 /* ---------- варіанти, що змінюють рамку ----------
    Поки йде незворотна дія (data-inert-chrome на варіанті, ставить _frame.js): шапка й сайдбар недоступні й приглушені, як решта екрана під шаром */
 .device.wf-chrome-inert > :is(header, nav) { opacity: var(--opacity-45); }
+/* data-backdrop="empty" на варіанті шару: під шаром — порожня Шухляда, лише заголовок з «0» і поле вставки (critique №7 F2, 2027-01-01) */
+.device.wf-backdrop-empty > main > :not(.page-header, .paste-field, .wf-variant, .wf-layer) { display: none; }
 
    «Шухляда порожня» (data-sidebar="empty", ставить _frame.js): під шаром порожній екран, а не список «Моєї Шухляди» */
 .device > .sidebar--empty ~ main { visibility: hidden; }

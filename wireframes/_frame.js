@@ -139,6 +139,16 @@ document.addEventListener('click', (e) => {
     // «До поля вставки» веде в поле вставки відкритого варіанта
     var skip = document.querySelector('.skip-link'); var field = active.querySelector('.paste-field input');
     if (skip && field) skip.setAttribute('href', '#' + field.id);
+    // data-backdrop="empty": під шаром — порожня Шухляда. Лічильник «Моєї Шухляди» — 0, зріз і картки сховано (_frame.css). Інакше за «Шухляда порожня» видно 48 посилань (critique №7 F2)
+    var backdropEmpty = active.getAttribute('data-backdrop') === 'empty';
+    var dev = document.querySelector('.device');
+    if (dev) {
+      dev.classList.toggle('wf-backdrop-empty', backdropEmpty);
+      dev.querySelectorAll(':scope > main > .page-header data').forEach(function (d) {
+        if (!('wfValue' in d.dataset)) d.dataset.wfValue = d.textContent;
+        d.textContent = backdropEmpty ? '0' : d.dataset.wfValue;
+      });
+    }
     // data-inert-chrome: поки йде незворотна дія, шапка й сайдбар недоступні й приглушені (_frame.css, «варіанти, що змінюють рамку»)
     var chrome = active.hasAttribute('data-inert-chrome');
     var device = document.querySelector('.device');
