@@ -31,13 +31,15 @@
 .match-note { margin: var(--space-0-5) 0 0; font-size: var(--font-size-13); color: var(--color-text); }
 .match-note--similar { display: inline-block; margin-top: var(--space-1); padding: var(--space-0-5) var(--space-2); border-radius: var(--radius-sm); background: var(--color-badge-bg); color: var(--color-neutral); }
 .link-card mark, .match-note mark { background: var(--color-highlight); color: var(--color-text); font-weight: var(--font-weight-600); text-decoration: none; padding: 0; border-radius: 0; }
-/* Назва картки — без одного короткого слова в останньому рядку («л», «IMDb») */
+/* Назва картки — без одного короткого слова в останньому рядку («л», «IMDb»). Саме balance: pretty пробували (critique №6 F13, 2027-01-01) — у Chrome він лишав «40 / л» і «IMDb» самих */
 .link-card :is(h3, h4) { text-wrap: balance; }
 /* Картка на телефоні — щільніша; метарядок без крапок-роздільників, що повисали в кінці рядка */
 [data-phone] .link-card { padding: var(--space-4); }
 /* Місце під «⋯» — лише біля назви: «⋯» (44 px у куті) перекриває тільки перший рядок, тож метарядок, теги й нотатка беруть усю ширину.
    Висота назви — не менша за низ «⋯», щоб метарядок не заходив під нього (critique F9, 2026-12-22) */
-[data-phone] .link-card:has(> .button--more) :is(h3, h4) { padding-right: calc(var(--size-44) + var(--space-1) - var(--space-4)); min-height: calc(var(--size-44) + var(--space-1) - var(--space-4)); }
+[data-phone] .link-card:has(> .button--more) :is(h3, h4) { min-height: calc(var(--size-44) + var(--space-1) - var(--space-4)); }
+/* Місце під «⋯» — лише в першому рядку назви (обтікання), а не відступ на всю висоту: назва переносилася вже на 2–3 слові, а картки тримаються на типографіці (critique №6 F13, 2027-01-01) */
+[data-phone] .link-card:has(> .button--more) :is(h3, h4)::before { content: ""; float: right; width: calc(var(--size-44) + var(--space-1) - var(--space-4)); height: 1lh; }
 [data-phone] .link-card > .button--more { position: absolute; top: var(--space-1); right: var(--space-1); } /* «⋯» — у куті картки, а не окремою колонкою: тексту ширше (critique #5, #21) */
 /* Плитка дати події — під назвою, а не третиною ширини картки */
 [data-phone] .link-card:has(> .event-date) { display: grid; grid-template-columns: auto minmax(0, 1fr); }

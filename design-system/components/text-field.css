@@ -25,6 +25,8 @@
 .text-field ::placeholder { color: var(--color-text-muted); opacity: 1; }
 .text-field [aria-invalid="true"] { border-color: var(--color-error-border); }
 .text-field__source { font-size: var(--font-size-13); color: var(--color-text-muted); }
+/* Причина категорії — над вибором, одразу під підписом поля: коли вибір розкрито, вона не з'їжджає під 8 чипів, далеко від категорії, до якої належить. У розмітці лишається після вибору — читалка чує спершу значення, потім причину (critique №6 F10, 2027-01-01) */
+.text-field > .category-picker ~ .text-field__source { order: -1; }
 .text-field__source[data-status="changed"] { justify-self: start; padding: 0 var(--space-2); border-radius: var(--radius-sm); background: var(--color-marker-bg); color: var(--color-text); } /* категорію змінено людиною — «Змінено щойно, було «Інше»»: позначка людини, як «Вже переглянуто» (рішення PM 2026-12-20) */
 .text-field__status { font-size: var(--font-size-13); font-weight: var(--font-weight-600); color: var(--color-success); }
 .text-field__status--busy { color: var(--color-progress); }

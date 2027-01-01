@@ -5,6 +5,8 @@
 
 /* Список карток · LinkList — аркуші стовпчиком; праворуч місце для прапорця */
 .link-list { list-style: none; margin: 0; padding: 0 var(--space-5) 0 0; display: grid; gap: var(--space-4); }
+/* На телефоні праворуч — лише під прапорець, що виступає з картки на --space-2 + межу: 20 px забирали ширину в назви (critique №6 F13, 2027-01-01) */
+[data-phone] .link-list { padding-right: var(--space-3); }
 .link-list__title { margin: 0 0 var(--space-2); font-family: var(--font-literata); font-size: var(--font-size-18); font-weight: var(--font-weight-600); }
 /* Група результатів · ResultGroup — заголовок антиквою, кількість тихо, тонка лінія зверху */
 .result-group { margin-top: var(--space-6); padding-top: var(--space-4); border-top: var(--border-1) solid var(--color-border); }

@@ -44,7 +44,7 @@
    а вісім стосів поспіль були шумом (critique №5 F7, 2026-12-23) */
 .button--option { border-color: transparent; background: var(--color-tag-bg); box-shadow: none; border-radius: var(--radius-pill); font-weight: var(--font-weight-500); }
 .button--option::before { content: ""; display: inline-block; width: var(--size-10); height: var(--size-14); vertical-align: calc(var(--space-1) / -2); background: var(--cat); border-radius: 0 var(--radius-2xs) var(--radius-2xs) 0; }
-.button--option[aria-current] { background: var(--color-active-bg); color: var(--color-text); border: var(--border-1) solid var(--color-border-strong); font-weight: var(--font-weight-600); }
+.button--option:is([aria-current], [aria-pressed="true"]) { background: var(--color-active-bg); color: var(--color-text); border: var(--border-1) solid var(--color-border-strong); font-weight: var(--font-weight-600); }
 [data-phone] .button--icon { width: var(--size-44); height: var(--size-44); } /* ціль для пальця */
 [data-phone] .button--link { min-height: var(--size-44); }
 /* — після critique, 2026-12-15 — */
@@ -69,4 +69,4 @@
 .button--delete:not(.button--link) { border-width: var(--border-2); }
 /* Чип вибору категорії не піднімається й не тисне стос — він плаский (critique №5 F7); наведення — біла плашка, як у сайдбарі */
 .button--option:is(:hover, :active) { box-shadow: none; transform: none; }
-.button--option:not([aria-current]):hover { background: var(--color-active-bg); }
+.button--option:not([aria-current], [aria-pressed="true"]):hover { background: var(--color-active-bg); }

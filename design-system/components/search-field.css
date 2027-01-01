@@ -37,3 +37,5 @@
 [data-phone] .app-header .search-field input:focus { border-color: var(--color-border-strong); }
 /* Будь-яке поле пошуку на телефоні — не нижче за 44 px: ціль для пальця (critique F8, 2026-12-22) */
 [data-phone] .search-field input { min-height: var(--size-44); }
+/* На телефоні лупа ближче до краю: у шарі «Пошук» поле вужче (є «×»), і підказка «Шукай — знайдемо й з одруківкою» обрізалася (critique №6 F11, 2027-01-01) */
+[data-phone] .search-field input { padding-left: calc(var(--space-3) + var(--size-20) + var(--space-2)); background-position: var(--space-3) 50%; }
