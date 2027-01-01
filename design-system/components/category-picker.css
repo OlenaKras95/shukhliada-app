@@ -19,3 +19,5 @@
 /* Вибір категорії — дві рівні колонки, а не рваний ряд */
 [data-phone] .category-picker ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 [data-phone] .category-picker .button--option { justify-content: flex-start; width: 100%; text-align: left; border-radius: var(--radius-sm); } /* у дві колонки назва переноситься — пігулка на два рядки стає краплею, тож звичайний кут (critique №5 F7) */
+/* На телефоні «Місця · Змінити» — ціль 44 px по висоті, як у решти дій шару «Посилання» (critique №6 F14, 2027-01-01) */
+[data-phone] .category-picker summary { min-height: var(--size-44); }

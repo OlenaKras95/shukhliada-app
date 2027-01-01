@@ -8,7 +8,7 @@
   - #skasovano — «Скасувати» вдалося, картки немає (Main: cancel);
   - #lyshe-domen — дані сторінки не прийшли: домен замість назви, м'яка заглушка (Main: domain);
   - #obhortka — обгортку не розгорнуто: «Збережено в Шухляді», але домен linkedin.com і хибна категорія, «Змінити» (Main: wrapFail);
-  - #podilytysia — прийшли через «Поділитися», Android: одразу стан збереження (Main: share);
+  - #podilytysia — лише на телефоні: прийшли через «Поділитися», Android: одразу стан збереження (Main: share);
   - #zminyty — «Змінити» в підтвердженні: вибір із 8 категорій (flow R3: change) → drawer-loading.html#katehoriia;
   - #na-ekran-android, #na-ekran-iphone — лише на телефоні: підказка додати Шухляду на головний екран, на Android — і про «Поділитися» (critique F10; sitemap.md, «Онбординг»).
   «⋯» на картці → шар «Посилання» (link.html); «Акаунт» у сайдбарі → account.html.
@@ -129,6 +129,7 @@
     </ul>
   </div>
   <div class="wf-note__variant" data-variant="podilytysia">
+    <p class="wf-flow"><b>Лише на телефоні</b>, Android: на комп'ютері «Поділитися → Шухляда» немає — ширина 1280 тут лише для звірки розкладки (critique №6 F16, 2027-01-01)</p>
     <p class="wf-flow"><b>Далі за flow</b> (Main) · «Поділитися → Шухляда» → <a href="drawer-loading.html#vkladaietsia">вкладається</a> → тут; ще не ввійшли → <a href="login.html#podilytysia">Вхід</a>, посилання чекає · саме → <a href="drawer-loading.html#pidtiahuietsia">підтягується назва, опис, іконка</a> · «Змінити» → <a href="drawer.html#zminyty">вибір із 8 категорій</a> · «Скасувати» → <a href="drawer-loading.html#skasovuiemo">скасовуємо</a> · «Назад» телефона — знову в Telegram</p>
     <ul class="wf-note__zones">
       <li><b>Поле для вставки</b> · вставляти не треба: посилання прийшло з «Поділитися», одразу підтвердження; головна дія — «Змінити», якщо категорія не та</li>
@@ -549,7 +550,10 @@
       <aside class="notice" role="status">
         <p><b>Скасовано</b></p>
         <p>Посилання meetup.com прибрано з Шухляди.</p> <!-- drawer.cancelled.text: кажемо, що саме прибрано — тим самим іменем, що й у «Збережено в Шухляді» (рішення PM 2026-12-22, critique F10) -->
-        <div class="action-row"><a class="button button--link" href="drawer.html">Закрити</a></div>
+        <div class="action-row">
+          <button class="button" type="button">Скопіювати посилання</button> <!-- drawer.cancelled.copy: страховка від випадкового «Скасувати» — після «Поділитися» посилання немає в буфері (critique №6 F6, рішення PM 2027-01-01) -->
+          <a class="button button--link" href="drawer.html">Закрити</a>
+        </div>
       </aside> <!-- drawer.cancelled.close; зникає саме за 10 с (рішення PM 2026-12-15) --> <!-- чи потрібна підказка взагалі — перевіримо на прототипі; бриф каже лише «прибрати картку» -->
     </section>
     <!-- Зріз (напрям «Закладки», DESIGN.md; sitemap.md, «Що на кожному екрані»): кожне посилання — прапорець кольору своєї категорії, за датою додавання, новіше ліворуч.
@@ -767,7 +771,7 @@
       <!-- Підтвердження — біля поля, де вставляли. Зникає за кілька секунд (бриф §3.1) -->
       <aside class="notice notice--success notice--timed" role="status" aria-label="Збережено в Шухляді">
         <p><b>Збережено в Шухляді</b></p>
-        <p>linkedin.com · Категорія: <b data-cat="other">Інше</b></p> <!-- домен, поки назва підтягується -->
+        <p>linkedin.com · Категорія: <b data-cat="other">Інше</b></p> <!-- домен, поки назва підтягується; підтяглася — рядок змінюється на назву, 10 с не скидаються (рішення PM 2027-01-01; flows.md, main job; critique №6 F12) -->
         <div class="action-row">
           <a class="button button--primary" href="drawer.html#zminyty">Змінити</a> <!-- категорію, одним кліком: flow R3 → вибір із 8 -->
           <a class="button button--link" href="drawer-loading.html#skasovuiemo">Скасувати</a>
@@ -1025,12 +1029,12 @@
               <li><button class="button button--option" type="submit" name="category" value="Події" data-cat="events">Події</button></li>
               <li><button class="button button--option" type="submit" name="category" value="Курси" data-cat="courses">Курси</button></li>
               <li><button class="button button--option" type="submit" name="category" value="Покупки" data-cat="shop">Покупки</button></li>
-              <li><button class="button button--option" type="submit" name="category" value="Інше" aria-current="true" data-cat="other">Інше · зараз</button></li> <!-- вгадана; позначка -->
+              <li><button class="button button--option" type="submit" name="category" value="Інше" aria-pressed="true" data-cat="other">Інше</button></li> <!-- вгадана: обрану видно за білою плашкою й вагою; для читалки — aria-pressed (critique №6 F9, 2027-01-01: було «Інше · зараз» і aria-current) -->
             </ul>
           </fieldset>
           <div class="action-row">
             <a class="button button--link" href="drawer.html">Закрити</a> <!-- закрила вибір — категорія як вгадано; flows.md, R3: laterSeen -->
-            <a class="button button--link" href="drawer-loading.html#skasovuiemo">Скасувати</a> <!-- лишається і у виборі: хто відкрив «Змінити» й зрозумів, що вставка випадкова, прибирає її одразу (critique №5 F8, 2026-12-23); drawer.saved.undo -->
+            <a class="button button--link action-row__end" href="drawer-loading.html#skasovuiemo">Скасувати</a> <!-- відсунуто на інший край ряду від «Закрити»: прибирає щойно збережене, тож не впритул до безпечної дії (critique №6 F5, 2027-01-01). Лишається і у виборі: хто відкрив «Змінити» й зрозумів, що вставка випадкова, прибирає її одразу (critique №5 F8, 2026-12-23); drawer.saved.undo -->
           </div>
         </form>
       </aside>

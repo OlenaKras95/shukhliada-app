@@ -27,3 +27,7 @@
   .checkbox input[role="switch"] { transition: background var(--duration-200) var(--ease-out); }
   .checkbox input[role="switch"]::before { transition: transform var(--duration-200) var(--ease-out); }
 }
+/* На телефоні перемикач «Вже переглянуто» — рядок заввишки 44 px, і підпис натискається на всю висоту рядка (critique №6 F15, 2027-01-01) */
+[data-phone] .checkbox--switch { min-height: var(--size-44); align-items: stretch; }
+[data-phone] .checkbox--switch > input { align-self: center; }
+[data-phone] .checkbox--switch > label { display: flex; align-items: center; flex: 1; }

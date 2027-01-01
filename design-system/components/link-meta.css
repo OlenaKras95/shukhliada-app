@@ -11,6 +11,9 @@
   background: var(--color-marker-bg); color: var(--color-marker);
 }
 .link-meta [data-status="seen"]::before { content: ""; order: -1; width: var(--size-14); height: var(--size-14); background-color: currentColor; -webkit-mask: var(--icon-eye) center / contain no-repeat; mask: var(--icon-eye) center / contain no-repeat; }
-.link-meta .tag-list { margin-left: var(--space-3); }
+/* Теги відділяє від дати відступ у кінці попереднього елемента, а не margin-left у теги: при перенесенні теги стають на рядок рівно з метарядком, а хвостовий відступ у кінці рядка невидимий (critique №6 F8, 2027-01-01) */
+.link-meta > :has(+ .tag-list) { margin-right: var(--space-3); }
+/* Перед чипом «Вже переглянуто» крапки немає: чип сам відділений, а при перенесенні крапка висіла в кінці рядка (critique №6 F7, 2027-01-01) */
+.link-meta > span:has(+ [data-status])::after { content: none; }
 [data-phone] .link-meta { column-gap: var(--space-3); }
 [data-phone] .link-meta > span:not(:last-of-type):not([data-status])::after { content: none; }

@@ -38,3 +38,9 @@
    Без стану підказка з атрибутом hidden лишається схованою: display: flex у .sidebar-group__empty інакше перебиває hidden */
 .sidebar-group__empty[hidden] { display: none; }
 .sidebar-group:last-of-type a:hover { background: transparent; }
+/* Категорія без жодного посилання в порожній Шухляді — рядок, а не посилання: вести нікуди. Раніше кожна «0» вела в «Пошук»
+   з повною категорією («Фільми й серіали · 12») — на тесті прототипу це ламало довіру (critique №6 F1, 2027-01-01).
+   Рядок лишається видимим (E3 «порядок» — категорії видно одразу), прапорець — як легенда, текст приглушений */
+.sidebar-group__item { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-4); border: var(--border-1) solid transparent; font-size: var(--font-size-14); color: var(--color-text-muted); }
+.sidebar-group__item > :last-child { margin-left: auto; }
+.sidebar-group--categories .sidebar-group__item::before { content: ""; flex: none; width: var(--size-10); height: var(--size-14); background: var(--cat); border-radius: 0 var(--radius-2xs) var(--radius-2xs) 0; }
