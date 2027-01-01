@@ -1,0 +1,40 @@
+/*
+ * Група сайдбара · SidebarGroup — design-system/inventory.md; розмітка — вітрина design-system/docs/.
+ * Колір — лише semantic-ролі (--color-*); геометрія, шрифти, рух і глибина — primitive напряму. Жодного hex, px чи назви шрифту.
+ */
+
+/* Група сайдбара · SidebarGroup — «Категорії» й «Теги», розгортаються */
+.sidebar-group { margin-top: var(--space-2); padding-top: var(--space-2); border-top: var(--border-1) solid var(--color-border); }
+.sidebar-group summary {
+  padding: var(--space-1-5) var(--space-3) var(--space-1-5) var(--space-4);
+  font-weight: var(--font-weight-600); cursor: pointer; list-style: none;
+}
+.sidebar-group summary::-webkit-details-marker { display: none; }
+.sidebar-group summary::after {
+  content: ""; display: inline-block; width: var(--size-16); height: var(--size-16); margin-left: var(--space-2); vertical-align: calc(var(--space-1) / -1 + var(--border-1));
+  background-color: currentColor; -webkit-mask: var(--icon-chevron-down) center / contain no-repeat; mask: var(--icon-chevron-down) center / contain no-repeat;
+}
+.sidebar-group:not([open]) summary::after { transform: rotate(-90deg); }
+.sidebar-group a {
+  justify-content: flex-start; align-items: center;
+  padding: var(--space-1) var(--space-4); font-size: var(--font-size-14);
+}
+.sidebar-group a > :last-child { margin-left: auto; }
+.sidebar-group .count { font-size: var(--font-size-13); font-weight: var(--font-weight-500); }
+.sidebar-group--categories a::before { content: ""; flex: none; width: var(--size-10); height: var(--size-14); background: var(--cat); border-radius: 0 var(--radius-2xs) var(--radius-2xs) 0; }
+.sidebar-group--categories li:nth-child(1) { --cat: var(--color-cat-films); }
+.sidebar-group--categories li:nth-child(2) { --cat: var(--color-cat-places); }
+.sidebar-group--categories li:nth-child(3) { --cat: var(--color-cat-articles); }
+.sidebar-group--categories li:nth-child(4) { --cat: var(--color-cat-docs); }
+.sidebar-group--categories li:nth-child(5) { --cat: var(--color-cat-events); }
+.sidebar-group--categories li:nth-child(6) { --cat: var(--color-cat-courses); }
+.sidebar-group--categories li:nth-child(7) { --cat: var(--color-cat-shop); }
+.sidebar-group--categories li:nth-child(8) { --cat: var(--color-cat-other); }
+.sidebar-group .tag-pill { display: inline; font-size: inherit; } /* у рядку сайдбара — рядковий, щоб рядок не виріс */
+.sidebar-group__empty { display: flex; gap: var(--space-3); align-items: flex-start; margin: var(--space-0-5) var(--space-3) 0 var(--space-4); font-size: var(--font-size-13); color: var(--color-text-muted); }
+.sidebar-group__empty::before { content: ""; width: var(--size-16); height: var(--size-16); flex: none; margin-top: var(--space-0-5); background-color: currentColor; -webkit-mask: var(--icon-tag) center / contain no-repeat; mask: var(--icon-tag) center / contain no-repeat; }
+/* — доповнено 2026-12-15, переведення решти екранів на кіт — */
+/* Сайдбар · Sidebar — стан за варіантом (data-sidebar, ставить _frame.js): «Тегів ще немає» видно лише тоді, коли тегів справді немає.
+   Без стану підказка з атрибутом hidden лишається схованою: display: flex у .sidebar-group__empty інакше перебиває hidden */
+.sidebar-group__empty[hidden] { display: none; }
+.sidebar-group:last-of-type a:hover { background: transparent; }

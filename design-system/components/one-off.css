@@ -1,0 +1,166 @@
+/*
+ * Разове — блоки з inventory.md, «Разове»: стоять на одному екрані й компонентами кіта не стають.
+ * Тут лише те, чого бракує з компонентів: зріз, фільтри й «де шукаємо» «Пошуку», поля й «Видалити» шару «Посилання», зони «Акаунта», блок входу.
+ * Колір — лише semantic-ролі (--color-*); геометрія, шрифти, рух і глибина — primitive напряму. Жодного hex, px чи назви шрифту.
+ */
+
+/* Заголовок екрана · PageHeader з іменем і поштою — рядок довгий (пошта не переноситься), тож на вузькому екрані він переходить під назву,
+   як у вайрфреймі (.account-head, flex-wrap). Селектор — лише «Акаунт» */
+.page-header:has(~ .account-zone) { flex-wrap: wrap; row-gap: var(--space-1); }
+/* Фільтри «Пошуку» за кнопкою · SearchFilters — на комп'ютері розгорнуто й кнопки немає, на телефоні згорнуто (стан ставить _frame.js) */
+.search-filters-toggle > summary { display: none; }
+/* Зріз · Spine — «Моя Шухляда»: прапорець на посилання за датою, місяці під ним */
+.spine { margin: var(--space-6) 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-5); row-gap: var(--space-1); align-items: end; }
+.spine__title { grid-column: 1; grid-row: 1; margin: 0; align-self: center; font-size: var(--font-size-13); color: var(--color-text-muted); white-space: nowrap; }
+.spine__flags, .spine__months { grid-column: 2; }
+.spine__flags {
+  list-style: none; margin: 0; padding: 0 0 0 var(--space-1);
+  display: flex; align-items: flex-end; gap: var(--space-0-5); height: calc(var(--size-20) + var(--space-2));
+  border-left: var(--border-1-5) solid var(--color-border-strong);
+  background: linear-gradient(var(--color-card-bg), var(--color-card-bg)) left bottom / 100% var(--size-16) no-repeat;
+}
+.spine__flags li { position: relative; flex: 1; height: var(--size-20); background: var(--cat, var(--color-skeleton)); border-radius: var(--radius-2xs) var(--radius-2xs) 0 0; cursor: default; transition: transform var(--duration-200) var(--ease-out); }
+.spine__flags li[data-cat="films"] { --cat: var(--color-cat-films); }
+.spine__flags li[data-cat="places"] { --cat: var(--color-cat-places); }
+.spine__flags li[data-cat="articles"] { --cat: var(--color-cat-articles); }
+.spine__flags li[data-cat="docs"] { --cat: var(--color-cat-docs); }
+.spine__flags li[data-cat="events"] { --cat: var(--color-cat-events); }
+.spine__flags li[data-cat="courses"] { --cat: var(--color-cat-courses); }
+.spine__flags li[data-cat="shop"] { --cat: var(--color-cat-shop); }
+.spine__flags li[data-cat="other"] { --cat: var(--color-cat-other); }
+.spine__months { display: flex; gap: var(--space-0-5); margin: 0; padding-left: var(--space-2); font-size: var(--font-size-12); color: var(--color-text-muted); }
+.spine__months span { min-width: 0; white-space: nowrap; overflow: hidden; padding-top: var(--space-1); border-top: var(--border-1) solid var(--color-chart-grid); }
+.spine--loading .spine__flags li { opacity: var(--opacity-60); }
+.spine--loading .spine__title { color: var(--color-progress); font-weight: var(--font-weight-500); } /* «Завантажуємо Шухляду…» — статус процесу, як Hint --busy */
+.spine--loading .spine__title::before { content: ""; display: inline-block; width: var(--size-16); height: var(--size-16); margin-right: var(--space-2); vertical-align: calc(var(--space-1) / -1 + var(--border-1)); background-color: currentColor; -webkit-mask: var(--icon-clock-circle) center / contain no-repeat; mask: var(--icon-clock-circle) center / contain no-repeat; }
+@media (prefers-reduced-motion: no-preference) {
+  .spine__flags li { transition: translate var(--duration-200) var(--ease-out); }
+  .spine__flags li:hover { translate: 0 calc(-1 * var(--space-1)); } /* прапорець під курсором визирає вище, поруч з підписом (рішення PM 2026-12-21). translate, а не transform: не сперечається з анімацією вкладання */
+  .spine__flags li[data-when="now"] { animation: spine-tuck var(--duration-700) var(--ease-out) var(--duration-300) both; }
+  @keyframes spine-tuck { from { transform: translateY(calc(-1 * var(--space-4))); } to { transform: none; } }
+}
+/* Фільтри «Пошуку» · SearchFilters — категорія, тег, «Лише нещодавно додане»; без вибору — світла плашка, вибраний — біла з межею чорнилом */
+.search-filters { margin: var(--space-3) 0 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); font-size: var(--font-size-13); }
+.search-filters > label { display: inline-flex; align-items: center; gap: var(--space-1-5); }
+.search-filters select {
+  font: inherit; font-family: var(--font-golos); padding: var(--space-1) calc(var(--space-2) + var(--size-16) + var(--space-2)) var(--space-1) var(--space-2);
+  border: var(--border-1) solid var(--color-border-input); border-radius: var(--radius-sm);
+  background: var(--color-muted-bg) var(--image-field-select) right var(--space-2) center / var(--size-16) var(--size-16) no-repeat;
+  color: var(--color-text); appearance: none; -webkit-appearance: none;
+}
+.search-filters select:has(option[selected]:not([value=""])) {
+  background-color: var(--color-active-bg); color: var(--color-text);
+  border: var(--border-1) solid var(--color-border-strong); font-weight: var(--font-weight-600); /* фільтри лежать на білому аркуші шару — межа 1 px, як у вибраної категорії (рішення PM 2026-12-20) */
+}
+/* Де шукаємо · SearchScope — «Пошук»: де шукаємо й активний фільтр */
+.search-scope { margin: var(--space-1-5) 0 0; font-size: var(--font-size-13); color: var(--color-text-muted); font-variant-numeric: var(--font-variant-tabular); }
+.search-scope b { color: var(--color-text); font-weight: var(--font-weight-600); }
+/* — доповнено 2026-12-15, переведення решти екранів на кіт — */
+/* Поля посилання · LinkFields — шар «Посилання»: поля в порядку питань R2 під заголовком шару; тонка лінія всередині аркуша, як над групою результатів */
+.link-fields {
+  display: grid; gap: var(--space-4);
+  margin-top: var(--space-4); padding-top: var(--space-4); border-top: var(--border-1) solid var(--color-border);
+}
+/* «Завантажуємо посилання…» над заглушками полів — бейдж по своєму тексту, а не на всю ширину стовпчика */
+.link-fields > .status-badge { justify-self: start; }
+/* Поле «Дата події» — лише для «Подій»: ширина за датою, а не на весь рядок */
+.text-field input[type="date"] { width: auto; justify-self: start; }
+/* «Видалити» внизу шару · LinkFoot — окремо від полів, за тонкою лінією: рідкісна дія назавжди. Попередження й «Видаляємо…» стають на її місце */
+.link-foot { margin-top: var(--space-5); padding-top: var(--space-4); border-top: var(--border-1) solid var(--color-border); }
+.link-foot > .notice { margin-top: 0; }
+/* «Посилання видалено» над списком «Моєї Шухляди» (link-success.html, «видалено»): між порядком і першою карткою */
+.sort-hint + .notice { margin: 0 0 var(--space-4); }
+/* Зона «Акаунта» · AccountZone — «Забрати архів», «Вийти з Шухляди», «Видалити акаунт»: заголовок антиквою, вступ, далі компоненти.
+   Зони лежать на столі без меж — розділяє повітря (як .wf-zone у кольорі); колонка вузька */
+.account-zone { max-width: var(--size-760); }
+.account-zone > h2 { margin: 0 0 var(--space-2); font-family: var(--font-literata); font-size: var(--font-size-18); font-weight: var(--font-weight-600); line-height: var(--line-height-130); }
+.account-zone__lead { margin: 0 0 var(--space-3); }
+.account-zone > .notice { margin-bottom: var(--space-4); } /* аркуш повідомлення в зоні — з повітрям до того, що під ним («У файлі…», підказка) */
+/* Зони «Акаунта» розділяє тонка лінія з відступом; «Видалити акаунт» окремого модифікатора не має (`--danger` прибрано, аудит 2026-12-23).
+   Небезпеку несе кошик на кнопці; червоне — лише кнопка підтвердження в попередженні «назавжди» */
+.account-zone + .account-zone { margin-top: var(--space-6); padding-top: var(--space-6); border-top: var(--border-1) solid var(--color-border); } /* лінія між усіма зонами, а не лише над «Видалити акаунт»; відступ до лінії — як від лінії (рішення PM 2026-12-21) */
+/* Архів · ExportFacts — з чим звірити файл: скільки посилань, формат, колонки. Підпис тихо ліворуч, значення праворуч;
+   колонки — паперові ярлички (не теги: без «#» і не клікаються) */
+.export-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-1) var(--space-4); margin: 0 0 var(--space-4); font-size: var(--font-size-14); }
+.export-facts dt { color: var(--color-text-muted); }
+.export-facts dd { margin: 0; }
+/* Колонки архіву — простий перелік через кому: це факт про файл, а не вибір. Пігулки з рамкою читалися як перемикачі колонок (critique F17, 2026-12-22) */
+.export-facts__cols { display: inline; list-style: none; margin: 0; padding: 0; }
+.export-facts__cols li { display: inline; }
+.export-facts__cols li:not(:last-child)::after { content: ","; } /* кома після слова: пробіл дає сам перенос рядка між li */
+.export-file { font-weight: var(--font-weight-600); } /* назва файлу в «Архів завантажено» — як є, без моноширинного шрифту */
+/* Рядки виходу · AccountRows — кнопка ліворуч, пояснення праворуч; помилка — на всю ширину рядка */
+.account-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.account-rows > li { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: var(--space-1); } /* пояснення — одразу під своєю дією: близькість (critique 2026-12-15) */
+.account-rows > li > .button { justify-self: start; }
+.account-rows > li > .button--link { padding-inline: 0; } /* «Вийти на всіх пристроях» — з тієї ж лінії, що й «Вийти» */
+.account-rows > li > .hint { margin: 0; }
+.account-rows .notice { grid-column: 1 / -1; }
+/* Блок входу · LoginBox — «Вхід»: заголовок з підзаголовком (PageHeader --stacked), повідомлення, «Увійти через Google» на всю ширину, підказка.
+   Не аркуш, а колонка на столі: повідомлення в ній — уже аркуші (Notice), картка в картці не потрібна */
+.login-box { max-width: var(--size-440); margin: var(--space-9) auto 0; }
+.login-box .notice { margin: 0 0 var(--space-5); } /* повідомлення — над кнопкою, а не замість неї; відступ до кнопки */
+.login-box .notice:last-child { margin-bottom: 0; } /* помилка й «Ти в Шухляді» стоять на місці кнопки — під ними нічого */
+/* «Увійти через Google» — єдина дія екрана, на всю ширину колонки; поки вхід триває — вимкнена паперова */
+.login-box__google { display: flex; width: 100%; }
+.login-box .wf-zone { margin-top: var(--space-6); } /* від підзаголовка до кнопки — 24 px, не 32 (рішення PM 2026-12-21) */
+.login-box__google + .hint { margin-top: var(--space-3); } /* підпис «Лише через Google» — під стосом кнопки, а не впритул до нього */
+/* «Не вдалося» у вузькій колонці: рамка ілюстрації — в стовпчик з текстом, над заголовком, як на телефоні (DESIGN.md, «Телефон»), інакше текстові лишається третина ширини */
+.login-box .notice--error { grid-template-columns: minmax(0, 1fr); }
+.login-box .notice--error[data-plot]::after { grid-column: 1; grid-row: auto; min-height: var(--size-72); order: -1; margin-bottom: var(--space-3); }
+.login-box .notice--error > .notice__illustration { grid-column: 1; grid-row: auto; order: -1; justify-self: center; max-width: var(--size-176); margin: 0 0 var(--space-3); height: auto; min-height: 0; aspect-ratio: var(--aspect-4-3); object-fit: cover; } /* над заголовком (рішення PM 2026-12-22: під кнопками малюнок ламав ієрархію) — смуга 4:3, а не квадрат: у квадраті над і під малюнком порожньо (рішення PM 2026-12-21) */ /* малюнок — над текстом, як і рамка */
+[data-phone] .login-box .notice--error > .notice__illustration { max-width: var(--size-140); } /* на телефоні — менший, як будь-яка ілюстрація «не вдалося» (Notice): у кіті це давав порядок правил, у файлах Notice стоїть вище за Разове */
+/* — після critique, 2026-12-15 — */
+/* Зона «Акаунта», поки людина відповідає на попередження чи йде видалення, — приглушена й недоступна (inert), як решта шару «Пошук» */
+.account-zone[inert] { opacity: var(--opacity-45); }
+/* — доповнено 2026-12-15, переведення решти екранів на кіт — */
+[data-phone] .login-box { margin-top: var(--space-6); }
+[data-phone] .search-filters select { min-height: var(--size-44); }
+/* Зріз — назва над прапорцями, прапорці на всю ширину: не «волосинки» (DESIGN.md, «Зріз») */
+[data-phone] .spine { grid-template-columns: minmax(0, 1fr); }
+[data-phone] :is(.spine__title, .spine__flags, .spine__months) { grid-column: 1; grid-row: auto; }
+[data-phone] .spine__flags { gap: var(--border-1); }
+/* «Вхід» на телефоні: кнопки в помилці — на всю ширину колонки, як «Увійти через Google»; знак — на одній вертикалі з заголовком */
+[data-phone] .login-box .action-row > .button:not(.button--link) { flex: 1 1 100%; }
+[data-phone] .search-filters-toggle > summary {
+  display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--size-44); margin-top: var(--space-3); padding: 0 var(--space-4);
+  background: var(--color-action-paper); border: var(--border-1) solid var(--color-border-strong); border-radius: var(--radius-sm);
+  font-size: var(--font-size-13); font-weight: var(--font-weight-600); cursor: pointer; list-style: none;
+}
+[data-phone] .search-filters-toggle > summary::-webkit-details-marker { display: none; }
+[data-phone] .search-filters-toggle > summary::after { content: ""; width: var(--size-16); height: var(--size-16); background-color: currentColor; -webkit-mask: var(--icon-chevron-down) center / contain no-repeat; mask: var(--icon-chevron-down) center / contain no-repeat; }
+[data-phone] .search-filters-toggle[open] > summary::after { transform: rotate(180deg); }
+.search-filters select:focus:not([aria-invalid="true"]) { border-color: var(--color-border-strong); }
+.spine__flags li[data-label]:hover::after {
+  content: attr(data-label); position: absolute; bottom: calc(100% + var(--space-2)); left: 50%; transform: translateX(-50%); z-index: var(--z-index-2);
+  padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); white-space: nowrap; pointer-events: none;
+  background: var(--color-tooltip-bg); color: var(--color-tooltip-text); font-size: var(--font-size-12); line-height: var(--line-height-130);
+}
+.spine:focus-visible { outline-offset: var(--space-2); border-radius: var(--radius-sm); }
+/* Зріз: підйом прапорця під курсором — знак, що прапорець відкриває категорію (рішення PM 2026-12-22, critique F3; було «карта, а не навігація»). Підсумок для клавіатури — під фокусом */
+.spine:focus-visible::after { content: attr(aria-label); grid-column: 1 / -1; margin-top: var(--space-2); font-size: var(--font-size-12); line-height: var(--line-height-130); color: var(--color-text-muted); }
+/* Що означають кольори · SpineLegend — лише на телефоні, під зрізом: курсора й підписів прапорців немає, тож кольори розшифровують чипи категорій;
+   кожен чип відкриває свою категорію (рішення PM 2026-12-22, critique F3). На комп'ютері підписи дає курсор, а підсумок — фокус */
+.spine-legend { display: none; }
+[data-phone] .spine-legend { display: block; margin-top: var(--space-1); }
+[data-phone] .spine-legend > summary { display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--size-44); font-size: var(--font-size-13); color: var(--color-text-muted); cursor: pointer; list-style: none; text-decoration: underline; text-decoration-color: var(--color-link-underline); text-underline-offset: var(--size-3); }
+[data-phone] .spine-legend > summary::-webkit-details-marker { display: none; }
+[data-phone] .spine-legend > summary::after { content: ""; width: var(--size-16); height: var(--size-16); background-color: currentColor; -webkit-mask: var(--icon-chevron-down) center / contain no-repeat; mask: var(--icon-chevron-down) center / contain no-repeat; }
+[data-phone] .spine-legend[open] > summary::after { transform: rotate(180deg); }
+[data-phone] .spine-legend > .tag-list { margin-top: 0; }
+/* Зріз — вхід у категорію: клік по прапорцю відкриває «Пошук» з його категорією (рішення PM 2026-12-22, critique F3). Посилання на весь прапорець;
+   поза Tab (tabindex="-1"): 48 зупинок поспіль — не шлях для клавіатури, там ті самі категорії — у сайдбарі. На телефоні прапорець вузький (кілька px),
+   дотик влучав би в сусіда — там категорії відкривають чипи «Що означають кольори» */
+.spine__flags li:has(> a) { cursor: pointer; }
+.spine__flags li > a { position: absolute; inset: 0; border-radius: inherit; }
+[data-phone] .spine__flags li > a { pointer-events: none; }
+/* Показати ще · під «Нещодавно доданим» — далі старіші, тут же (critique F2, рішення PM 2026-12-22) */
+.list-more { margin-top: var(--space-5); }
+/* Зріз за категоріями · Spine --categories — «Пошук»: прапорці згруповано за категоріями, знайдене яскраве, решта — --opacity-22 (critique F11, рішення PM 2026-12-22).
+   Карта, а не вхід: прапорці не піднімаються під курсором і не клікаються — фільтр категорії стоїть вище, у «Фільтрах» */
+.spine--categories { margin-top: var(--space-5); }
+.spine--categories .spine__flags li:not([data-found]) { opacity: var(--opacity-22); }
+.spine--categories .spine__flags li:hover { translate: none; }
+/* Знак Google на «Увійти через Google» — «G» на білому колі, як вимагають бренд-правила Google для темної кнопки (critique F15, 2026-12-22) */
+.login-box__google { justify-content: center; gap: var(--space-2); }
+.login-box__google::before { content: ""; flex: none; width: var(--size-20); height: var(--size-20); border-radius: var(--radius-pill); background: var(--logo-google) center / var(--size-14) var(--size-14) no-repeat var(--color-card-bg); }

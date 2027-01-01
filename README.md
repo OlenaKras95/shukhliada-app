@@ -57,8 +57,9 @@ Next.js · Tailwind CSS · Supabase · Vercel
 | Продукт коротко для дизайн-скілу impeccable: користувачі, бренд, стек | [PRODUCT.md](./PRODUCT.md) |
 | Токени: кольори, шрифти, радіуси, тіні, відступи, графік, іконки, розміри — усі значення напряму | [design-system/tokens.css](./design-system/tokens.css) |
 | Перевірка контрасту всіх пар кольорів: `node design-system/contrast.mjs`; з `--write` — ще й таблиця на [concept.html](./concept.html#contrast) | [design-system/contrast.mjs](./design-system/contrast.mjs) |
-| Кіт компонентів: усі екрани беруть вигляд лише з нього | [design-system/kit.css](./design-system/kit.css) |
+| Дизайн-система: усі екрани беруть вигляд лише з неї — токени, основа й файл на кожен компонент | [design-system/index.css](./design-system/index.css) · [components/](./design-system/components/) |
 | Вітрина кіта: кожен компонент з розміткою, варіантами й станами; разове й рідкісні варіанти | [design-system/docs/index.html](./design-system/docs/index.html) · [на сайті](https://olenakras95.github.io/shukhliada-app/design-system/docs/index.html) |
+| Вигляд самої вітрини (не компонент і не екран) | [design-system/docs/docs.css](./design-system/docs/docs.css) |
 | Ілюстрації порожніх станів і «не вдалося»: набір, сюжети, промпт генератора | [visuals/](./visuals/) · [README.md](./visuals/README.md) |
 | Інвентар компонентів усього продукту: екрани, варіанти, стани, ілюстрації; клас кіта й ім'я в коді етапу 3 | [design-system/inventory.md](./design-system/inventory.md) |
 | Референси й прийоми, на які спирається напрям (Bear, Craft, Headspace, Kinopio…) | [concept/references.md](./concept/references.md) |
@@ -66,6 +67,7 @@ Next.js · Tailwind CSS · Supabase · Vercel
 | Концепт «Закладки» — стенд обраного напряму: колір, шрифти, форма, ілюстрації, іконки, компоненти, правки після перенесення, екрани в стилі, контраст, дефекти аудиту | [concept.html](./concept.html) · [на сайті](https://olenakras95.github.io/shukhliada-app/concept.html) |
 | Обраний напрям «Закладки» з мозаїкою — варіанти | [concept/zakladky.html](./concept/zakladky.html) · [на сайті](https://olenakras95.github.io/shukhliada-app/concept/zakladky.html) |
 | Знак Шухляди: обрана охра й жовта версія, у розмірах і в шапці | [concept/logo.html](./concept/logo.html) · [на сайті](https://olenakras95.github.io/shukhliada-app/concept/logo.html) |
+| Макет екрана для сторінки варіантів знака (історичний, колишній `wireframes/drawer.css`) | [concept/logo-mock.css](./concept/logo-mock.css) |
 | Знак (SVG для сайту, PNG для іконки телефона, квадратний для вкладки браузера) | [design-system/logo.svg](./design-system/logo.svg) · [logo.png](./design-system/logo.png) · [logo-square.png](./design-system/logo-square.png) |
 | Іконки сайтів для тестових карток | [wireframes/favicons/](./wireframes/favicons/) |
 | Вайрфрейм «Моя Шухляда» (головний) і стани — у напрямі «Закладки» | [drawer.html](./wireframes/drawer.html) · [на сайті](https://olenakras95.github.io/shukhliada-app/wireframes/drawer.html) |

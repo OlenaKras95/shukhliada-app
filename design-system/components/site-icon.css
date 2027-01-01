@@ -1,0 +1,13 @@
+/*
+ * Іконка сайту · SiteIcon — design-system/inventory.md; розмітка — вітрина design-system/docs/.
+ * Колір — лише semantic-ролі (--color-*); геометрія, шрифти, рух і глибина — primitive напряму. Жодного hex, px чи назви шрифту.
+ */
+
+/* Іконка сайту · SiteIcon — фавікон на м'якій плашці; без нього — іконка посилання */
+.site-icon { width: var(--size-24); height: var(--size-24); flex: none; border: 0; border-radius: var(--radius-sm); background: var(--color-muted-bg); }
+img.site-icon { background: transparent; object-fit: contain; }
+.site-icon--none { background: transparent; }
+.site-icon--none::before {
+  content: ""; display: block; width: 100%; height: 100%; background-color: var(--color-icon);
+  -webkit-mask: var(--icon-link) center / var(--size-18) no-repeat; mask: var(--icon-link) center / var(--size-18) no-repeat;
+}

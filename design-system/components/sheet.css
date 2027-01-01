@@ -1,0 +1,20 @@
+/*
+ * Шар · Sheet — design-system/inventory.md; розмітка — вітрина design-system/docs/.
+ * Колір — лише semantic-ролі (--color-*); геометрія, шрифти, рух і глибина — primitive напряму. Жодного hex, px чи назви шрифту.
+ */
+
+/* Шар · Sheet — білий аркуш над приглушеним екраном; «Закрити» — значок × праворуч угорі */
+.sheet {
+  background: var(--color-card-bg); border: 0; border-radius: var(--radius-lg);
+  box-shadow: var(--elevation-raised-hover); padding: var(--space-4) var(--space-6) var(--space-6);
+  font-family: var(--font-golos); color: var(--color-text);
+}
+/* «Закрити» шару — значок × (.button--icon.button--close з простим ×, --icon-close): у заголовку «Посилання» лишається одне текстове посилання — адреса,
+   і вона більше не схожа на «Закрити» (рішення PM 2026-12-22, critique F1). Назву для читалки дає aria-label */
+.sheet__close { position: absolute; top: var(--space-3); right: var(--space-4); margin: 0; z-index: var(--z-index-1); }
+.button--close.sheet__close { --ico: var(--icon-close); } /* простий ×, не обведений: інакше той самий значок, що й «очистити запит» просто під ним (рішення PM 2026-12-22, critique F1) */
+.sheet [inert] { opacity: var(--opacity-45); }
+/* Шар на телефоні — на весь екран, без внутрішніх полів аркуша: більше місця під результати; «Закрити» — ціль для пальця */
+[data-phone] .sheet { padding: var(--space-3) var(--space-3) var(--space-5); border-radius: 0; box-shadow: none; }
+[data-phone] .sheet__close { top: var(--space-1); right: var(--space-1); } /* ціль 44 px дає .button--icon на телефоні */
+

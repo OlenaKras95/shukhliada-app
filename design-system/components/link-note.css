@@ -1,0 +1,7 @@
+/*
+ * Нотатка · LinkNote — design-system/inventory.md; розмітка — вітрина design-system/docs/.
+ * Колір — лише semantic-ролі (--color-*); геометрія, шрифти, рух і глибина — primitive напряму. Жодного hex, px чи назви шрифту.
+ */
+
+/* Нотатка · LinkNote — «навіщо зберегли», антиква курсивом */
+.link-note { margin: var(--space-1) 0 0; font-family: var(--font-literata); font-style: italic; font-size: var(--font-size-13); color: var(--color-text-muted); }

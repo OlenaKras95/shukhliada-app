@@ -1,0 +1,14 @@
+/*
+ * Список карток · LinkList (групи — ResultGroup) — design-system/inventory.md; розмітка — вітрина design-system/docs/.
+ * Колір — лише semantic-ролі (--color-*); геометрія, шрифти, рух і глибина — primitive напряму. Жодного hex, px чи назви шрифту.
+ */
+
+/* Список карток · LinkList — аркуші стовпчиком; праворуч місце для прапорця */
+.link-list { list-style: none; margin: 0; padding: 0 var(--space-5) 0 0; display: grid; gap: var(--space-4); }
+.link-list__title { margin: 0 0 var(--space-2); font-family: var(--font-literata); font-size: var(--font-size-18); font-weight: var(--font-weight-600); }
+/* Група результатів · ResultGroup — заголовок антиквою, кількість тихо, тонка лінія зверху */
+.result-group { margin-top: var(--space-6); padding-top: var(--space-4); border-top: var(--border-1) solid var(--color-border); }
+.result-group h3 { margin: 0 0 var(--space-3); font-family: var(--font-literata); font-size: var(--font-size-18); font-weight: var(--font-weight-600); }
+.result-group h3 .count { font-size: var(--font-size-15); font-weight: var(--font-weight-400); }
+/* Пункт сітки не ширший за колонку: інакше довгий рядок без переносу (адреса в «не вдалося», .link-card__address) розпирає картку на телефоні */
+.link-list > li { min-width: 0; }

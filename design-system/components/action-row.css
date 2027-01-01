@@ -1,0 +1,22 @@
+/*
+ * Ряд дій · ActionRow — design-system/inventory.md; розмітка — вітрина design-system/docs/.
+ * Колір — лише semantic-ролі (--color-*); геометрія, шрифти, рух і глибина — primitive напряму. Жодного hex, px чи назви шрифту.
+ */
+
+/* Ряд дій · ActionRow — головна дія першою, поруч вторинні й посилання-дії */
+.action-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-top: var(--space-2); }
+.action-row > a:not(.button) {
+  color: var(--color-link); text-decoration-color: var(--color-link-underline); text-decoration-thickness: var(--border-1); text-underline-offset: var(--size-3);
+}
+/* — після critique, 2026-12-15 — */
+/* Посилання-дія в ряду дій — текст з тієї самої лінії, що й текст повідомлення над ним */
+.action-row > .button--link { padding-inline: 0; }
+/* Кнопка-стос має відступ знизу під аркуші (--space-1-5) — такий самий дають решті, щоб центр посилань і тексту збігався з центром кнопки (рішення PM 2026-12-21) */
+.action-row > :is(:not(.button), .button--link, .button--icon, .button:disabled) { margin: 0 0 var(--space-1-5); } /* і без верхнього відступу: підказка в ряду (Hint) інакше сідає нижче */
+.action-row > a:not(.button):hover {
+  color: var(--color-link); text-decoration-color: var(--color-link); text-decoration-thickness: var(--border-2); transform: none; box-shadow: none;
+}
+/* «Не минає? Напиши нам на пошту» — завжди окремим рядком під діями, а не то в ряду, то нижче залежно від переносу (critique F15).
+   Порожній елемент на всю ширину переносить пошту на новий рядок; сама пошта — останньою */
+.action-row:has(> [href^="mailto:"])::after { content: ""; flex-basis: 100%; order: 1; }
+.action-row > [href^="mailto:"] { order: 2; }

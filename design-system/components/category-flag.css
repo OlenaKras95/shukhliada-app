@@ -1,0 +1,9 @@
+/*
+ * Категорія · CategoryFlag — design-system/inventory.md; розмітка — вітрина design-system/docs/.
+ * Колір — лише semantic-ролі (--color-*); геометрія, шрифти, рух і глибина — primitive напряму. Жодного hex, px чи назви шрифту.
+ */
+
+/* Категорія · CategoryFlag — назва чорнилом; колір несе прапорець */
+.category-flag { order: -1; color: var(--color-text); font-weight: var(--font-weight-600); }
+.category-flag--mark { order: 0; }
+.category-flag--mark::before { content: ""; display: inline-block; width: var(--size-10); height: var(--size-14); margin-right: var(--space-2); vertical-align: calc(var(--space-1) / -2); background: var(--cat); border-radius: 0 var(--radius-2xs) var(--radius-2xs) 0; }

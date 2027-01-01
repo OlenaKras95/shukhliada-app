@@ -1,0 +1,66 @@
+/*
+ * Підтвердження й повідомлення · Notice (зокрема «не вдалося» — тон error) — design-system/inventory.md; розмітка — вітрина design-system/docs/.
+ * Колір — лише semantic-ролі (--color-*); геометрія, шрифти, рух і глибина — primitive напряму. Жодного hex, px чи назви шрифту.
+ */
+
+/* Підтвердження й повідомлення · Notice — аркуш над списком; іконка + текст, ніколи не лише колір */
+.notice {
+  margin: var(--space-2) 0 0; padding: var(--space-5) var(--space-6);
+  background: var(--color-card-bg); border: 0; border-radius: var(--radius-md); box-shadow: var(--elevation-raised-hover);
+}
+.notice p { margin: 0; }
+.notice p + p { margin-top: var(--space-0-5); font-size: var(--font-size-14); }
+/* Категорія в повідомленні — малий прапорець свого кольору перед назвою, як на щойно збереженій картці */
+.notice b[data-cat]::before { content: ""; display: inline-block; width: var(--size-10); height: var(--size-14); margin-right: var(--space-2); vertical-align: calc(var(--space-1) / -2); background: var(--cat); border-radius: 0 var(--radius-2xs) var(--radius-2xs) 0; }
+.notice--link { --ico: var(--icon-link); } /* «Вже в Шухляді» */
+.notice--success { --ico: var(--icon-check-circle); } /* «Збережено в Шухляді», «Категорію змінено», «Архів завантажено», «Ти в Шухляді» */
+.notice--success > :first-child::before { color: var(--color-success); }
+.notice--success > :first-child b { color: var(--color-success); }
+.notice--busy { --ico: var(--icon-clock-circle); } /* «Видаляємо…» */
+.notice--busy > :first-child { color: var(--color-progress); } /* колір процесу, як решта «триває» (рішення PM 2026-12-20) */
+/* «Не вдалося» — тепла піднята картка без червоної рамки; червоні лише знак і заголовок; праворуч рамка ілюстрації з сюжетом */
+.notice--error {
+  --ico: var(--icon-danger-circle); box-shadow: var(--elevation-raised);
+  display: grid; grid-template-columns: minmax(0, 1fr) var(--size-176); column-gap: var(--space-5); align-items: start;
+}
+.notice--error > * { grid-column: 1; }
+.notice--error > :first-child::before { color: var(--color-error); }
+.notice--error > :first-child b { color: var(--color-error); }
+.notice--error[data-plot]::after {
+  content: attr(data-plot) / ""; /* сюжет — для перегляду вайрфрейму, читалка його пропускає */ grid-column: 2; grid-row: 1 / span 4; align-self: stretch; min-height: var(--size-104);
+  display: flex; align-items: flex-end; padding: var(--space-3);
+  border: var(--border-1-5) dashed var(--color-border); border-radius: var(--radius-md);
+  font-size: var(--font-size-12); line-height: var(--line-height-130); color: var(--color-text-muted);
+}
+/* Ілюстрація «не вдалося» (visuals/) — праворуч від тексту, замість рамки з сюжетом */
+.notice--error > .notice__illustration { grid-column: 2; grid-row: 1 / span 4; align-self: center; display: block; width: 100%; height: auto; aspect-ratio: var(--aspect-1-1); border-radius: var(--radius-md); }
+/* Висоту картки задає текст, а не квадрат малюнка: малюнок займає висоту тексту разом з полями картки (не вищий за ширину колонки), вписаний цілим.
+   Інакше під кнопками лишалася порожня смуга (рішення PM 2026-12-21) */
+.notice--error > .notice__illustration { height: 0; min-height: min(calc(100% + 2 * var(--space-5)), var(--size-176)); max-height: var(--size-176); margin-block: calc(-1 * var(--space-5)); aspect-ratio: auto; object-fit: contain; }
+.notice--inline > .notice__illustration { min-height: min(100%, var(--size-176)); margin-block: 0; } /* у картці поле лише згори — малюнок на висоту тексту */
+.notice--error:not([data-plot]):not(:has(> .notice__illustration)) { grid-template-columns: minmax(0, 1fr); } /* без сюжету й без малюнка — без порожньої колонки під ілюстрацію */
+/* Усередині картки чи біля поля — частина аркуша, а не картка в картці */
+.notice--inline { box-shadow: var(--elevation-flat); background: transparent; border-radius: 0; padding: var(--space-3) 0 0; margin-top: var(--space-3); border-top: var(--border-1) solid var(--color-border); grid-template-columns: minmax(0, max-content) var(--size-140); justify-content: start; } /* малюнок — одразу за текстом, а не в дальньому краю аркуша (critique F8) */
+.notice--inline[data-plot]::after { min-height: var(--size-88); }
+/* — доповнено 2026-12-15, переведення решти екранів на кіт — */
+/* Повідомлення в шарі · Notice--layer — «не вдалося» чи «Тег видалено» на місці результатів шару «Пошук»: той самий відступ, що в порожнього стану */
+.notice--layer { margin-top: var(--space-5); }
+.notice p { text-wrap: pretty; }
+[data-phone] .notice--error { grid-template-columns: minmax(0, 1fr); }
+[data-phone] .notice--error[data-plot]::after { grid-column: 1; grid-row: auto; min-height: var(--size-72); order: -1; margin-bottom: var(--space-3); }
+[data-phone] .notice--error > .notice__illustration { grid-column: 1; grid-row: auto; order: -1; justify-self: center; max-width: var(--size-176); margin: 0 0 var(--space-3); height: auto; min-height: 0; aspect-ratio: var(--aspect-4-3); object-fit: cover; } /* над заголовком (рішення PM 2026-12-22: під кнопками малюнок ламав ієрархію) — смуга 4:3, а не квадрат: у квадраті над і під малюнком порожньо (рішення PM 2026-12-21) */ /* на телефоні малюнок — над текстом, не ширший, ніж на комп'ютері */
+/* Ілюстрація «не вдалося» на телефоні — менша: настрій, а не пів екрана під кнопками */
+[data-phone] .notice--error > .notice__illustration { max-width: var(--size-140); } /* смуга 4:3 заввишки ~105 px — трохи вища за колишній квадрат 96, зате без порожніх полів */
+/* Підказка «на головний екран» · Notice --install — лише на телефоні: на комп'ютері додавати нікуди. Спокійний тон зі значком «і»;
+   показуємо після збереження, поки Шухляду відкривають у браузері, доки людина не закриє (critique F10, рішення PM 2026-12-22) */
+.notice--install { display: none; }
+[data-phone] .notice--install { display: block; margin-top: var(--space-3); }
+
+/* Підтвердження з часом · Notice --timed — тонка смужка внизу аркуша тане за 10 с: видно, що підтвердження зникне саме.
+   Курсор чи фокус усередині — час стоїть (WCAG 2.2.1), смужка теж. Без руху (prefers-reduced-motion) смужки немає: нерухома вона нічого не каже (critique №5 F9) */
+.notice--timed { position: relative; }
+@media (prefers-reduced-motion: no-preference) {
+  .notice--timed::after { content: ""; position: absolute; inset-inline: var(--space-6); bottom: var(--space-2); height: var(--border-2); border-radius: var(--radius-pill); background: var(--color-border); transform-origin: left center; animation: notice-time var(--duration-10000) linear forwards; }
+  .notice--timed:is(:hover, :focus-within)::after { animation-play-state: paused; }
+}
+@keyframes notice-time { to { transform: scaleX(0); } }

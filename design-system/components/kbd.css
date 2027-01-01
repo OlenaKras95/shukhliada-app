@@ -1,0 +1,10 @@
+/*
+ * Підказка клавіші · Kbd — design-system/inventory.md; розмітка — вітрина design-system/docs/.
+ * Колір — лише semantic-ролі (--color-*); геометрія, шрифти, рух і глибина — primitive напряму. Жодного hex, px чи назви шрифту.
+ */
+
+/* Підказка клавіші · Kbd */
+.kbd {
+  font: inherit; font-size: var(--font-size-12); padding: var(--border-1) var(--space-2);
+  border: var(--border-1) solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-muted-bg);
+}

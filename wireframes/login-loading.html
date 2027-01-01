@@ -17,12 +17,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap"> <!-- шрифти напряму «Закладки» -->
-  <link rel="stylesheet" href="../design-system/tokens.css"> <!-- значення напряму «Закладки»: лише звідси -->
   <link rel="icon" href="../design-system/logo-square.png" type="image/png"> <!-- квадратна версія знака для вкладки (DESIGN.md, рядок «Знак у шапці») -->
   <link rel="stylesheet" href="_frame.css">
-  <link rel="stylesheet" href="../design-system/kit.css"> <!-- вигляд компонентів — кіт; каркас і рамка — _frame.css -->
+  <link rel="stylesheet" href="../design-system/index.css"> <!-- дизайн-система: токени, основа й компоненти (design-system/components/); каркас і рамка — _frame.css -->
 </head>
-<body data-direction="zakladky" data-kit> <!-- напрям «Закладки» (DESIGN.md); data-kit — сторінка на кіті design-system/kit.css: сірий вигляд каркаса (_frame.css) її не чіпає -->
+<body data-direction="zakladky" data-kit> <!-- напрям «Закладки» (DESIGN.md); data-kit — сторінка на дизайн-системі design-system/index.css: сірий вигляд каркаса (_frame.css) її не чіпає -->
 
 <!-- Стани екрана — інструмент перегляду вайрфрейму, поза рамкою (_conventions.md, розділ 7) -->
 <nav class="wf-states" aria-label="Стани екрана «Вхід»">
@@ -88,8 +87,8 @@
         <h2 id="login-title-2" class="vh">Увійти в Шухляду</h2>
         <aside class="notice notice--link" role="status">
           <p><b>Посилання чекає</b></p>
-          <p><b>meetup.com</b> — збережемо в Шухляді, щойно увійдеш.</p>
-          <div class="action-row"><button class="button" type="button">Скопіювати посилання</button></div> <!-- login.share.copy -->
+          <p><b>meetup.com/kyiv-ux/events/december</b> — збережемо в Шухляді, щойно увійдеш.</p>
+          <div class="action-row"><button class="button button--link" type="button">Скопіювати посилання</button></div> <!-- login.share.copy; посиланням, а не кнопкою: головна дія тут — «Увійти через Google» (critique №5 F14) -->
         </aside>
         <button type="button" class="button login-box__google" disabled aria-describedby="login-busy-2">Увійти через Google</button>
         <p class="hint hint--busy" id="login-busy-2" role="status">Входимо через Google… <!-- flows.md, Main: loadLogin --></p>
